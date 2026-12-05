@@ -50,6 +50,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.85,
     },
+    {
+      url: new URL("/videos", siteUrl).toString(),
+      changeFrequency: "weekly" as const,
+      priority: 0.75,
+    },
     ...persianBlogPosts.map((post) => ({
       url: new URL(`/blog/${post.slug}`, siteUrl).toString(),
       lastModified: post.updatedAt,

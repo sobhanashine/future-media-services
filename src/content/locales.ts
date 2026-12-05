@@ -14,7 +14,7 @@ export function localePath(locale: Locale, path = "") {
 
 export function switchLocalePath(target: Locale, pathname: string) {
   const path = pathname.replace(/^\/(?:en|it)(?=\/|$)/, "");
-  if (target !== "fa" && path.startsWith("/blog/") && !hasGuideEdition(path.slice(6))) {
+  if (target !== "fa" && (path === "/videos" || (path.startsWith("/blog/") && !hasGuideEdition(path.slice(6))))) {
     return localePath(target, "/blog");
   }
   return localePath(target, path);

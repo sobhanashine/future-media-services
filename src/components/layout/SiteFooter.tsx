@@ -53,6 +53,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <Link href={localePath(locale, "/pricing")}>{interfaceCopy[locale].pricing}</Link>
             <Link href={localePath(locale, "/work")}>{content.nav.work}</Link>
             <Link href={localePath(locale, "/blog")}>{content.nav.blog}</Link>
+            <Link href="/videos" hrefLang="fa">{interfaceCopy[locale].videos}</Link>
             <Link href={localePath(locale, "/about")}>{content.nav.about}</Link>
             <Link href={localePath(locale, "/faq")}>{content.nav.faq}</Link>
             <Link href={localePath(locale, "/contact")}>{content.nav.contact}</Link>

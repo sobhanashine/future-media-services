@@ -23,6 +23,7 @@ export function SiteHeader({ locale, common, nav }: { locale: Locale; common: Si
     { label: nav.services, href: localePath(locale, "/services") },
     { label: nav.work, href: localePath(locale, "/work") },
     { label: nav.blog, href: localePath(locale, "/blog"), language: locale },
+    ...(locale === "fa" ? [{ label: interfaceCopy.fa.videos, href: "/videos", language: locale }] : []),
     { label: interfaceCopy[locale].pricing, href: localePath(locale, "/pricing") },
     { label: nav.about, href: localePath(locale, "/about") },
     { label: nav.contact, href: contact },

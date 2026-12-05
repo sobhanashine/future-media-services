@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { localePath, type Locale } from "@/content/locales";
+import { videoChannels } from "@/content/video-channels";
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://futuremservices.ir";
 
@@ -84,7 +85,11 @@ export const organizationJsonLd = {
   name: "Future Media Services",
   url: siteUrl,
   description: "Future Media Services designs and develops custom websites and manages Instagram content for brands and businesses.",
-  sameAs: ["https://www.instagram.com/future.m.services/"],
+  sameAs: [
+    "https://www.instagram.com/future.m.services/",
+    videoChannels.youtube.url,
+    videoChannels.aparat.url,
+  ],
 };
 
 export function siteJsonLd(locale: Locale) {
