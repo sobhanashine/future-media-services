@@ -82,6 +82,13 @@ export function ServiceDetailPage({ locale, service }: { locale: Locale; service
         </header>
         <section className={s.scopeNav} aria-label={interfaceCopy[locale].category}>
           <h2>{interfaceCopy[locale].choose}</h2>
+          {locale === "fa" && service.slug === "web-development" && (
+            <p>
+              پروژه‌های شرکتی و فروشگاهی انجام‌شده را در{" "}
+              <Link className="text-link" href="/work">نمونه‌کارهای طراحی وب‌سایت</Link>{" "}
+              ببینید.
+            </p>
+          )}
           <ServiceSpecialtyLinks service={service} locale={locale} />
         </section>
         <div className="service-detail__body">
@@ -121,7 +128,18 @@ export function ServiceDetailPage({ locale, service }: { locale: Locale; service
             <header className="pricing-section__intro" data-reveal>
               <p className="eyebrow">{pricingCopy.eyebrow}</p>
               <h2 id="service-pricing-title">{pricingCopy.title}</h2>
-              <p>{pricingCopy.body}</p>
+              <p>
+                {pricingCopy.body}
+                {locale === "fa" && service.slug === "instagram-management" && (
+                  <>
+                    {" "}برای مقایسهٔ تعداد پست تصویری، ریلز و قاب استوری،{" "}
+                    <Link className="text-link" href="/blog/instagram-management-first-month-content-volume">
+                      راهنمای انتخاب حجم محتوای ماه اول
+                    </Link>{" "}
+                    را بخوانید.
+                  </>
+                )}
+              </p>
             </header>
             <PricingPlans locale={locale} plans={service.plans} labelledBy="service-pricing-title" labels={pricingCopy} />
             {service.sharedPlanFeatures && service.sharedPlanTitle && (
