@@ -195,7 +195,7 @@ async function readChannel(platform: VideoPlatform, cache: Cache | undefined): P
   try {
     const response = await fetch(channelFeeds[platform], {
       cache: "no-store",
-      redirect: "error",
+      redirect: "manual",
       signal: AbortSignal.timeout(4000),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -203,6 +203,7 @@ async function readChannel(platform: VideoPlatform, cache: Cache | undefined): P
       ? parseYouTubeFeed(await response.text())
       : parseAparatFeed(await response.json());
     snapshot = { uploads, fetchedAt: now, refreshAfter: now + freshFor };
+    console.info("Video feed refreshed", platform, uploads.length);
   } catch (error) {
     console.warn("Video feed unavailable", platform, error instanceof Error ? error.message : error);
     const fallback = launchVideos.map((video) => ({
@@ -226,7 +227,7 @@ async function readChannel(platform: VideoPlatform, cache: Cache | undefined): P
 }
 
 export async function getVideoLibrary(): Promise<LibraryVideo[]> {
-  const cache = await globalThis.caches?.open("fms-video-library-v1").catch(() => undefined);
+  const cache = await globalThis.caches?.open("fms-video-library-v2").catch(() => undefined);
   const [aparat, youtube] = await Promise.all([
     readChannel("aparat", cache),
     readChannel("youtube", cache),
