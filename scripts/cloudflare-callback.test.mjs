@@ -35,7 +35,7 @@ function setup(send = vi.fn(async () => ({ messageId: "fixture" }))) {
     CALLBACK_LIMIT: { limit: vi.fn(async () => ({ success: true })) },
     CALLBACK_EMAIL: { send }, FMS_CALLBACK_HASH_KEY: "for-automated-tests-only-000000000000", FMS_CALLBACK_RECIPIENT: "team@example.test",
   };
-  function post(message, ip = "192.0.2.7", locale = "fa", email = "customer@example.test") {
+  function post(message, ip = "192.0.2.7", locale = "en", email = "customer@example.test") {
     return cloudContact(new Request("https://example.test/api/contact", {
       method: "POST", headers: { Accept: "application/json", Origin: "https://example.test", "CF-Connecting-IP": ip },
       body: new URLSearchParams({ email, message, locale }),
@@ -56,9 +56,11 @@ it("delivers the HTML from the public form once and stores only keyed identifier
   expect(row.state).toBe("sent");
 });
 
-it("keeps different messages from the same person and escapes their text in every language", async () => {
+it("accepts only international forms and escapes different messages from the same sender", async () => {
   const { post, send } = setup();
-  for (const [locale, label] of [["fa", "فارسی"], ["en", "انگلیسی"], ["it", "ایتالیایی"]]) {
+  expect((await post("درخواست طراحی سایت", "192.0.2.7", "fa")).status).toBe(400);
+  expect(send).not.toHaveBeenCalled();
+  for (const [locale, label] of [["en", "انگلیسی"], ["it", "ایتالیایی"]]) {
     const content = "Project <details> & " + locale;
     expect((await post(content, "192.0.2.7", locale)).status).toBe(200);
     const email = send.mock.lastCall[0];

@@ -15,7 +15,7 @@ Persian lives at `/` with RTL layouts. English and Italian use `/en` and `/it` w
 - **Persian editorial content:** repository articles with metadata, source links, and contextual service links.
 - **Technical SEO:** localized canonicals and `hreflang`, JSON-LD, sitemap, robots, and Open Graph images.
 - **Motion and 3D:** Framer Motion and React Three Fiber, with static fallbacks and reduced-motion/data-saver handling.
-- **Contact:** Persian, English and Italian forms send the visitor’s email address and project enquiry to the team inbox.
+- **Contact:** Persian visitors can call FMS. The English and Italian forms send the visitor’s email address and project enquiry to the team inbox.
 
 ## Portfolio
 
@@ -95,7 +95,7 @@ Install Playwright's browser with `npx playwright install chromium` before the f
 | [src/content/site.ts](src/content/site.ts) | Bilingual page copy, services, and pricing |
 | [src/content/projects.ts](src/content/projects.ts) | Portfolio records, roles, technologies, and imagery |
 | [src/lib/metadata.ts](src/lib/metadata.ts) | Canonical URLs, language alternates, and structured data |
-| [src/lib/contact.ts](src/lib/contact.ts) | Shared call destination |
+| [src/lib/contact.ts](src/lib/contact.ts) | Phone number, contact links and email-form copy by locale |
 | [public/asset-manifest.json](public/asset-manifest.json) | Asset provenance and replacement notes |
 | [docs/content-inventory.md](docs/content-inventory.md) | Verified facts, labelled previews, and unresolved content |
 

@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
-import { localePath, type Locale } from "@/content/locales";
+import { localePath, type InternationalLocale } from "@/content/locales";
 import { contactCopy, type ContactStatus } from "@/lib/contact";
 import { contactEmailAddress, contactMessage, maxEmailLength, maxMessageLength } from "@/lib/contact-fields.mjs";
 import s from "./ContactForm.module.css";
 
-export function ContactForm({ locale, showRedirectStatus = false }: { locale: Locale; showRedirectStatus?: boolean }) {
+export function ContactForm({ locale, showRedirectStatus = false }: { locale: InternationalLocale; showRedirectStatus?: boolean }) {
   const t = contactCopy[locale];
   const [status, setStatus] = useState<ContactStatus | "sending" | null>(null);
   const [invalid, setInvalid] = useState<"email" | "message" | null>(null);

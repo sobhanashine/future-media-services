@@ -22,7 +22,7 @@ describe("project enquiries", () => {
   it("rejects phone-only, cross-origin, honeypot, oversized and duplicate inputs before delivery", async () => {
     const send = vi.fn(); vi.stubGlobal("fetch", send);
     expect((await POST(post(enquiry, {Origin: "https://example.org"}))).status).toBe(403);
-    for (const data of [{phone:"123"}, {...enquiry,phone:"123"}, {...enquiry,website:"filled"}, {...enquiry,email:"invalid"}, {...enquiry,message:""}, {...enquiry,message:"x".repeat(34000)}]) {
+    for (const data of [{phone:"123"}, {...enquiry,phone:"123"}, {...enquiry,website:"filled"}, {...enquiry,email:"invalid"}, {...enquiry,message:""}, {...enquiry,message:"x".repeat(34000)}, {...enquiry,locale:"fa"}, {...enquiry,locale:"unknown"}]) {
       expect((await POST(post(data as Record<string,string>))).status).toBe(400);
     }
     const duplicate = new URLSearchParams(enquiry); duplicate.append("email", "other@example.org");
@@ -36,11 +36,15 @@ describe("project enquiries", () => {
     const send=vi.fn().mockResolvedValueOnce(Response.json({delivered:false}));
     vi.stubGlobal("fetch",send);
     expect((await POST(post(enquiry))).status).toBe(503);
-    for (const locale of ["fa","en","it"]) {
+    const persian = await POST(post({...enquiry, locale: "fa"}, {Accept: "text/html"}));
+    expect(persian.status).toBe(303);
+    expect(persian.headers.get("location")).toBe("/contact#phone");
+    expect(send).toHaveBeenCalledTimes(1);
+    for (const locale of ["en","it"]) {
       send.mockResolvedValueOnce(Response.json({delivered:true}));
       const response=await POST(post({...enquiry,locale,recipient:"elsewhere@example.test"}, {Accept:"text/html"}));
       expect(response.status).toBe(303);
-      expect(response.headers.get("location")).toBe((locale==="fa"?"":"/"+locale)+"/contact#message-sent");
+      expect(response.headers.get("location")).toBe(`/${locale}/contact#message-sent`);
       expect(JSON.parse(send.mock.lastCall?.[1].body)).toEqual({...enquiry,email:"reader+web@example.test",locale});
     }
   });

@@ -1,6 +1,6 @@
-import type { ContactStatus } from "./contact";
+import { contactHref, type ContactStatus } from "./contact";
 import { contactEmailAddress, contactMessage } from "./contact-fields.mjs";
-import { localePath, type Locale } from "../content/locales";
+import { locales, type InternationalLocale, type Locale } from "../content/locales";
 
 const httpStatus = { sent: 200, invalid: 400, busy: 429, unavailable: 503 } as const;
 const maxBytes = 32 * 1024;
@@ -11,7 +11,7 @@ function respond(request: Request, status: ContactStatus, locale: Locale) {
     return Response.json({ status }, { status: httpStatus[status], headers });
   }
   return new Response(null, { status: 303, headers: {
-    ...headers, Location: localePath(locale, "/contact") + "#message-" + status,
+    ...headers, Location: locale === "fa" ? contactHref(locale) : contactHref(locale) + "-" + status,
   } });
 }
 
@@ -38,7 +38,7 @@ async function readForm(request: Request) {
 }
 
 
-export interface Enquiry { email: string; message: string; locale: Locale }
+export interface Enquiry { email: string; message: string; locale: InternationalLocale }
 type Deliver = (enquiry: Enquiry) => Promise<ContactStatus>;
 
 export async function handleContact(request: Request, deliver: Deliver, allowAttempt?: () => Promise<boolean>) {
@@ -62,7 +62,9 @@ export async function handleContact(request: Request, deliver: Deliver, allowAtt
   try {
     const form = await readForm(request);
     const requestedLocale = form?.get("locale");
-    if (requestedLocale === "en" || requestedLocale === "it") locale = requestedLocale;
+    const formLocale = locales.find(option => option === requestedLocale);
+    if (!formLocale || formLocale === "fa") return respond(request, "invalid", locale);
+    locale = formLocale;
     if (allowAttempt && !await allowAttempt()) return respond(request, "busy", locale);
     const email = contactEmailAddress(form?.get("email"));
     const message = contactMessage(form?.get("message"));

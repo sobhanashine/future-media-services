@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { BrandIdentity } from "@/components/layout/BrandIdentity";
 import { copy, localePath, type Locale } from "@/content/site";
+import { contactHref } from "@/lib/contact";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const content = copy[locale];
@@ -19,7 +20,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <BrandIdentity />
           </Link>
           <p>{content.common.footerLine}</p>
-          <Link href={localePath(locale, "/contact#message")} className="button button--compact site-footer__call">
+          <Link href={contactHref(locale)} className="button button--compact site-footer__call">
             {content.nav.start}
             <ArrowIcon />
           </Link>

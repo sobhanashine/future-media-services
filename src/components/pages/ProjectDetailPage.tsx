@@ -4,6 +4,7 @@ import { ProjectDevice } from "@/components/pages/ProjectDevice";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { projects, projectTechnologies, type Project } from "@/content/projects";
 import { formatIndex, localePath, type Locale } from "@/content/site";
+import { contactHref } from "@/lib/contact";
 import s from "./ServicePortfolio.module.css";
 
 const labels = {
@@ -17,7 +18,7 @@ const labels = {
     challenge: "مسئله",
     approach: "رویکرد",
     highlights: "نکات کلیدی تجربه",
-    enquiry: "برای پروژه‌ای مشابه پیام بدهید",
+    enquiry: "برای پروژه‌ای مشابه تماس بگیرید",
     webDevelopment: "خدمات طراحی و توسعه وب",
     role: "نقش پروژه",
     status: "وضعیت",
@@ -157,7 +158,7 @@ export function ProjectDetailPage({ project, locale }: { project: Project; local
             </ul>
             {project.slug === "ermetes" && (
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-                <Link href={localePath(locale, "/contact#message")} className="button">
+                <Link href={contactHref(locale)} className="button">
                   {text.enquiry}
                   <ArrowIcon />
                 </Link>

@@ -43,15 +43,31 @@ test("mobile navigation fills the viewport, traps focus and opens standalone pag
   await expect(page.getByRole("heading", {level: 1})).toBeVisible();
 });
 
-test("the landing ends with direct contact and site navigation", async ({ page }) => {
+test("home and contact pages offer the contact method for the current language", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator(".site-footer");
 
-  await expect(page.locator('a[href^="tel:"], input[type="tel"]')).toHaveCount(0);
-  await expect(page.locator('#contact form[action="/api/contact"]')).toBeAttached();
+  const phone = page.getByRole("link", { name: "0911 600 4866" });
+  const contactForm = page.locator('form[action="/api/contact"]');
+  await expect(phone).toHaveAttribute("href", "tel:+989116004866");
+  await expect(contactForm).toHaveCount(0);
   await expect(footer.getByRole("link", { name: /اینستاگرام Future Media Services/ })).toHaveAttribute("href", "https://www.instagram.com/future.m.services/");
   await expect(footer.getByRole("link", { name: "همه خدمات" })).toHaveAttribute("href", "/services");
   await expect(footer.getByRole("link", { name: "نمونه‌کارها" })).toHaveAttribute("href", "/work");
+  await page.locator(".header-cta").click();
+  await expect(page).toHaveURL(/\/contact#phone$/);
+  await expect(phone).toBeInViewport();
+  await expect(contactForm).toHaveCount(0);
+
+  for (const locale of ["en", "it"]) {
+    await page.goto(`/${locale}`);
+    await expect(contactForm.locator('[name="locale"]')).toHaveValue(locale);
+    await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+    await page.locator(".header-cta").click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/contact#message$`));
+    await expect(contactForm.locator('input[type="email"]')).toBeVisible();
+    await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+  }
 });
 
 test("tablet navigation leaves space between the wordmark, menu and contact", async ({ page }) => {
@@ -105,7 +121,7 @@ test("website service exposes three plans and links to email enquiries", async (
 
 test("Instagram management stays local and exposes all three monthly plans", async ({ page }) => {
   await page.goto("/services");
-  const instagramService = page.locator(".service-list").getByRole("link", { name: /مدیریت محتوای اینستاگرام/ });
+  const instagramService = page.locator(".service-list").getByRole("link", { name: /ادمینی اینستاگرام و مدیریت محتوا/ });
   await expect(instagramService).toHaveAttribute("href", "/services/instagram-management");
   await instagramService.click();
   await expect(page).toHaveURL(/\/services\/instagram-management$/);
@@ -198,8 +214,8 @@ test("both mobile service choices lead to details and pricing", async ({ page })
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   const services = page.getByRole("region", { name: /طراحی وب و تولید محتوا/ });
-  await expect(services.getByRole("link", { name: /طراحی و توسعه وب‌سایت/ })).toHaveAttribute("href", "/services/web-development");
-  await services.getByRole("link", { name: /مدیریت محتوای اینستاگرام/ }).click();
+  await expect(services.getByRole("link", { name: /طراحی وب‌سایت اختصاصی/ })).toHaveAttribute("href", "/services/web-development");
+  await services.getByRole("link", { name: /ادمینی اینستاگرام و مدیریت محتوا/ }).click();
   await expect(page).toHaveURL(/\/services\/instagram-management$/);
   await expect(page.locator(".pricing-plan")).toHaveCount(3);
 });
@@ -220,11 +236,16 @@ test("the landing offer, portfolio and contact are available without JavaScript"
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { level: 1 })).toContainText("وب‌سایت و محتوا");
     const hero = page.getByRole("region", { name: /طراحی وب‌سایت و محتوا/ });
-    await expect(hero.getByRole("link", { name: "ارسال ایمیل" })).toHaveAttribute("href", "#contact");
+    await expect(hero.getByRole("link", { name: "تماس تلفنی" })).toHaveAttribute("href", "#contact");
+    await expect(page.locator('#contact a[href="tel:+989116004866"]')).toBeVisible();
     await expect(page.getByRole("link", { name: "جزئیات پروژه — سیمون فود" })).toHaveAttribute("href", "/work/simone-food");
-    await hero.getByRole("link", { name: "مقایسه پلن‌ها" }).click();
-    await expect(page).toHaveURL(/\/pricing$/);
+    await hero.getByRole("link", { name: "دیدن سرویس‌ها" }).click();
+    await expect(page).toHaveURL(/\/services$/);
     await expect(page.getByRole("heading", {level: 1})).toBeInViewport();
+    await expect(page.locator('.service-list a[href="/services/web-development"]')).toBeVisible();
+    await expect(page.locator('.service-list a[href="/services/instagram-management"]')).toBeVisible();
+    await page.locator(".desktop-nav").getByRole("link", { name: "تعرفه‌ها" }).click();
+    await expect(page).toHaveURL(/\/pricing$/);
     const instagram = page.locator('label:has(input[name="finder-service"][value="instagram-management"])');
     await instagram.click();
     await expect(page.locator("#finder-instagram-management article:visible")).toContainText("ماهانه");
@@ -260,7 +281,7 @@ for (const locale of ["fa", "en"] as const) {
         await expect(article).toHaveCount(1);
         await expect(choice).toContainText(await article.getByRole("heading").innerText());
         expect(await article.getByRole("listitem").count()).toBeGreaterThan(0);
-        await expect(article.getByRole("link", { name: locale === "fa" ? "ارسال ایمیل" : "Email us" })).toHaveAttribute("href", `${prefix}/contact#message`);
+        await expect(article.getByRole("link", { name: locale === "fa" ? "تماس تلفنی" : "Email us" })).toHaveAttribute("href", locale === "fa" ? "/contact#phone" : `${prefix}/contact#message`);
         await expect(article.locator('a[href*="/services/"]')).toHaveAttribute("href", `${prefix}/services/${service}#service-pricing-title`);
       }
     }
@@ -319,11 +340,17 @@ test("the first mobile screen presents the offer and both primary actions", asyn
   await page.goto("/");
   const hero = page.getByRole("region", { name: /طراحی وب‌سایت و محتوا/ });
   await expect(hero.getByRole("heading", { level: 1 })).toBeInViewport();
-  await expect(hero.getByRole("link", { name: "ارسال ایمیل" })).toBeInViewport();
-  const compare = hero.getByRole("link", { name: "مقایسه پلن‌ها" });
-  await expect(compare).toBeInViewport();
-  await compare.click();
-  await expect(page).toHaveURL(/\/pricing$/);
+  await expect(hero.getByRole("link", { name: "تماس تلفنی" })).toBeInViewport();
+  const services = hero.getByRole("link", { name: "دیدن سرویس‌ها" });
+  await expect(services).toBeInViewport();
+  await services.click();
+  await expect(page).toHaveURL(/\/services$/);
+  const choices = page.locator(".service-list");
+  await choices.getByRole("link", { name: /طراحی وب‌سایت اختصاصی/ }).click();
+  await expect(page).toHaveURL(/\/services\/web-development$/);
+  await page.goBack();
+  await choices.getByRole("link", { name: /ادمینی اینستاگرام و مدیریت محتوا/ }).click();
+  await expect(page).toHaveURL(/\/services\/instagram-management$/);
 });
 
 test("portfolio cards are bilingual image previews linked directly to project websites", async ({ page }) => {
@@ -516,7 +543,9 @@ test("the Earth pulses in the hero and project cases open from the portfolio", a
     await expect(halo).toBeInViewport();
     await expect(halo).not.toHaveCSS("animation-name", "none");
     await expect(hero.locator('a[href*="/work/"]')).toHaveCount(0);
-    await expect(hero.getByRole("link", { name: "Compare plans" })).toBeInViewport();
+    const services = hero.getByRole("link", { name: "View services" });
+    await expect(services).toBeInViewport();
+    await expect(services).toHaveAttribute("href", "/en/services");
     await page.locator("#work").scrollIntoViewIfNeeded();
     await expect(halo).toHaveCSS("animation-name", "none");
   }

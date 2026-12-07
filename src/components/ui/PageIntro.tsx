@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { localePath, type Locale } from "@/content/site";
+import type { Locale } from "@/content/site";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { contactLabel } from "@/lib/contact";
+import { contactHref, contactLabel } from "@/lib/contact";
 
 export function PageIntro({
   locale,
@@ -20,7 +20,7 @@ export function PageIntro({
       <h1 data-hero-reveal>{title}</h1>
       <div className="page-intro__footer" data-hero-reveal>
         <p>{body}</p>
-        <Link className="button button--outline" href={localePath(locale, "/contact#message")}>
+        <Link className="button button--outline" href={contactHref(locale)}>
           {contactLabel[locale]}
           <ArrowIcon />
         </Link>

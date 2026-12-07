@@ -1,16 +1,16 @@
-export const contactLabel = { fa: "ارسال ایمیل", en: "Email us", it: "Scrivici" } as const;
+import { localePath, type Locale } from "../content/locales";
+
+export const phoneHref = "tel:+989116004866";
+export const phoneDisplay = "0911 600 4866";
+export const contactLabel = { fa: "تماس تلفنی", en: "Email us", it: "Scrivici" } as const;
+
+export function contactHref(locale: Locale) {
+  return localePath(locale, locale === "fa" ? "/contact#phone" : "/contact#message");
+}
 
 export type ContactStatus = "sent" | "invalid" | "busy" | "unavailable";
 
 export const contactCopy = {
-  fa: {
-    email: "ایمیل شما", message: "پیام شما", submit: "ارسال پیام", sending: "در حال ارسال…",
-    consent: "از ایمیل شما برای پاسخ به همین پیام استفاده می‌کنیم.", privacy: "حریم خصوصی",
-    sent: "پیامتان به تیم FMS رسید. پاسخ را به ایمیلی که وارد کردید می‌فرستیم.",
-    invalid: "یک ایمیل معتبر و متن پیام را وارد کنید.",
-    busy: "تعداد پیام‌ها زیاد است. چند دقیقهٔ دیگر دوباره تلاش کنید.",
-    unavailable: "ارسال پیام تأیید نشد. لطفاً کمی بعد دوباره تلاش کنید.",
-  },
   en: {
     email: "Your email", message: "Your message", submit: "Send message", sending: "Sending…",
     consent: "We’ll use your email address to reply to this message.", privacy: "Privacy",

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { copy, localePath, type Locale, type PricingCopy, type PricingPlan } from "@/content/site";
-import { contactLabel } from "@/lib/contact";
+import { copy, type Locale, type PricingCopy, type PricingPlan } from "@/content/site";
+import { contactHref, contactLabel } from "@/lib/contact";
 
 export function PricingPlans({
   locale,
@@ -44,7 +44,7 @@ export function PricingPlans({
               <span>{plan.unit}</span>
             </div>
             <p className="pricing-plan__description">{plan.description}</p>
-            {plan.paymentNote && <Link href={localePath(locale, "/contact#message")} className="pricing-plan__payment-note">{plan.paymentNote}</Link>}
+            {plan.paymentNote && <Link href={contactHref(locale)} className="pricing-plan__payment-note">{plan.paymentNote}</Link>}
             <div className="pricing-plan__scope">
               <div>
                 <span>{text.includes}</span>
@@ -59,7 +59,7 @@ export function PricingPlans({
                 ))}
               </ul>
             </div>
-            <Link href={localePath(locale, "/contact#message")} className="button pricing-plan__cta">
+            <Link href={contactHref(locale)} className="button pricing-plan__cta">
               {contactLabel[locale]}
               <ArrowIcon />
             </Link>

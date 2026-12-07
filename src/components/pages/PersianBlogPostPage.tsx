@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { persianBlogPosts, type BlogPost } from "@/content/blog";
 import { formatNumber, localePath } from "@/content/site";
+import { contactHref } from "@/lib/contact";
 import { articleDate, BlogVisual } from "./BlogCard";
 import s from "./StudioJournal.module.css";
 
@@ -60,7 +61,7 @@ export function PersianBlogPostPage({ post }: { post: BlogPost }) {
             <p className={s.label}>قدم بعدی</p>
             <h2>می‌خواهید این موضوع را برای پروژه خودتان بررسی کنید؟</h2>
             <p>در یک تماس کوتاه، هدف سایت، محتوای موجود و مسیر مناسب اجرا را مشخص می‌کنیم.</p>
-            <Link className="button" href="/contact#message">مشاوره از طریق ایمیل<ArrowIcon /></Link>
+            <Link className="button" href={contactHref("fa")}>مشاوره تلفنی<ArrowIcon /></Link>
           </div>
           <div className={s.moreReads} data-reveal>
             {post.relatedServicePath && <Link className={s.cardLink} href={localePath("fa", post.relatedServicePath)}>مشاهده خدمت مرتبط<ArrowIcon /></Link>}

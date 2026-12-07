@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { copy, localePath, type Locale } from "@/content/site";
-import { contactLabel } from "@/lib/contact";
+import { contactLabel, phoneDisplay, phoneHref } from "@/lib/contact";
 import s from "./StudioEditorial.module.css";
 import { ContactForm } from "./ContactForm";
 
@@ -14,11 +14,18 @@ export function ContactPage({ locale }: { locale: Locale }) {
           <p className={s.label}>{contact.eyebrow}</p>
           <h1>{contact.title}</h1><p className={s.dek}>{contact.intro}</p>
         </header>
-        <section id="message" className={s.callbackPanel} data-hero-reveal aria-labelledby="message-title">
-          <span id="callback" aria-hidden="true" />
-          <h2 id="message-title">{contactLabel[locale]}</h2>
-          <ContactForm locale={locale} showRedirectStatus />
-        </section>
+        {locale === "fa" ? (
+          <section id="phone" className={s.callPanel} data-hero-reveal aria-labelledby="phone-title">
+            <h2 id="phone-title">{contactLabel.fa}</h2>
+            <a className={s.phoneNumber} href={phoneHref} dir="ltr">{phoneDisplay}</a>
+          </section>
+        ) : (
+          <section id="message" className={s.callbackPanel} data-hero-reveal aria-labelledby="message-title">
+            <span id="callback" aria-hidden="true" />
+            <h2 id="message-title">{contactLabel[locale]}</h2>
+            <ContactForm locale={locale} showRedirectStatus />
+          </section>
+        )}
       </div>
       <section className={`container-shell ${s.callGuide}`} data-reveal>
         <div><p className={s.label}>{contact.briefLabel}</p><h2>{contact.directTitle}</h2></div>

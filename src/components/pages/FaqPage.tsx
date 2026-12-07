@@ -2,13 +2,13 @@ import Link from "next/link";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { FaqSection } from "@/components/pages/FaqSection";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { copy, localePath, type Locale } from "@/content/site";
-import { contactLabel } from "@/lib/contact";
+import { copy, type Locale } from "@/content/site";
+import { contactHref, contactLabel } from "@/lib/contact";
 import s from "./StudioEditorial.module.css";
 
 export function FaqPage({ locale }: { locale: Locale }) {
   const { faq } = copy[locale];
-  const contact = localePath(locale, "/contact") + "#message";
+  const contact = contactHref(locale);
   return (
     <div className={s.page}>
       <JsonLd data={{
