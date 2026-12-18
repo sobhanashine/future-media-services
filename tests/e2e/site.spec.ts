@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { isYaldaOfferActive } from "../../src/content/yalda-offer";
 
 test("Persian and English home experiences are reachable", async ({ page }) => {
   await page.goto("/");
@@ -133,11 +134,30 @@ test("Instagram management stays local and exposes all three monthly plans", asy
   await expect(page.getByRole("heading", { name: "برنزی", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "نقره‌ای", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "طلایی", exact: true })).toBeVisible();
-  await expect(page.getByText("۱۱٫۹", { exact: true })).toBeVisible();
-  await expect(page.getByText("۱۶٫۴", { exact: true })).toBeVisible();
-  await expect(page.getByText("۲۳٫۸", { exact: true })).toBeVisible();
+  const active = isYaldaOfferActive();
+  await expect(page.locator(".pricing-plan__price strong")).toHaveText(active ? ["۸٫۶", "۱۳٫۱", "۲۰٫۵"] : ["۱۱٫۹", "۱۶٫۴", "۲۳٫۸"]);
+  await expect(page.locator(".pricing-plan__regular-price del")).toHaveCount(active ? 3 : 0);
+  await expect(page.locator("[data-yalda-offer]")).toHaveCount(active ? 1 : 0);
   await expect(page.getByText("خدمات مشترک در هر سه پلن")).toBeVisible();
   await expect(page.locator('a[href*="faratar.agency"]')).toHaveCount(0);
+});
+
+test("the Yalda offer links from the landing to the discounted Instagram plans", async ({ page }) => {
+  await page.goto("/");
+  const offer = page.locator("[data-yalda-offer]");
+  if (isYaldaOfferActive()) {
+    await expect(offer).toContainText("۳٬۳۰۰٬۰۰۰");
+    await expect(offer).toContainText("تا پایان ۱ دی ۱۴۰۵");
+    await expect(page.locator("#pricing a[data-yalda-price] del")).toHaveCount(3);
+    await offer.click();
+    await expect(page).toHaveURL(/\/services\/instagram-management#service-pricing-title$/);
+    await expect(page.locator(".pricing-plan__price strong")).toHaveText(["۸٫۶", "۱۳٫۱", "۲۰٫۵"]);
+  } else {
+    await expect(offer).toHaveCount(0);
+    await expect(page.locator("#pricing a[data-yalda-price]")).toHaveCount(0);
+  }
+  await page.goto("/services/web-development");
+  await expect(page.locator("[data-yalda-offer], [data-yalda-price]")).toHaveCount(0);
 });
 
 test("mobile website pricing plans use a readable horizontal snap rail", async ({ page }) => {
@@ -267,7 +287,10 @@ for (const locale of ["fa", "en"] as const) {
     const prefix = locale === "en" ? "/en" : "";
     await page.goto(`${prefix}/pricing`);
     const pricing = page.locator("#pricing");
-    const prices = locale === "fa" ? [["۴۵", "۸۵", "۱۶۵"], ["۱۱٫۹", "۱۶٫۴", "۲۳٫۸"]] : [["45M", "85M", "165M"], ["11.9M", "16.4M", "23.8M"]];
+    const active = isYaldaOfferActive();
+    const prices = locale === "fa"
+      ? [["۴۵", "۸۵", "۱۶۵"], active ? ["۸٫۶", "۱۳٫۱", "۲۰٫۵"] : ["۱۱٫۹", "۱۶٫۴", "۲۳٫۸"]]
+      : [["45M", "85M", "165M"], active ? ["8.6M", "13.1M", "20.5M"] : ["11.9M", "16.4M", "23.8M"]];
     for (const [index, service] of ["web-development", "instagram-management"].entries()) {
       await pricing.locator(`label:has(input[name="finder-service"][value="${service}"])`).click();
       const panel = pricing.locator(`#finder-${service}`);
@@ -598,7 +621,7 @@ test("Italian visitors can switch a case study, compare plans and request contac
   await panel.locator("label").filter({ hasText: "Argento" }).click();
   const plan = panel.locator("article:visible");
   await expect(plan.getByRole("heading")).toHaveText("Argento");
-  await expect(panel.locator("label").filter({ hasText: "Argento" })).toContainText("16,4 mln");
+  await expect(panel.locator("label").filter({ hasText: "Argento" })).toContainText(isYaldaOfferActive() ? "13,1 mln" : "16,4 mln");
   await plan.getByRole("link", { name: "Scrivici" }).click();
   await expect(page).toHaveURL(/\/it\/contact#message$/);
   await page.getByRole("textbox", { name: "La tua email" }).fill("reader@example.test");

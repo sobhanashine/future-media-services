@@ -5,27 +5,33 @@ import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { PricingPlans } from "@/components/pages/PricingPlans";
 import { InstagramRates } from "@/components/pages/InstagramRates";
+import { YaldaOffer } from "@/components/pages/YaldaOffer";
 import { guideEditions } from "@/content/guide-editions";
 import { hasGuideEdition } from "@/content/guide-slugs";
 import { landingCopy } from "@/content/landing";
 import { relatedBlogPosts } from "@/content/blog";
-import { copy, formatIndex, localePath, type Locale, type Service } from "@/content/site";
+import { copy, formatIndex, formatNumber, localePath, type Locale, type Service } from "@/content/site";
+import { getServicePricingPlans, yaldaOffer, yaldaOfferCopy } from "@/content/yalda-offer";
 import { contactHref, contactLabel } from "@/lib/contact";
+import { isYaldaOfferActiveForRequest } from "@/lib/yalda-offer";
 import { ServiceSpecialtyLinks } from "./ServiceSpecialtyLinks";
 import { siteUrl } from "@/lib/metadata";
 import { FmsServiceArt } from "@/components/landing/FmsArtwork";
 import s from "./ServicePortfolio.module.css";
 
-export function ServiceDetailPage({ locale, service }: { locale: Locale; service: Service }) {
+export async function ServiceDetailPage({ locale, service }: { locale: Locale; service: Service }) {
   const content = copy[locale];
   const pricingCopy = service.pricing ?? content.pricing;
   const serviceUrl = new URL(localePath(locale, `/services/${service.slug}`), siteUrl).toString();
-  const monthlyOffers = service.plans?.flatMap(({ name, monthlyToman }) => {
+  const offerActive = service.slug === "instagram-management" && await isYaldaOfferActiveForRequest();
+  const plans = getServicePricingPlans(service, locale, offerActive);
+  const monthlyOffers = plans?.flatMap(({ name, monthlyToman, regularPrice }) => {
     if (monthlyToman === undefined) return [];
     return [{
       "@type": "Offer",
       name,
       url: serviceUrl + "#service-pricing-title",
+      priceValidUntil: regularPrice ? yaldaOffer.validThrough : undefined,
       priceSpecification: {
         "@type": "UnitPriceSpecification",
         priceCurrency: "IRR",
@@ -62,7 +68,7 @@ export function ServiceDetailPage({ locale, service }: { locale: Locale; service
             <p className="eyebrow" data-hero-reveal>{service.label}</p>
             <h1 data-hero-reveal>{service.title}</h1>
             <p className={s.heroSummary} data-hero-reveal>{service.summary}</p>
-            {service.plans && (
+            {offerActive ? <YaldaOffer locale={locale} href="#service-pricing-title" /> : plans && (
               <a href="#service-pricing-title" className="button" data-hero-reveal>
                 {landingCopy[locale].comparePlans}<ArrowIcon direction="down" />
               </a>
@@ -123,7 +129,7 @@ export function ServiceDetailPage({ locale, service }: { locale: Locale; service
           <p className="eyebrow">{content.serviceDetail.idealFor}</p>
           <ul>{service.idealFor.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>
-        {service.plans && (
+        {plans && (
           <section className="service-detail__pricing" aria-labelledby="service-pricing-title">
             <header className="pricing-section__intro" data-reveal>
               <p className="eyebrow">{pricingCopy.eyebrow}</p>
@@ -141,7 +147,13 @@ export function ServiceDetailPage({ locale, service }: { locale: Locale; service
                 )}
               </p>
             </header>
-            <PricingPlans locale={locale} plans={service.plans} labelledBy="service-pricing-title" labels={pricingCopy} />
+            {offerActive && (
+              <p className={s.yaldaNotice}>
+                <strong>{yaldaOfferCopy[locale].title} · {formatNumber(yaldaOffer.discountToman, locale, { useGrouping: true })} {yaldaOfferCopy[locale].discountUnit}</strong>
+                <time dateTime={yaldaOffer.validThrough}>{yaldaOfferCopy[locale].deadline}</time>
+              </p>
+            )}
+            <PricingPlans locale={locale} plans={plans} labelledBy="service-pricing-title" labels={pricingCopy} />
             {service.sharedPlanFeatures && service.sharedPlanTitle && (
               <div className="shared-plan-features" data-reveal>
                 <h3>{service.sharedPlanTitle}</h3>

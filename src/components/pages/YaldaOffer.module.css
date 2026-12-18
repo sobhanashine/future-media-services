@@ -1,0 +1,111 @@
+.offer {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 37%);
+  width: min(100%, 720px);
+  margin-block-start: 24px;
+  overflow: hidden;
+  border: 1px solid #823246;
+  border-radius: 17px;
+  background: #210d14;
+  color: #fff3ef;
+  text-align: start;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.offer:hover {
+  border-color: #f47d98;
+  background-color: #2c111a;
+}
+
+.offer:focus-visible {
+  outline: 2px solid #ff9aad;
+  outline-offset: 4px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: clamp(15px, 2.3vw, 29px);
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.title { color: #ffa9b9; font-weight: 650; }
+.meta time { color: #d6b1b8; }
+
+.discount {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  font-size: clamp(14px, 1.6vw, 19px);
+  line-height: 1.35;
+  font-weight: 550;
+}
+
+.discount strong {
+  font-size: clamp(27px, 3.2vw, 44px);
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.description { color: #e5cbd0; font-size: 14px; line-height: 1.6; }
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  min-height: 36px;
+  margin-block-start: 7px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: #ffe6e9;
+  color: #481924;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.action :global(.arrow-icon) { display: inline-flex; flex: none; font-size: 16px; }
+
+.visual { position: relative; min-width: 0; }
+.visual img { object-fit: cover; object-position: 50% 52%; }
+.visual::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #210d14, transparent 24%);
+  pointer-events: none;
+  content: "";
+}
+
+:global([dir="rtl"]) .visual::after {
+  background: linear-gradient(to left, #210d14, transparent 24%);
+}
+
+@media (max-width: 520px) {
+  .offer { grid-template-columns: minmax(0, 1fr) 31%; border-radius: 13px; }
+  .copy { padding: 13px; }
+  .discount strong { font-size: clamp(23px, 7.5vw, 32px); }
+  .description { font-size: 13px; }
+  .meta { font-size: 12px; }
+  .action { padding-inline: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer { transition: none; }
+}

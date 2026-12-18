@@ -3,6 +3,7 @@ import { copy, findService, localePath, serviceSlugs } from "./site";
 import { locales, switchLocalePath } from "./locales";
 import { readFileSync } from "node:fs";
 import { instagramRates, monthlyInstagramEstimate } from "./instagram-rates";
+import { getServicePricingPlans, isYaldaOfferActive } from "./yalda-offer";
 
 describe("localised content model", () => {
   it("keeps service routes aligned across locales", () => {
@@ -78,6 +79,25 @@ describe("localised content model", () => {
     expect(monthlyInstagramEstimate({ ...blank, stories: 2, posts: 3, banners: 1 })).toBe(460_000);
     expect(monthlyInstagramEstimate({ ...blank, stories: 2, motion: true, posts: 3, banners: 1, extras: [0, 0] })).toBe(720_000);
     expect(monthlyInstagramEstimate({ ...blank, extras: instagramRates.extras.map((_, index) => index) })).toBe(2_000_000);
+  });
+
+  it("applies the Yalda discount only during the published campaign window", () => {
+    expect(isYaldaOfferActive(Date.parse("2026-12-17T23:59:59+03:30"))).toBe(false);
+    expect(isYaldaOfferActive(Date.parse("2026-12-18T00:00:00+03:30"))).toBe(true);
+    expect(isYaldaOfferActive(Date.parse("2026-12-22T23:59:59+03:30"))).toBe(true);
+    expect(isYaldaOfferActive(Date.parse("2026-12-23T00:00:00+03:30"))).toBe(false);
+
+    const expectedPrices = { fa: ["۸٫۶", "۱۳٫۱", "۲۰٫۵"], en: ["8.6M", "13.1M", "20.5M"], it: ["8,6 mln", "13,1 mln", "20,5 mln"] };
+    for (const locale of locales) {
+      const instagram = findService(locale, "instagram-management")!;
+      const website = findService(locale, "web-development")!;
+      const promotionalPlans = getServicePricingPlans(instagram, locale, true);
+      expect(promotionalPlans?.map(plan => plan.monthlyToman)).toEqual([8_600_000, 13_100_000, 20_500_000]);
+      expect(promotionalPlans?.map(plan => plan.price)).toEqual(expectedPrices[locale]);
+      expect(promotionalPlans?.map(plan => plan.regularPrice)).toEqual(instagram.plans?.map(plan => plan.price));
+      expect(getServicePricingPlans(instagram, locale, false)).toEqual(instagram.plans);
+      expect(getServicePricingPlans(website, locale, true)).toEqual(website.plans);
+    }
   });
 
   it("generates stable locale paths", () => {
