@@ -7,11 +7,14 @@ import { BrandReel, Horizon, Icon, Orbit } from "@/components/landing/StudioVisu
 import { FmsServiceArt } from "@/components/landing/FmsArtwork";
 import { WorkEdition } from "@/components/landing/WorkEdition";
 import { ContactForm } from "./ContactForm";
+import { YaldaOffer } from "./YaldaOffer";
 import { guideEditions } from "@/content/guide-editions";
 import { findPersianBlogPost } from "@/content/blog";
 import { landingCopy } from "@/content/landing";
 import { copy, formatNumber, localePath, type Locale } from "@/content/site";
+import { getServicePricingPlans, yaldaOffer, yaldaOfferCopy } from "@/content/yalda-offer";
 import { contactLabel, phoneDisplay, phoneHref } from "@/lib/contact";
+import { isYaldaOfferActiveForRequest } from "@/lib/yalda-offer";
 import s from "@/components/landing/Landing.module.css";
 import lightRays from "@/components/landing/art/light-rays.webp";
 
@@ -34,11 +37,12 @@ function Intro({ words, id, body, children }: { words: readonly [string, string,
   </header>;
 }
 
-export function HomePage({ locale }: { locale: Locale }) {
+export async function HomePage({ locale }: { locale: Locale }) {
   const t = landingCopy[locale];
   const content = copy[locale];
   const prices = localePath(locale, "/pricing");
   const faq = content.faq.items.slice(0, 3);
+  const offerActive = await isYaldaOfferActiveForRequest();
   return <div className={s.landing} id="top" style={{ "--studio-rays": `url("${lightRays.src}")` } as CSSProperties}>
     <LandingMotion key={locale} />
     <JsonLd data={{
@@ -55,6 +59,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <a className={s.whiteButton} href="#contact">{contactLabel[locale]}</a>
           <Link className={s.glassButton} href={localePath(locale, "/services")}>{t.viewServices}</Link>
         </div>
+        {offerActive && <YaldaOffer locale={locale} href={localePath(locale, "/services/instagram-management#service-pricing-title")} />}
         <BrandReel locale={locale} />
       </div>
     </section>
@@ -88,11 +93,30 @@ export function HomePage({ locale }: { locale: Locale }) {
       </Intro>
       <div className={s.ratePreview} data-fms-reveal="panel">
         {content.services.map(service => {
-          const plan = service.plans?.[0];
+          const plans = getServicePricingPlans(service, locale, offerActive);
+          const plan = plans?.[0];
           if (!plan) return null;
-          return <Link key={service.slug} href={localePath(locale, "/services/" + service.slug + "#service-pricing-title")}>
+          return <Link key={service.slug} data-yalda-price={plan.regularPrice ? true : undefined} href={localePath(locale, "/services/" + service.slug + "#service-pricing-title")}>
             <span>{service.title}</span>
-            <strong>{(service.pricing ?? content.pricing).from} <bdi>{plan.price}</bdi> {plan.unit}</strong>
+            {plan.regularPrice && plans ? (
+              <>
+                <span className={s.yaldaRateLabel}>
+                  {yaldaOfferCopy[locale].monthlyPrice}
+                  <time dateTime={yaldaOffer.validThrough}>{yaldaOfferCopy[locale].deadline}</time>
+                </span>
+                <div className={s.yaldaRates}>
+                  {plans.map(tier => (
+                    <div key={tier.name}>
+                      <span>{tier.name}</span>
+                      <del aria-label={`${yaldaOfferCopy[locale].regularPrice} ${tier.regularPrice} ${tier.unit}`}><bdi>{tier.regularPrice}</bdi></del>
+                      <strong><bdi>{tier.price}</bdi> <small>{tier.unit}</small></strong>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <strong>{(service.pricing ?? content.pricing).from} <bdi>{plan.price}</bdi> {plan.unit}</strong>
+            )}
             <Icon name="share" />
           </Link>;
         })}

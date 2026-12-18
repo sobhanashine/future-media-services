@@ -309,6 +309,23 @@
 .ratePreview span { color:#c2b9bd; font-size:15px; }
 .ratePreview strong { font-size:clamp(20px,2.4vw,32px); font-weight:570; color:#f7f3f4; }
 .ratePreview svg { position:absolute; inset-inline-end:4px; align-self:center; width:21px; color:#de8b9b; }
+.ratePreview a[data-yalda-price] { padding-inline-end:0; }
+.ratePreview a[data-yalda-price] > span:first-child { padding-inline-end:32px; }
+.ratePreview a[data-yalda-price] > svg { top:24px; }
+.ratePreview .yaldaRateLabel { display:flex; flex-wrap:wrap; justify-content:space-between; gap:3px 12px; color:#ffa9b9; font-size:13px; font-weight:600; }
+.yaldaRateLabel time { color:#d6b1b8; font-size:12px; font-weight:450; }
+.yaldaRates { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.yaldaRates > div { display:grid; align-content:start; gap:5px; min-width:0; border:1px solid #623140; border-radius:10px; padding:clamp(7px,1.4vw,15px); background:#1b0d12; }
+.yaldaRates del { color:#cca9b2; font-size:13px; text-decoration-thickness:1px; }
+.yaldaRates strong { display:flex; flex-direction:column; align-items:start; gap:3px; font-size:clamp(20px,3vw,35px); color:#ffbdcb; line-height:1.12; }
+.yaldaRates strong small { color:#e1c8d0; font-size:12px; font-weight:450; line-height:1.4; }
+@media (max-width: 380px) { .yaldaRates { gap:5px; } .yaldaRates > div { padding:7px 5px; } .ratePreview .yaldaRates span { font-size:13px; } }
+@media (max-width: 679px) {
+  .heroInner:has(> [data-yalda-offer]) { padding-block-start:clamp(36px,11vw,54px); }
+  .heroInner:has(> [data-yalda-offer]) h1 { margin-block-start:24px; }
+  .heroInner:has(> [data-yalda-offer]) .heroActions { flex-direction:row; flex-wrap:wrap; justify-content:center; gap:10px; margin-block-start:24px; }
+  .heroInner > [data-yalda-offer] { margin-block-start:18px; }
+}
 .homeCallback { max-width:510px; margin:24px auto 0; color:#e8e3e6; }
 .contactPageLink { display:inline-flex; align-items:center; gap:9px; margin-top:18px; min-height:44px; font-size:14px; }
 .contactPageLink svg { width:15px; }

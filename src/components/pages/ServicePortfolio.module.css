@@ -229,6 +229,23 @@
   font-weight: 580;
 }
 
+.yaldaNotice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-block: 0 14px;
+  padding: 12px 18px;
+  border: 1px solid #823246;
+  border-radius: 12px;
+  background: #210d14;
+  color: #f0c7d0;
+  font-size: 14px;
+}
+
+.yaldaNotice strong { color: #ffa9b9; font-size: 16px; }
+
 .service :global(.pricing-plans) {
   gap: clamp(10px, 1.5vw, 20px);
   border: 0;
@@ -295,6 +312,20 @@
   padding: 0;
   color: var(--soft-text);
 }
+
+.service :global(.pricing-plan__price[data-yalda-price] strong) { color: #ffbdcb; }
+.service :global(.pricing-plan__price[data-yalda-price] small) { color: #ffa9b9; }
+.service :global(.pricing-plan__regular-price) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  width: 100%;
+  color: #d6b1b8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.service :global(.pricing-plan__regular-price del) { text-decoration-thickness: 1px; }
 
 .service :global(.pricing-plan__description) {
   min-height: 0;

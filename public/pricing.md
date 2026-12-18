@@ -37,6 +37,8 @@ Choose Bronze, Silver or Gold by monthly publishing volume. All three include 15
 
 The initial Instagram account review is free.
 
+**2026 Yalda Night offer (18–22 December, Iran time):** 3,300,000 toman off each plan. Promotional monthly fees: Bronze 8,600,000 toman, Silver 13,100,000 toman and Gold 20,500,000 toman. The regular rates are listed below.
+
 ### Bronze
 
 - Monthly fee: 11,900,000 toman

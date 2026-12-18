@@ -2,12 +2,13 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { instagramRateCopy } from "@/content/instagram-rates";
 import { landingCopy } from "@/content/landing";
-import { copy, localePath, type Locale } from "@/content/site";
+import { copy, formatNumber, localePath, type Locale } from "@/content/site";
+import { getServicePricingPlans, yaldaOffer, yaldaOfferCopy } from "@/content/yalda-offer";
 import { contactHref, contactLabel } from "@/lib/contact";
 import { Icon } from "./StudioVisuals";
 import s from "./PlanFinder.module.css";
 
-export function PlanFinder({ locale }: { locale: Locale }) {
+export function PlanFinder({ locale, offerActive }: { locale: Locale; offerActive: boolean }) {
   const { services, pricing } = copy[locale];
   const t = landingCopy[locale].finder;
 
@@ -26,18 +27,32 @@ export function PlanFinder({ locale }: { locale: Locale }) {
 
       {services.map((service) => {
         const rates = service.pricing ?? pricing;
+        const plans = getServicePricingPlans(service, locale, offerActive);
+        const hasOffer = plans?.some(plan => plan.regularPrice);
+        const offerText = yaldaOfferCopy[locale];
         return (
           <div key={service.slug} id={`finder-${service.slug}`} className={s.servicePanel} data-service={service.slug}>
+            {hasOffer && (
+              <p className={s.yaldaNotice}>
+                <strong>{offerText.title} · {formatNumber(yaldaOffer.discountToman, locale, { useGrouping: true })} {offerText.discountUnit}</strong>
+                <time dateTime={yaldaOffer.validThrough}>{offerText.deadline}</time>
+              </p>
+            )}
             <fieldset className={s.planGrid}>
               <legend className={s.visuallyHidden}>{t.plan} · {service.title}</legend>
-              {service.plans?.map((plan, index) => {
+              {plans?.map((plan, index) => {
                 const detailId = `finder-${service.slug}-${index}`;
                 return (
                   <Fragment key={plan.name}>
                     <label className={s.planChoice}>
                       <input type="radio" name={`finder-plan-${service.slug}`} value={index} defaultChecked={index === 0} aria-controls={detailId} />
                       <span className={s.choiceName}>{plan.name}<i aria-hidden="true" /></span>
-                      <span className={s.choicePrice}>{rates.from} <bdi>{plan.price}</bdi> {plan.unit}</span>
+                      <span className={s.choicePrice}>
+                        {plan.regularPrice && (
+                          <del aria-label={`${offerText.regularPrice} ${plan.regularPrice} ${plan.unit}`}><bdi>{plan.regularPrice}</bdi></del>
+                        )}
+                        <span className={plan.regularPrice ? s.yaldaPrice : undefined}>{plan.regularPrice ? "" : `${rates.from} `}<bdi>{plan.price}</bdi> {plan.unit}</span>
+                      </span>
                     </label>
                     <article className={s.planDetails} id={detailId} aria-labelledby={`${detailId}-title`}>
                       <div className={s.detailHeading}>
