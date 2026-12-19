@@ -8,7 +8,7 @@ import { InstagramRates } from "@/components/pages/InstagramRates";
 import { guideEditions } from "@/content/guide-editions";
 import { hasGuideEdition } from "@/content/guide-slugs";
 import { landingCopy } from "@/content/landing";
-import { relatedBlogPosts } from "@/content/blog";
+import { findPersianBlogPost, relatedBlogPosts } from "@/content/blog";
 import { copy, formatIndex, localePath, type Locale, type Service } from "@/content/site";
 import { contactLabel } from "@/lib/contact";
 import { ServiceSpecialtyLinks } from "./ServiceSpecialtyLinks";
@@ -34,6 +34,9 @@ export function ServiceDetailPage({ locale, service }: { locale: Locale; service
       },
     }];
   });
+  const responseScopeGuide = locale === "fa" && service.slug === "instagram-management"
+    ? findPersianBlogPost("instagram-dm-response-scope-guide")
+    : undefined;
   const relatedGuides = relatedBlogPosts(`/services/${service.slug}`).flatMap(post => {
     if (locale === "fa") return [{ slug: post.slug, title: post.title }];
     return hasGuideEdition(post.slug) ? [{ slug: post.slug, title: guideEditions[post.slug][locale].title }] : [];
@@ -155,7 +158,18 @@ export function ServiceDetailPage({ locale, service }: { locale: Locale; service
                 </ul>
               </div>
             )}
-            <p className="pricing-disclaimer" data-reveal>{pricingCopy.disclaimer}</p>
+            <p className="pricing-disclaimer" data-reveal>
+              {pricingCopy.disclaimer}
+              {responseScopeGuide && (
+                <>
+                  {" "}برای مشخص کردن ساعت پوشش و مسیر ارجاع پیام‌ها،{" "}
+                  <Link className="text-link" href={`/blog/${responseScopeGuide.slug}`}>
+                    راهنمای تعیین دامنهٔ پاسخ‌گویی دایرکت و کامنت
+                  </Link>{" "}
+                  را بخوانید.
+                </>
+              )}
+            </p>
             {locale === "fa" && service.slug === "web-development" && (
               <Link className="text-link" href="/pricing#website-budget">طراحی وب‌سایت با بودجهٔ محدود</Link>
             )}

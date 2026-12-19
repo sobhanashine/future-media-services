@@ -36,7 +36,14 @@ export const serviceSpecialties: readonly Specialty[] = [
   },
   {
     parent: "web-development", slug: "online-store", art: 1, websitePlan: 2, project: { slug: "simone-food", name: "Simone Food" },
-    fa: { title: "طراحی فروشگاه آنلاین", summary: "از انتخاب محصول تا پرداخت، مسیر خرید را برای کاتالوگ شما طراحی می‌کنیم. بعد از تحویل می‌توانید محصول، موجودی و سفارش‌ها را از پنل فروشگاه مدیریت کنید.", preparation: "چند محصول نمونه، روش‌های ارسال و شیوهٔ پرداخت را مشخص کنید تا مسیر خرید را بر همان اساس بچینیم." },
+    fa: {
+      title: "طراحی فروشگاه آنلاین",
+      summary: "از انتخاب محصول تا پرداخت، مسیر خرید را برای کاتالوگ شما طراحی می‌کنیم. بعد از تحویل می‌توانید محصول، موجودی و سفارش‌ها را از پنل فروشگاه مدیریت کنید.",
+      preparation: "چند محصول نمونه، روش‌های ارسال و شیوهٔ پرداخت را مشخص کنید تا مسیر خرید را بر همان اساس بچینیم. پیش از استعلام، هزینه‌های راه‌اندازی و تمدید را بررسی کنید.",
+      preparationLinks: [
+        { href: "/pricing#website-budget", label: "راهنمای بودجه و هزینه‌های جداگانهٔ طراحی سایت" },
+      ],
+    },
     en: { title: "Online store design", summary: "From choosing a product to checking out, the shopping experience follows your catalogue. After handover, your team manages products, inventory and orders from the store dashboard.", preparation: "Bring sample products, shipping options and the payment methods you want to accept." },
     it: { title: "Negozi online", summary: "Progettiamo il percorso dalla scelta del prodotto al pagamento sulla base del tuo catalogo. Dopo la consegna, potrai gestire prodotti, disponibilità e ordini dal pannello del negozio.", preparation: "Porta alcuni prodotti di esempio, le modalità di spedizione e i metodi di pagamento che vuoi accettare." },
   },
