@@ -142,6 +142,77 @@ test("Instagram management stays local and exposes all three monthly plans", asy
   await expect(page.locator('a[href*="faratar.agency"]')).toHaveCount(0);
 });
 
+test("Instagram portfolio has its own service gallery with real profile captures", async ({ page }) => {
+  const handles = ["noora.skinhouse", "pooyanwood", "thermowood.sirjan", "ekrami_yadaki", "wood_pelact", "pettopofficial"];
+
+  for (const prefix of ["", "/en", "/it"]) {
+    await page.goto(`${prefix}/work`);
+    await expect(page.locator("[data-instagram-project]")).toHaveCount(0);
+    const instagramWork = page.locator(`a[href="${prefix}/services/instagram-management#instagram-portfolio"]`);
+    await expect(instagramWork).toHaveCount(1);
+    await instagramWork.click();
+    await expect(page).toHaveURL(new RegExp(`${prefix}/services/instagram-management#instagram-portfolio$`));
+
+    const portfolio = page.locator("#instagram-portfolio");
+    await expect(portfolio.locator("[data-instagram-project]")).toHaveCount(handles.length);
+    await expect(portfolio.locator(".project-card")).toHaveCount(0);
+    for (const handle of handles) {
+      const card = portfolio.locator(`[data-instagram-project="${handle}"]`);
+      await expect(card.locator(`a[href="https://www.instagram.com/${handle}/"]`)).toHaveCount(1);
+      const capture = card.locator('img[src*="-profile.webp"]');
+      await capture.scrollIntoViewIfNeeded();
+      await expect.poll(() => capture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    }
+
+    const archive = portfolio.locator("details");
+    await archive.locator("summary").click();
+    await expect(archive).toHaveAttribute("open", "");
+    await expect(archive.locator("li")).toHaveCount(30);
+
+    await page.goto(`${prefix}/services/web-development`);
+    await expect(page.locator("#instagram-portfolio")).toHaveCount(0);
+  }
+});
+
+test("Instagram portfolio keeps phone mockups large enough across responsive breakpoints", async ({ page }) => {
+  await page.goto("/services/instagram-management#instagram-portfolio");
+  const portfolio = page.locator("#instagram-portfolio");
+  const phones = portfolio.locator("[data-instagram-phone]");
+  await expect(phones).toHaveCount(6);
+  await portfolio.locator("details > summary").click();
+
+  const breakpoints = [
+    { width: 320, columns: 1 },
+    { width: 390, columns: 1 },
+    { width: 700, columns: 1 },
+    { width: 701, columns: 2 },
+    { width: 768, columns: 2 },
+    { width: 1024, columns: 2 },
+    { width: 1120, columns: 2 },
+    { width: 1121, columns: 3 },
+    { width: 1440, columns: 3 },
+  ];
+
+  for (const { width, columns } of breakpoints) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await portfolio.evaluate(section => {
+      const cards = Array.from(section.querySelectorAll<HTMLElement>("[data-instagram-project]"));
+      const phoneFrames = Array.from(section.querySelectorAll<HTMLElement>("[data-instagram-phone]"));
+      const firstRow = cards.filter(card => Math.abs(card.offsetTop - cards[0].offsetTop) < 2);
+      return {
+        columns: firstRow.length,
+        minimumPhoneWidth: Math.min(...phoneFrames.map(phone => phone.offsetWidth)),
+        sectionOverflow: section.scrollWidth > section.clientWidth + 1,
+        pageOverflow: document.documentElement.scrollWidth > window.innerWidth,
+      };
+    });
+    expect(layout.columns).toBe(columns);
+    expect(layout.minimumPhoneWidth).toBeGreaterThanOrEqual(170);
+    expect(layout.sectionOverflow).toBe(false);
+    expect(layout.pageOverflow).toBe(false);
+  }
+});
+
 test("the Yalda offer links from the landing to the discounted Instagram plans", async ({ page }) => {
   await page.goto("/");
   const offer = page.locator("[data-yalda-offer]");

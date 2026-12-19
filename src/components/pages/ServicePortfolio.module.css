@@ -134,6 +134,10 @@
   line-height: 1.8;
 }
 
+.portfolioJump {
+  margin-block-start: 13px;
+}
+
 .serviceArt {
   position: relative;
   isolation: isolate;
@@ -459,6 +463,10 @@
   color: white;
   font-size: clamp(13px, 1.35vw, 19px);
   font-weight: 620;
+}
+
+.portfolioNav {
+  margin-block-end: clamp(18px, 2.8vw, 36px);
 }
 
 .portfolio .archiveGrid {
