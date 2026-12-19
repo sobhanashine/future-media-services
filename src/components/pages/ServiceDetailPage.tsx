@@ -5,10 +5,12 @@ import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { PricingPlans } from "@/components/pages/PricingPlans";
 import { InstagramRates } from "@/components/pages/InstagramRates";
+import { InstagramPortfolio, instagramPortfolioAnchor } from "@/components/pages/InstagramPortfolio";
 import { YaldaOffer } from "@/components/pages/YaldaOffer";
 import { guideEditions } from "@/content/guide-editions";
 import { hasGuideEdition } from "@/content/guide-slugs";
 import { landingCopy } from "@/content/landing";
+import { instagramPortfolioCopy } from "@/content/instagram-portfolio";
 import { relatedBlogPosts } from "@/content/blog";
 import { copy, formatIndex, formatNumber, localePath, type Locale, type Service } from "@/content/site";
 import { getServicePricingPlans, yaldaOffer, yaldaOfferCopy } from "@/content/yalda-offer";
@@ -23,7 +25,8 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
   const content = copy[locale];
   const pricingCopy = service.pricing ?? content.pricing;
   const serviceUrl = new URL(localePath(locale, `/services/${service.slug}`), siteUrl).toString();
-  const offerActive = service.slug === "instagram-management" && await isYaldaOfferActiveForRequest();
+  const isInstagramService = service.slug === "instagram-management";
+  const offerActive = isInstagramService && await isYaldaOfferActiveForRequest();
   const plans = getServicePricingPlans(service, locale, offerActive);
   const monthlyOffers = plans?.flatMap(({ name, monthlyToman, regularPrice }) => {
     if (monthlyToman === undefined) return [];
@@ -73,6 +76,13 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
                 {landingCopy[locale].comparePlans}<ArrowIcon direction="down" />
               </a>
             )}
+            {isInstagramService && (
+              <div className={s.portfolioJump}>
+                <a href={`#${instagramPortfolioAnchor}`} className="button button--outline">
+                  {instagramPortfolioCopy[locale].viewPortfolio}<ArrowIcon direction="down" />
+                </a>
+              </div>
+            )}
           </div>
           <div className={s.serviceArt} data-fms-reveal="media">
             <div className={s.proof} aria-hidden="true"><FmsServiceArt index={service.slug === "web-development" ? 1 : 4} locale={locale} /></div>
@@ -111,6 +121,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
             </ul>
           </section>
         </div>
+        {isInstagramService && <InstagramPortfolio locale={locale} />}
         <section className="service-detail__content" data-reveal>
           <div>
             <p className="eyebrow">{content.serviceDetail.approach}</p>
@@ -136,7 +147,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
               <h2 id="service-pricing-title">{pricingCopy.title}</h2>
               <p>
                 {pricingCopy.body}
-                {locale === "fa" && service.slug === "instagram-management" && (
+                {locale === "fa" && isInstagramService && (
                   <>
                     {" "}برای مقایسهٔ تعداد پست تصویری، ریلز و قاب استوری،{" "}
                     <Link className="text-link" href="/blog/instagram-management-first-month-content-volume">
@@ -173,7 +184,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
             )}
           </section>
         )}
-        {service.slug === "instagram-management" && <InstagramRates locale={locale} />}
+        {isInstagramService && <InstagramRates locale={locale} />}
         {relatedGuides.length > 0 && (
           <section className="service-detail__fit blog-post__related" aria-labelledby="service-related-guides-title" data-reveal>
             <p className="eyebrow">{content.nav.blog}</p>

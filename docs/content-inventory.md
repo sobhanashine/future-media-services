@@ -1,8 +1,8 @@
 # Future Media Services content inventory
 
-Updated: 2026-11-19
+Updated: 2026-12-19
 
-Portfolio records and captures refreshed: 2026-11-05.
+Website portfolio records and captures refreshed: 2026-11-05.
 
 | Item | Status | Current handling | Required before launch |
 | --- | --- | --- | --- |
@@ -17,6 +17,7 @@ Portfolio records and captures refreshed: 2026-11-05.
 | Portfolio screenshots | Public captures and an identified local preview | Three-device captures use desktop (1600×1000), tablet (834×1112) and mobile (390×844) CSS viewports. Simone Food uses captures of its public homepage. Nafis Teb uses a local demo capture of the committed storefront because HTTPS was unreachable when the images were taken. The case study identifies sample prices and stock | Refresh Nafis Teb from the public site when reachable and refresh other projects after material redesigns |
 | Portfolio detail pages | Maintained with Future Media Services records | Twelve case-study records in Persian, English and Italian cover overview, challenge, approach, experience highlights and role. Ermetes links to its main public website and retains identified review-demo captures. Karats is labelled as a demo, Nafis Teb as a design preview, and Mehrshad Store as an archive. DigiMoragheb retains its screenshots and links to the case study while the public domain is unavailable | Owner approval for any added performance result or attribution |
 | Portfolio index cards | Maintained in the existing template | Eleven responsive three-device mockup cards link to project destinations. Seven appear on the homepage | Replace screenshots after material redesigns |
+| Instagram portfolio | Owner-approved | Six featured collaborations use public Instagram profile captures from 2026-12-19, shown as phone mockups on the localized Instagram service pages. Thirty additional accounts are available in the collaboration directory, with links for confirmed addresses | Verify any additional account URL before linking |
 | Team members | Missing | Clearly labelled pending state | Approved names, roles and portraits |
 | Email and address | Missing | Not displayed | Verified details if they are ever added |
 | Contact destination | Owner-directed | Email enquiry forms in Persian, English and Italian | Delivery destination is configured server-side |
