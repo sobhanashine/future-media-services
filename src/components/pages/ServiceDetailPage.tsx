@@ -26,6 +26,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
   const pricingCopy = service.pricing ?? content.pricing;
   const serviceUrl = new URL(localePath(locale, `/services/${service.slug}`), siteUrl).toString();
   const isInstagramService = service.slug === "instagram-management";
+  const isPersianInstagramService = locale === "fa" && isInstagramService;
   const offerActive = isInstagramService && await isYaldaOfferActiveForRequest();
   const plans = getServicePricingPlans(service, locale, offerActive);
   const monthlyOffers = plans?.flatMap(({ name, monthlyToman, regularPrice }) => {
@@ -43,7 +44,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
       },
     }];
   });
-  const responseScopeGuide = locale === "fa" && isInstagramService
+  const responseScopeGuide = isPersianInstagramService
     ? findPersianBlogPost("instagram-dm-response-scope-guide")
     : undefined;
   const relatedGuides = relatedBlogPosts(`/services/${service.slug}`).flatMap(post => {
@@ -150,7 +151,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
               <h2 id="service-pricing-title">{pricingCopy.title}</h2>
               <p>
                 {pricingCopy.body}
-                {locale === "fa" && isInstagramService && (
+                {isPersianInstagramService && (
                   <>
                     {" "}برای مقایسهٔ تعداد پست تصویری، ریلز و قاب استوری،{" "}
                     <Link className="text-link" href="/blog/instagram-management-first-month-content-volume">
@@ -214,10 +215,10 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
         )}
         <aside className="service-detail__cta" aria-labelledby="service-cta-title" data-reveal>
           <h2 id="service-cta-title">
-            {content.serviceDetail.ctaTitle}
+            {isPersianInstagramService ? "برای انتخاب پلن ادمینی اینستاگرام مشاوره می‌خواهید؟" : content.serviceDetail.ctaTitle}
           </h2>
           <Link href={contactHref(locale)} className="button button--light">
-            {contactLabel[locale]}
+            {isPersianInstagramService ? "تماس برای استعلام ادمینی" : contactLabel[locale]}
           </Link>
         </aside>
       </article>

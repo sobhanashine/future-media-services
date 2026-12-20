@@ -14,6 +14,13 @@ export async function PlansPage({ locale }: { locale: Locale }) {
       title={interfaceCopy[locale].pricingTitle}
       body={landingCopy[locale].pricingBody}/>
     <section id="pricing" aria-label={landingCopy[locale].comparePlans} className={`container-shell ${s.offers}`}>
+      {locale === "fa" && (
+        <p className={s.pricingServiceLink}>
+          <Link className="text-link" href="/services/instagram-management#service-pricing-title">
+            تعرفه و پلن‌های ماهانهٔ ادمینی اینستاگرام
+          </Link>
+        </p>
+      )}
       <PlanFinder locale={locale} offerActive={offerActive}/>
     </section>
     {locale === "fa" && (
