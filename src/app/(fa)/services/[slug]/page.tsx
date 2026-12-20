@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ServiceDetailPage } from "@/components/pages/ServiceDetailPage";
+import { persianSeoMetadata } from "@/content/seo";
 import { findService, serviceSlugs } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 
@@ -13,7 +14,10 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const service = findService("fa", slug);
   if (!service) return {};
-  return createMetadata("fa", `${service.title} | Future Media Services`, service.summary, `/services/${slug}`);
+  const { title, description } = slug === "instagram-management"
+    ? persianSeoMetadata.instagramManagement
+    : { title: `${service.title} | Future Media Services`, description: service.summary };
+  return createMetadata("fa", title, description, `/services/${slug}`);
 }
 
 export default async function Page({ params }: Props) {
