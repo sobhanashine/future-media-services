@@ -847,60 +847,66 @@ for (const width of [320, 390, 768, 1440, 2560]) {
   });
 }
 
-test("the project showcase identifies each service and keeps its description and actions synchronized", async ({ page }) => {
-  for (const [prefix, width] of [["", 390], ["/en", 1440], ["/it", 810]] as const) {
-    await page.setViewportSize({ width, height: 900 });
+test("the homepage previews real Instagram profiles in readable phone frames and links to the full gallery", async ({ page }) => {
+  const handles = ["noora.skinhouse", "pooyanwood", "thermowood.sirjan"];
+  for (const prefix of ["", "/en", "/it"]) {
+    await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(prefix || "/");
-    await expect(page.locator(`section[aria-labelledby="page-title"] a[href="${prefix}/services"]`)).toBeInViewport();
-    const showcase = page.locator("#work");
-    await showcase.locator("figcaption").scrollIntoViewIfNeeded();
-    const thumbs = showcase.locator("button[aria-pressed]");
-    const arrows = showcase.locator("button:not([aria-pressed])");
-    const rail = showcase.locator('div[role="group"][tabindex]');
-    await expect(thumbs).toHaveCount(3);
-    await expect(thumbs).toHaveText(prefix === "/en" ? ["OFOQ website", "Karats store", "Instagram"]
-      : prefix === "/it" ? ["Sito OFOQ", "Negozio Karats", "Instagram"] : ["سایت افق", "فروشگاه کاراتس", "اینستاگرام"]);
-    await expect(thumbs.first()).toHaveAttribute("aria-pressed", "true");
-    const caption = showcase.locator("figcaption");
-    const detail = caption.locator("[data-showcase-detail]");
-    const first = showcase.locator('[data-work="ofoq"]');
-    await first.scrollIntoViewIfNeeded();
-    await expect(first).toBeInViewport();
-    await expect(detail).toHaveAttribute("href", prefix + "/work/ofoq");
-    await expect(caption.locator("h3")).toContainText(prefix ? "OFOQ" : "افق");
-    await expect(caption.locator('a[href="https://ofoqbuild.com"]')).toBeVisible();
-    await expect(caption.locator("p").last()).not.toBeEmpty();
-    await expect.poll(() => first.locator("img").evaluateAll(images =>
-      images.every(image => (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
-    await thumbs.nth(1).click();
-    await expect(showcase.locator('[data-work="karats-diamond"]')).toBeInViewport({ ratio: 0.99 });
-    await expect(detail).toHaveAttribute("href", prefix + "/work/karats-diamond");
-    await expect(caption.locator('a[href="https://karatsdiamond.shop"]')).toBeVisible();
-    await expect(caption.locator("p").last()).toContainText(prefix === "/en" ? "demonstration" : prefix === "/it" ? "demo" : "نسخهٔ نمایشی");
-    await expect(thumbs.nth(1)).toHaveAttribute("aria-pressed", "true");
-    if (width === 1440) await arrows.last().press("Enter");
-    else await rail.press(prefix ? "ArrowRight" : "ArrowLeft");
-    const instagram = showcase.locator('[data-work="instagram-portfolio"]');
-    await expect(instagram).toBeInViewport({ ratio: 0.99 });
-    await expect(detail).toHaveAttribute("href", prefix + "/services/instagram-management#instagram-portfolio");
-    await expect(instagram.locator("img")).toHaveCount(2);
-    await expect(caption.locator("h3")).toContainText(prefix ? "Instagram" : "اینستاگرام");
-    if (width === 1440) await arrows.last().click();
-    else await rail.press("Home");
-    await expect(first).toBeInViewport({ ratio: 0.99 });
-    if (width === 1440) await arrows.first().click();
-    else await thumbs.last().click();
-    await expect(thumbs.last()).toHaveAttribute("aria-pressed", "true");
-    await expect(detail).toHaveAttribute("href", prefix + "/services/instagram-management#instagram-portfolio");
-    await thumbs.first().click();
-    await expect(detail).toHaveAttribute("href", prefix + "/work/ofoq");
-    await detail.click();
-    await expect(page).toHaveURL(new RegExp(prefix + "/work/ofoq$"));
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const preview = page.locator("#instagram-work");
+    const cards = preview.locator("[data-instagram-project]");
+    await expect(cards).toHaveCount(3);
+    await expect(preview.getByRole("heading", { level: 2 })).toContainText(prefix ? "Instagram" : "اینستاگرام");
+    await expect(page.locator("#work [data-work]")).toHaveCount(0);
+    await expect(page.locator("#work article[data-project]")).toHaveCount(3);
+    const rail = cards.first().locator("..");
+
+    for (const handle of handles) {
+      const card = preview.locator(`[data-instagram-project="${handle}"]`);
+      await card.scrollIntoViewIfNeeded();
+      await expect(card.locator("[data-instagram-phone]")).toHaveCount(1);
+      await expect(card.locator(`a[href="https://www.instagram.com/${handle}/"]`)).toBeVisible();
+      await expect.poll(() => card.locator("img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    }
+
+    for (const width of [320, 390, 768, 1120, 1121, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const layout = await rail.evaluate(grid => ({
+        scrollWidth: grid.scrollWidth,
+        clientWidth: grid.clientWidth,
+        minimumPhoneWidth: Math.min(...Array.from(grid.querySelectorAll<HTMLElement>("[data-instagram-phone]")).map(phone => phone.offsetWidth)),
+      }));
+      expect(layout.minimumPhoneWidth).toBeGreaterThanOrEqual(170);
+      if (width <= 1120) {
+        expect(layout.scrollWidth).toBeGreaterThan(layout.clientWidth);
+      } else {
+        expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth + 1);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+
+    const all = preview.locator(`a[href="${prefix}/services/instagram-management#instagram-portfolio"]`);
+    await expect(all).toBeVisible();
+    await all.click();
+    await expect(page).toHaveURL(new RegExp(`${prefix}/services/instagram-management#instagram-portfolio$`));
+    await expect(page.locator("#instagram-portfolio [data-instagram-project]")).toHaveCount(6);
   }
   await page.goto("/en");
   await page.locator('#work a[href="/en/work/ofoq"]').first().click();
   await expect(page).toHaveURL(/\/en\/work\/ofoq$/);
+});
+
+test("the about page shows the office address in each language", async ({ page }) => {
+  for (const [prefix, address] of [
+    ["", "گیلان، رشت، چهارراه میکاییل، جنب کوچهٔ یاس، ساختمان واحدهای فناور"],
+    ["/en", "Technology Units Building, next to Yas Alley, Mikaeil Crossroads, Rasht, Gilan, Iran"],
+    ["/it", "Edificio delle unità tecnologiche, accanto a vicolo Yas, incrocio Mikaeil, Rasht, Gilan, Iran"],
+  ] as const) {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(`${prefix}/about`);
+    await expect(page.locator("main address")).toHaveText(address);
+    await expect(page.locator("main address")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  }
 });
 
 test("mobile visitors can see the three services and current starting prices", async ({ page }) => {

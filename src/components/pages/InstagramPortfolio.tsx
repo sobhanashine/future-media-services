@@ -91,6 +91,29 @@ function InstagramProjectCard({ project, locale }: { project: InstagramPortfolio
   );
 }
 
+export function InstagramPortfolioPreview({ locale }: { locale: Locale }) {
+  const text = instagramPortfolioCopy[locale];
+
+  return (
+    <section className={`${s.portfolio} ${s.preview}`} id="instagram-work" aria-labelledby="instagram-work-title">
+      <header className={s.header} data-reveal>
+        <div>
+          <h2 id="instagram-work-title">{text.title}</h2>
+          <p>{text.previewIntro}</p>
+        </div>
+        <Link className="button button--outline" href={localePath(locale, `/services/instagram-management#${instagramPortfolioAnchor}`)}>
+          {text.allPortfolio}<ArrowIcon />
+        </Link>
+      </header>
+      <div className={`${s.grid} ${s.previewGrid}`} role="group" aria-label={text.title}>
+        {featuredInstagramProjects.slice(0, 3).map(project => (
+          <InstagramProjectCard key={project.handle} project={project} locale={locale} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function ArchiveProfile({ profile }: { profile: InstagramProfile }) {
   const identity = (
     <>

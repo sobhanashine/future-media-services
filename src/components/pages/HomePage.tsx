@@ -2,7 +2,7 @@ import { ServiceOverview } from "@/components/landing/ServiceOverview";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/layout/JsonLd";
-import { StudioWork } from "@/components/landing/StudioWork";
+import { InstagramPortfolioPreview } from "@/components/pages/InstagramPortfolio";
 import { PricingPreview } from "@/components/landing/PricingPreview";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { Icon } from "@/components/landing/StudioVisuals";
@@ -61,18 +61,16 @@ export async function HomePage({ locale }: { locale: Locale }) {
     <div className={s.homeServices}><ServiceOverview locale={locale} offerActive={offerActive} /></div>
     <div className="container-shell" data-reveal><BrandReel locale={locale} /></div>
 
-    <section id="work" className={`container-shell ${s.portfolio}`} aria-labelledby="work-title">
-      <header className={s.portfolioHeading} data-reveal>
-        <div>
-          <h2 id="work-title">{t.workTitle}</h2>
-          <p>{t.workBody}</p>
-        </div>
-        <Link className="button button--outline" href={localePath(locale,"/work")}>{t.allWork}<ArrowIcon /></Link>
-      </header>
-      <StudioWork locale={locale} />
-      <h3 className={s.websiteWorkHeading} data-reveal>{t.websiteWorkTitle}</h3>
-      <WorkEdition locale={locale} />
-    </section>
+    <div id="work" className={`container-shell ${s.portfolio}`}>
+      <InstagramPortfolioPreview locale={locale} />
+      <section className={s.websiteWork} aria-labelledby="website-work-title">
+        <header className={s.portfolioHeading} data-reveal>
+          <h2 id="website-work-title">{t.websiteWorkTitle}</h2>
+          <Link className="button button--outline" href={localePath(locale, "/work")}>{t.allWork}<ArrowIcon /></Link>
+        </header>
+        <WorkEdition locale={locale} />
+      </section>
+    </div>
 
     {offerActive && <div className="container-shell" data-reveal>
       <YaldaOffer locale={locale} href={localePath(locale, "/services/instagram-management#service-pricing-title")} />
