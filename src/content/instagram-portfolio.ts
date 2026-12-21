@@ -153,6 +153,12 @@ export const featuredInstagramProjects: InstagramPortfolioProject[] = [
   },
 ];
 
+export const instagramPreviewProjects = [
+  "noora.skinhouse",
+  "pettopofficial",
+  "thermowood.sirjan",
+].flatMap(handle => featuredInstagramProjects.filter(project => project.handle === handle));
+
 export const otherInstagramCollaborations: { industry: Localized; profiles: InstagramProfile[] }[] = [
   {
     industry: { fa: "چوب و ساختمان", en: "Wood & construction", it: "Legno ed edilizia" },

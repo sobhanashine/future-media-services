@@ -979,13 +979,14 @@ for (const width of [320, 390, 768, 1440, 2560]) {
 }
 
 test("the homepage previews real Instagram profiles in readable phone frames and links to the full gallery", async ({ page }) => {
-  const handles = ["noora.skinhouse", "pooyanwood", "thermowood.sirjan"];
+  const handles = ["noora.skinhouse", "pettopofficial", "thermowood.sirjan"];
   for (const prefix of ["", "/en", "/it"]) {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(prefix || "/");
     const preview = page.locator("#instagram-work");
     const cards = preview.locator("[data-instagram-project]");
     await expect(cards).toHaveCount(3);
+    expect(await cards.evaluateAll(elements => elements.map(element => element.getAttribute("data-instagram-project")))).toEqual(handles);
     await expect(preview.getByRole("heading", { level: 2 })).toContainText(prefix ? "Instagram" : "اینستاگرام");
     await expect(page.locator("#work [data-work]")).toHaveCount(0);
     await expect(page.locator("#work article[data-project]")).toHaveCount(3);

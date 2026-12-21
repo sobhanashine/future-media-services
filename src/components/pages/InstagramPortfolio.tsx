@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import {
   featuredInstagramProjects,
+  instagramPreviewProjects,
   instagramPortfolioCopy,
   otherInstagramCollaborations,
   type InstagramPortfolioProject,
@@ -106,7 +107,7 @@ export function InstagramPortfolioPreview({ locale }: { locale: Locale }) {
         </Link>
       </header>
       <div className={`${s.grid} ${s.previewGrid}`} role="group" aria-label={text.title}>
-        {featuredInstagramProjects.slice(0, 3).map(project => (
+        {instagramPreviewProjects.map(project => (
           <InstagramProjectCard key={project.handle} project={project} locale={locale} />
         ))}
       </div>
