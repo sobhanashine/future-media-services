@@ -80,49 +80,17 @@ The initial Instagram account review is free.
 - Human voice-over on selected reels without AI
 - Sourcing photos and videos from reputable sites and channels and editing them for your brand when needed
 
-### Individual Instagram services
-
-- Audience outreach campaign — 7,500,000 toman for three months. Customer acquisition through targeted engagement, direct-message and comment marketing on relevant accounts, content likes and story views.
-- Post or reel with front and back covers — From 800,000 toman. For videos from 10 seconds to 3 minutes, with up to 48 hours for design. Email us for a custom edit or a video longer than 3 minutes.
-- Photo story — 250,000 to 1,000,000 toman
-- Motion story — 450,000 to 1,500,000 toman
-Email us for custom story pricing. Story video editing takes up to 5 hours.
-
-### Build a monthly estimate
-
-Choose monthly content quantities and optional services. Individual design commissions have their own rates above.
-
-- Stories (Standard) — 50,000 toman
-- Stories (Motion) — 80,000 toman
-- Posts — 100,000 toman
-- Promotion or competition banners — 60,000 toman
-
-Optional services
-
-- Reel cover and back cover — 200,000 toman
-- Saved story and cover — 150,000 toman
-- Logotype design — 100,000 toman
-- Profile bio setup — 50,000 toman
-- Account recovery — 500,000 toman
-- Content calendar — 300,000 toman
-- Scriptwriting — 400,000 toman
-- Account security — 200,000 toman
-- Support — 100,000 toman
-
-https://futuremservices.ir/en/services/instagram-management/#instagram-estimator
-
 ## Smart support across platforms
 
 [Service and plan comparison](https://futuremservices.ir/en/services/smart-support#service-pricing-title)
 
 | Plan | One-month fee | 3-month offer (total) | Monthly AI replies | Team access |
 | --- | ---: | ---: | ---: | --- |
-| Trial | Free | — | 100 | — |
 | Basic | 3,000,000 toman | 7,800,000 toman | 500 | 1 manager |
 | Growth | 5,500,000 toman | 12,300,000 toman | 2,000 | 1 manager and 2 teammates |
 | Professional | Contact for price | — | 5,000 | 1 manager and 5 teammates |
 
-All plans include unlimited human replies across channels. The free trial includes three days of unlimited smart Instagram DMs. Paid plans use a business knowledge base and include unlimited customers and smart Instagram DMs.
+All plans include unlimited human replies across channels, use a business knowledge base and include unlimited customers and smart Instagram DMs.
 
 [Contact us](https://futuremservices.ir/en/contact#message) to arrange a three-day trial of any paid plan or request a quote for Professional.
 

@@ -42,6 +42,8 @@ export type PricingCopy = {
   mobileCarousel?: { hint: string };
 };
 
+export type ConsultationCopy = { title: string; body: string };
+
 export type Service = {
   slug: string;
   title: string;
@@ -56,6 +58,7 @@ export type Service = {
   overview: string;
   workflow: { title: string; body: string }[];
   idealFor: string[];
+  consultation: ConsultationCopy;
   plans?: PricingPlan[];
   pricing?: PricingCopy;
   sharedPlanTitle?: string;
@@ -110,6 +113,7 @@ export type SiteCopy = {
   work: {
     title: string;
     intro: string;
+    consultation: ConsultationCopy;
   };
   social: { title: string; body: string; href: string; tag: string }[];
   about: {
@@ -149,7 +153,6 @@ export type SiteCopy = {
     deliverables: string;
     approach: string;
     idealFor: string;
-    ctaTitle: string;
   };
   common: {
     explore: string;
@@ -277,6 +280,10 @@ export const copy: Record<Locale, SiteCopy> = {
           { title: "کنترل و تحویل", body: "موبایل، سرعت، SEO فنی و محتوا بررسی می‌شود؛ سپس پنل و مسیر ادامه کار را تحویل می‌دهیم." },
         ],
         idealFor: ["برند شخصی یا کسب‌وکاری که به یک حضور حرفه‌ای نیاز دارد", "شرکتی که می‌خواهد خدمات و نمونه‌کارهایش را شفاف‌تر ارائه کند", "فروشگاهی که مسیر خرید سریع و قابل‌اعتماد می‌خواهد"],
+        consultation: {
+          title: "برای طراحی سایتتان راهنمایی می‌خواهید؟",
+          body: "دربارهٔ نوع سایت، امکانات موردنیاز، زمان و بودجه‌تان صحبت کنیم تا پلن مناسب را انتخاب کنید.",
+        },
         plans: [
           {
             name: "شخصی",
@@ -350,6 +357,10 @@ export const copy: Record<Locale, SiteCopy> = {
           { title: "گزارش و بهبود", body: "در پایان هر ماه، روند انتشار و داده‌های قابل‌دسترسی را مرور می‌کنیم و برای ماه بعد جهت می‌دهیم." },
         ],
         idealFor: ["کسب‌وکاری که انتشار منظم و هویت بصری یکپارچه می‌خواهد", "تیمی که می‌خواهد تولید محتوا را با یک تقویم مشخص پیش ببرد", "برندی که به گزارش ماهانه و ارتباط روشن نیاز دارد"],
+        consultation: {
+          title: "کدام پلن برای پیج شما مناسب است؟",
+          body: "دربارهٔ تعداد پست، استوری و ریلز موردنیازتان با تیم ما صحبت کنید تا پلن مناسب پیجتان را پیدا کنیم.",
+        },
         pricing: {
           eyebrow: "پلن‌های مدیریت اینستاگرام",
           title: "تعرفهٔ ماهانهٔ ادمینی اینستاگرام",
@@ -434,6 +445,10 @@ export const copy: Record<Locale, SiteCopy> = {
     work: {
       title: "نمونه‌کارهای فیوچر مدیا",
       intro: "از بین پروژه‌های طراحی سایت و مدیریت اینستاگرام انتخاب کنید. جزئیات هر پروژه و تصاویر کار را ببینید.",
+      consultation: {
+        title: "برای کسب‌وکارتان یک وب‌سایت می‌خواهید؟",
+        body: "دربارهٔ سایت موردنیاز، امکانات و بودجه‌تان با تیم فیوچر مدیا صحبت کنید تا مسیر اجرای پروژه را مشخص کنیم.",
+      },
     },
     social: [
       {
@@ -457,7 +472,7 @@ export const copy: Record<Locale, SiteCopy> = {
     ],
     about: {
       eyebrow: "درباره FMS",
-      title: "تیم پشت سایت و پیج شما",
+      title: "درباره فیوچر مدیا سرویسز",
       intro: "ما در فیوچر مدیا سرویسز طراحی سایت، برنامه‌نویسی و تولید محتوای اینستاگرام را در یک تیم پیش می‌بریم.",
       statement: "کار ما از یک سؤال شروع می‌شود. مشتری وقتی به سایت یا پیج شما می‌رسد، دنبال چه چیزی می‌گردد؟",
       values: [
@@ -468,7 +483,7 @@ export const copy: Record<Locale, SiteCopy> = {
     },
     contact: {
       eyebrow: "تماس با FMS",
-      title: "دربارهٔ پروژه‌تان صحبت کنیم",
+      title: "تماس با فیوچر مدیا",
       intro: "برای انتخاب خدمت و بررسی زمان و هزینهٔ اجرا با تیم فیوچر مدیا تماس بگیرید.",
       briefLabel: "پیش از تماس",
       estimateNote: "برای برآورد هزینه، امکانات سایت یا تعداد پست و استوری موردنظرتان را مشخص کنید. برای پشتیبانی هوشمند، تعداد تقریبی پیام‌های ماهانه و اعضای تیم را بگویید.",
@@ -507,7 +522,6 @@ export const copy: Record<Locale, SiteCopy> = {
       deliverables: "خروجی‌های قابل تعریف",
       approach: "رویکرد اجرا",
       idealFor: "این خدمت برای چه کسانی مناسب است؟",
-      ctaTitle: "برای انتخاب پلن مشاوره می‌خواهید؟",
     },
     common: {
       explore: "مشاهده جزئیات",
@@ -521,7 +535,7 @@ export const copy: Record<Locale, SiteCopy> = {
       home: "بازگشت به خانه",
       skipToContent: "رفتن به محتوای اصلی",
       privacy: "حریم خصوصی",
-      homeAria: "خانه FMS",
+      homeAria: "صفحهٔ اصلی فیوچر مدیا سرویسز (FMS)",
       mainNavAria: "پیمایش اصلی",
       mobileNavAria: "پیمایش موبایل",
       footerNavAria: "پیمایش پایین صفحه",
@@ -591,6 +605,10 @@ export const copy: Record<Locale, SiteCopy> = {
           { title: "Check and hand over", body: "We review mobile, performance, technical SEO and content, then hand over the CMS and next-step guidance." },
         ],
         idealFor: ["A personal brand or business that needs a credible digital home", "A company that wants to explain its services and work more clearly", "A shop that needs a fast, trustworthy buying journey"],
+        consultation: {
+          title: "Let’s plan your website",
+          body: "Tell us what your website needs, your timeline and your budget. We’ll help you choose the right plan.",
+        },
         plans: [
           {
             name: "Personal",
@@ -664,6 +682,10 @@ export const copy: Record<Locale, SiteCopy> = {
           { title: "Report and improve", body: "At the end of each month, we review the publishing rhythm and available data, then set direction for the next one." },
         ],
         idealFor: ["A business that needs consistent publishing and a unified visual identity", "A team that wants to work from a defined content calendar", "A brand that needs monthly reporting and clear communication"],
+        consultation: {
+          title: "Which Instagram plan fits your page?",
+          body: "Tell us how many posts, stories and reels you need each month. We’ll help you choose a plan.",
+        },
         pricing: {
           eyebrow: "Instagram management plans",
           title: "Three levels for consistent content management.",
@@ -748,6 +770,10 @@ export const copy: Record<Locale, SiteCopy> = {
     work: {
       title: "Our work",
       intro: "Explore the designs, our role and the technology behind each project. The case studies include screenshots and links to the sites or demos.",
+      consultation: {
+        title: "Let’s talk about your new website",
+        body: "Tell the Future Media Services team what your business needs, which features matter and what budget you have in mind.",
+      },
     },
     social: [
       {
@@ -771,7 +797,7 @@ export const copy: Record<Locale, SiteCopy> = {
     ],
     about: {
       eyebrow: "About FMS",
-      title: "The team behind your website and content",
+      title: "About Future Media Services",
       intro: "Future Media Services brings web designers, developers and content creators together to build websites and manage Instagram for businesses.",
       statement: "At handover, your customers should be able to find what they need and your team should know how to update the site.",
       values: [
@@ -782,7 +808,7 @@ export const copy: Record<Locale, SiteCopy> = {
     },
     contact: {
       eyebrow: "Contact FMS",
-      title: "Let’s talk about your project",
+      title: "Contact Future Media Services",
       intro: "Tell us about your website or Instagram project. Our team will reply by email about the scope, timing and cost.",
       briefLabel: "Before you write",
       estimateNote: "An initial estimate is more precise if you know the site type, languages, available content and preferred timing.",
@@ -821,7 +847,6 @@ export const copy: Record<Locale, SiteCopy> = {
       deliverables: "Possible deliverables",
       approach: "How it comes together",
       idealFor: "Who this is for",
-      ctaTitle: "Need help choosing a plan?",
     },
     common: {
       explore: "Explore service",
@@ -835,7 +860,7 @@ export const copy: Record<Locale, SiteCopy> = {
       home: "Back home",
       skipToContent: "Skip to main content",
       privacy: "Privacy",
-      homeAria: "FMS home",
+      homeAria: "Future Media Services (FMS) home",
       mainNavAria: "Main navigation",
       mobileNavAria: "Mobile navigation",
       footerNavAria: "Footer navigation",

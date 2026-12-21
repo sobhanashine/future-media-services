@@ -13,7 +13,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
     <div className={s.page}>
       <IllustratedBanner locale={locale} subject="message" title={contact.title} category={contact.eyebrow} />
       <div className={`container-shell ${s.contactHero}`}>
-        <div className={s.lead}>
+        <div className={s.lead} data-reveal>
           <p className={s.dek}>{contact.intro}</p>
           <div className={s.callNotes}>
             <p className={s.label}>{contact.briefLabel}</p>
@@ -23,14 +23,14 @@ export function ContactPage({ locale }: { locale: Locale }) {
           </div>
         </div>
         {locale === "fa" ? (
-          <section id="phone" className={s.callPanel} aria-labelledby="phone-title">
+          <section id="phone" className={s.callPanel} aria-labelledby="phone-title" data-reveal>
             <h2 id="phone-title">{contactLabel.fa}</h2>
             <a className={`button button--light ${s.directCall}`} href={phoneHref}>
               <Icon name="handset" />تماس با فیوچر مدیا
             </a>
           </section>
         ) : (
-          <section id="message" className={s.callbackPanel} aria-labelledby="message-title">
+          <section id="message" className={s.callbackPanel} aria-labelledby="message-title" data-reveal>
             <span id="callback" aria-hidden="true" />
             <h2 id="message-title">{contactLabel[locale]}</h2>
             <ContactForm locale={locale} showRedirectStatus />

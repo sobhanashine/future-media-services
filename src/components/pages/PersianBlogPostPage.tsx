@@ -13,15 +13,15 @@ export function PersianBlogPostPage({ post }: { post: BlogPost }) {
       <header className={`container-shell ${s.articleHero}`}>
         <div className={s.articleHead}>
           <Link className={s.back} href="/blog"><ArrowIcon direction="left" />بازگشت به بلاگ</Link>
-          <p className={s.label}>{post.category}</p>
-          <h1>{post.title}</h1><p className={s.excerpt}>{post.excerpt}</p>
+          <p className={s.label} data-enter="label">{post.category}</p>
+          <h1 data-enter="title">{post.title}</h1><p className={s.excerpt} data-enter="body">{post.excerpt}</p>
           <div className={s.byline}>
             <span>{post.authorName}</span>
             <time dateTime={post.publishedAt}>انتشار {articleDate(post.publishedAt)}</time>
             <span>{formatNumber(post.readingTime,"fa")} دقیقه مطالعه</span>
           </div>
         </div>
-        <div className={s.articleCover}><BlogVisual post={post}/></div>
+        <div className={s.articleCover} data-enter="visual"><BlogVisual post={post}/></div>
       </header>
       <div className={`container-shell ${s.readingLayout}`}>
         <nav className={s.outline} aria-label="فهرست این نوشته">

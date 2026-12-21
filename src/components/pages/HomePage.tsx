@@ -2,10 +2,11 @@ import { ServiceOverview } from "@/components/landing/ServiceOverview";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/layout/JsonLd";
-import { StudioWork } from "@/components/landing/StudioWork";
+import { InstagramPortfolioPreview } from "@/components/pages/InstagramPortfolio";
 import { PricingPreview } from "@/components/landing/PricingPreview";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { BrandReel, Icon } from "@/components/landing/StudioVisuals";
+import { Icon } from "@/components/landing/StudioVisuals";
+import { BrandReel } from "@/components/landing/BrandReel";
 import { StudioTeam } from "@/components/landing/StudioScenes";
 import { WorkEdition } from "@/components/landing/WorkEdition";
 import { ContactForm } from "./ContactForm";
@@ -25,7 +26,7 @@ const journalGuides = [
 ] as const;
 
 function Intro({ words, id, body, children }: { words: readonly [string, string, string]; id?: string; body?: string; children?: ReactNode }) {
-  return <header className={s.sectionIntro}>
+  return <header className={s.sectionIntro} data-reveal>
     <p className="eyebrow">{words[0]}</p>
     <h2 id={id}>{words[1]}{" "}<span>{words[2]}</span></h2>
     {body && <p className={s.description}>{body}</p>}
@@ -46,42 +47,43 @@ export async function HomePage({ locale }: { locale: Locale }) {
     <section className={s.welcome} aria-labelledby="page-title">
       <div className={`container-shell ${s.welcomeInner}`}>
         <div className={s.pitch}>
-          <p className="eyebrow">{content.hero.eyebrow}</p>
-          <h1 id="page-title">{content.hero.title}{" "}<span>{content.hero.accent}</span></h1>
-          <p className={s.intro}>{content.hero.body}</p>
-          <div className={s.actions}>
+          <p className="eyebrow" data-enter="label">{content.hero.eyebrow}</p>
+          <h1 id="page-title" data-enter="title">{content.hero.title}{" "}<span>{content.hero.accent}</span></h1>
+          <p className={s.intro} data-enter="body">{content.hero.body}</p>
+          <div className={s.actions} data-enter="actions">
             <Link className="button" href={localePath(locale, "/services")}>{t.servicesLink}<ArrowIcon direction="right" /></Link>
             <a href={locale === "fa" ? phoneHref : "#contact"} className="button button--outline"><Icon name={locale === "fa" ? "handset" : "mail"} />{contactLabel[locale]}</a>
           </div>
         </div>
-        <div className={s.team}><StudioTeam /></div>
+        <div className={s.team} data-enter="visual"><StudioTeam /></div>
       </div>
     </section>
     <div className={s.homeServices}><ServiceOverview locale={locale} offerActive={offerActive} /></div>
-    <div className="container-shell"><BrandReel locale={locale} /></div>
+    <div className="container-shell" data-reveal><BrandReel locale={locale} /></div>
 
-    <section id="work" className={`container-shell ${s.portfolio}`} aria-labelledby="work-title">
-      <div className={s.portfolioHeading}>
-        <Intro words={t.work} id="work-title" body={t.workBody}>
-          <Link className={s.more} href={localePath(locale,"/work")}>{t.allWork}<ArrowIcon /></Link>
-        </Intro>
-        <StudioWork locale={locale} />
-      </div>
-      <WorkEdition locale={locale} />
-    </section>
+    <div id="work" className={`container-shell ${s.portfolio}`}>
+      <InstagramPortfolioPreview locale={locale} />
+      <section className={s.websiteWork} aria-labelledby="website-work-title">
+        <header className={s.portfolioHeading} data-reveal>
+          <h2 id="website-work-title">{t.websiteWorkTitle}</h2>
+          <Link className="button button--outline" href={localePath(locale, "/work")}>{t.allWork}<ArrowIcon /></Link>
+        </header>
+        <WorkEdition locale={locale} />
+      </section>
+    </div>
 
-    {offerActive && <div className="container-shell">
+    {offerActive && <div className="container-shell" data-reveal>
       <YaldaOffer locale={locale} href={localePath(locale, "/services/instagram-management#service-pricing-title")} />
     </div>}
     <PricingPreview locale={locale} offerActive={offerActive} />
 
     <section id="about" className={`container-shell ${s.about}`} aria-labelledby="about-statement">
-      <div>
+      <div data-reveal>
         <p className="eyebrow">{t.aboutTag}</p>
         <h2 id="about-statement">{content.about.title}</h2>
         <Link className={s.more} href={localePath(locale, "/about")}>{t.aboutLink}<ArrowIcon /></Link>
       </div>
-      <p>{t.about}</p>
+      <p data-reveal>{t.about}</p>
     </section>
 
     <section className={`container-shell ${s.journal}`} aria-labelledby="journal-title">
@@ -89,7 +91,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <div className={s.threeGrid}>{journalGuides.map(({ slug, icon }) => {
         const post = findPersianBlogPost(slug);
         if (!post) return null;
-        return <Link key={slug} href={localePath(locale, "/blog/" + slug)} className={s.story}>
+        return <Link key={slug} href={localePath(locale, "/blog/" + slug)} className={s.story} data-reveal="card">
           <div className={s.cardTop}><Icon name={icon} />{locale === "fa" && <small>{formatNumber(post.readingTime, locale)} {t.readingTime}</small>}</div>
           <h3>{locale === "fa" ? post.title : guideEditions[slug][locale].title}</h3>
           <span>{t.read}<ArrowIcon /></span>
@@ -99,11 +101,11 @@ export async function HomePage({ locale }: { locale: Locale }) {
 
     <section id="faq" className={`container-shell ${s.faq}`} aria-labelledby="faq-title">
       <Intro words={t.faq} id="faq-title" body={t.faqBody}><Link href={localePath(locale,"/faq")} className={s.more}>{t.faqAll}<ArrowIcon /></Link></Intro>
-      <div className={s.faqList}>{faq.map(item => <details key={item.question}><summary>{item.question}<i aria-hidden="true"/></summary><p>{item.answer}</p></details>)}</div>
+      <div className={s.faqList} data-reveal>{faq.map(item => <details key={item.question}><summary>{item.question}<i aria-hidden="true"/></summary><p>{item.answer}</p></details>)}</div>
     </section>
     <section id="contact" className={`container-shell ${s.contact}`} aria-labelledby="contact-title">
       <Intro words={t.contact} id="contact-title" body={t.contactBody} />
-      <div className={s.homeCallback}>
+      <div className={s.homeCallback} data-reveal>
         {locale === "fa" ? (
           <a className={`button ${s.phone}`} href={phoneHref}><Icon name="handset" />تماس با فیوچر مدیا</a>
         ) : <ContactForm locale={locale} />}

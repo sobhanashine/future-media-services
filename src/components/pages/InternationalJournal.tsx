@@ -57,11 +57,11 @@ export function InternationalJournal({ locale }: { locale: InternationalLocale }
     }} />
     <IllustratedBanner locale={locale} title={t.title} category={t.label} subject="journal" />
     <div className={`container-shell ${s.archiveHero}`}>
-      <header className={s.masthead}>
+      <header className={s.masthead} data-reveal>
         <p>{t.intro}</p>
         <a className={s.textAction} href="#guides">{t.all}<ArrowIcon direction="down" /></a>
       </header>
-      <article className={s.feature}>
+      <article className={s.feature} data-reveal>
         {post && <BlogVisual post={post} />}
         <div className={s.featureText}><p className={s.label}>{t.featured}</p>
           <h2><Link href={url(featured)}>{featureCopy.title}</Link></h2><p>{featureCopy.intro}</p>
@@ -74,7 +74,7 @@ export function InternationalJournal({ locale }: { locale: InternationalLocale }
         <h2>{category}</h2>
         <div className={s.cardGrid}>{guideSlugs.filter(slug => slug !== featured && serviceIndex(slug) === index).map(slug => {
           const guide = guideEditions[slug][locale];
-          return <article key={slug} className={s.card}>
+          return <article key={slug} className={s.card} data-reveal="card">
             <h3><Link href={url(slug)}>{guide.title}</Link></h3><p>{guide.intro}</p>
             <Link className={s.cardLink} href={url(slug)} aria-label={t.read + " — " + guide.title}>{t.read}<ArrowIcon /></Link>
           </article>;
@@ -101,10 +101,10 @@ export function InternationalGuidePage({ locale, slug }: { locale: International
     <header className={`container-shell ${s.articleHero}`}>
       <div className={s.articleHead}>
         <Link className={s.back} href={localePath(locale, "/blog")}><ArrowIcon direction="left" />{t.back}</Link>
-        <p className={s.label}>{t.categories[category]}</p><h1>{title}</h1><p className={s.excerpt}>{intro}</p>
+        <p className={s.label} data-enter="label">{t.categories[category]}</p><h1 data-enter="title">{title}</h1><p className={s.excerpt} data-enter="body">{intro}</p>
         <div className={s.byline}>Future Media Services</div>
       </div>
-      {post && <div className={s.articleCover}><BlogVisual post={post} /></div>}
+      {post && <div className={s.articleCover} data-enter="visual"><BlogVisual post={post} /></div>}
     </header>
     <div className={`container-shell ${s.readingLayout}`}>
       <nav className={s.outline} aria-label={t.contents}><details><summary>{t.contents}<i aria-hidden="true" /></summary>

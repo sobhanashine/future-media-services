@@ -15,6 +15,29 @@
 .values article:nth-child(2) p { color: inherit; }
 .dek { color: var(--copy); font-size: var(--lead); max-width: 540px; }
 .lead :global(.button) { margin-block-start: 24px; }
+.office {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-block-start: 24px;
+  padding: clamp(14px, 1.6vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--mist);
+}
+.officeIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--studio-red);
+}
+.officeIcon svg { width: 22px; height: 22px; }
+.office h2 { font-size: 19px; margin-block-end: 6px; }
+.office address { font-style: normal; color: var(--copy); line-height: 1.7; }
 .studioBoard {
   position: relative;
   aspect-ratio: 1.4;

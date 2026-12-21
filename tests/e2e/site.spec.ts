@@ -24,10 +24,12 @@ test("mobile navigation fills the viewport, traps focus and opens standalone pag
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const toggle = page.getByRole("button", { name: "بازکردن منو" });
+  await expect(page.locator("a.header-cta")).toHaveAttribute("href", "tel:+989116004866");
   const menu = page.getByRole("navigation", { name: "پیمایش موبایل" });
   await toggle.click();
   const sheet = page.getByRole("dialog", { name: "پیمایش موبایل" });
   await expect(sheet).toBeVisible();
+  await expect(sheet.getByRole("button", { name: "بستن منو" })).toBeFocused();
   await expect(sheet.getByRole("link", { name: "تماس تلفنی" })).toHaveAttribute("href", "tel:+989116004866");
   await expect.poll(() => sheet.evaluate(el => ({ width: el.clientWidth, height: el.clientHeight }))).toEqual({ width: 390, height: 844 });
   for (let i = 0; i < 4; i++) {
@@ -45,6 +47,47 @@ test("mobile navigation fills the viewport, traps focus and opens standalone pag
   await expect(page.getByRole("heading", {level: 1})).toBeVisible();
 });
 
+test("mobile menu transitions in both directions and keeps a discreet wordmark focus indicator", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "بازکردن منو" });
+  const sheet = page.locator("#mobile-menu");
+  const close = sheet.getByRole("button", { name: "بستن منو" });
+  const brand = sheet.getByText("Future Media Services.", { exact: true });
+
+  await sheet.evaluate(menu => {
+    menu.addEventListener("transitionrun", event => {
+      if (event.target !== menu || (event as TransitionEvent).propertyName !== "opacity") return;
+      menu.setAttribute(menu.hasAttribute("data-visible") ? "data-motion-open" : "data-motion-close", "");
+    });
+  });
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(close).toBeFocused();
+  await expect(brand).not.toBeFocused();
+  await expect(sheet).toHaveAttribute("data-motion-open", "");
+  await page.keyboard.press("Shift+Tab");
+  await expect(brand).toBeFocused();
+  await expect(brand).toHaveCSS("outline-style", "none");
+  await expect(brand).toHaveCSS("text-decoration-line", "underline");
+  await expect(sheet).toHaveCSS("opacity", "1");
+
+  await close.click();
+  await expect(sheet).toHaveAttribute("data-motion-close", "");
+  await expect(sheet).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await toggle.click();
+  await expect(close).toBeFocused();
+  expect(await sheet.evaluate(menu => menu.getAnimations().length)).toBe(0);
+  await close.click();
+  await expect(sheet).toBeHidden();
+  await expect(page.locator("body")).not.toHaveAttribute("data-menu-open", "true");
+});
+
 test("home and contact pages offer the contact method for the current language", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator(".site-footer");
@@ -60,8 +103,10 @@ test("home and contact pages offer the contact method for the current language",
   await expect(footer.getByRole("link", { name: /اینستاگرام Future Media Services/ })).toHaveAttribute("href", "https://www.instagram.com/future.m.services/");
   await expect(footer.getByRole("link", { name: "همه خدمات" })).toHaveAttribute("href", "/services");
   await expect(footer.getByRole("link", { name: "نمونه‌کارها" })).toHaveAttribute("href", "/work");
-  await page.locator(".header-cta").click();
-  await expect(page).toHaveURL(/\/contact#phone$/);
+  await expect(page.locator("a.header-cta")).toHaveAttribute("href", "tel:+989116004866");
+  await footer.getByRole("link", { name: "تماس", exact: true }).click();
+  await expect(page).toHaveURL(/\/contact$/);
+  await phone.scrollIntoViewIfNeeded();
   await expect(phone).toBeInViewport();
   await expect(phone).toHaveAttribute("href", "tel:+989116004866");
   await expect(page.locator("body")).not.toContainText("0911 600 4866");
@@ -113,6 +158,94 @@ test("each featured project has a working detail link, a live destination and lo
   await expect(page).toHaveURL(/\/en\/work\/simone-food$/);
 });
 
+test("the client marks and footer social logos link to their own websites", async ({ page }) => {
+  await page.goto("/");
+  const brands = page.getByRole("group", { name: "برندهایی که با آن‌ها کار کرده‌ایم" });
+  const destinations = {
+    OFOQ: "https://ofoqbuild.com",
+    ERMETES: "https://www.ermetes.it/",
+    "Simone Food": "https://simonefood.ir",
+    "Nafis Teb": "https://nafis-teb.ir",
+    Karats: "https://karatsdiamond.shop",
+  };
+  await expect(brands.getByRole("link")).toHaveCount(5);
+  for (const [name, href] of Object.entries(destinations)) {
+    const mark = brands.getByRole("link", { name, exact: true });
+    await expect(mark).toHaveAttribute("href", href);
+    await expect(mark).toHaveAttribute("target", "_blank");
+  }
+  const social = page.locator(".site-footer__social");
+  await expect(social.getByRole("link")).toHaveCount(3);
+  for (const href of ["https://www.instagram.com/future.m.services/", "https://www.youtube.com/@FutureMediaServices", "https://www.aparat.com/FutureMediaServices"]) {
+    const link = social.locator(`a[href="${href}"]`);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link.locator("svg path")).toBeVisible();
+  }
+});
+
+test("featured work has a horizontal swipe rail on phones and tablets in each locale", async ({ page }) => {
+  for (const prefix of ["", "/en", "/it"]) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(prefix || "/");
+    const cards = page.locator("#work article[data-project]");
+    const rail = cards.first().locator("..");
+    for (const width of [320, 390, 768, 1120]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(rail).toHaveCSS("scroll-snap-type", "x mandatory");
+      expect(await rail.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true);
+      await cards.last().scrollIntoViewIfNeeded();
+      await expect.poll(() => rail.evaluate(element => Math.abs(element.scrollLeft))).toBeGreaterThan(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+    for (const width of [1121, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(rail).toHaveCSS("scroll-snap-type", "none");
+      expect(await rail.evaluate(element => element.scrollWidth)).toBe(await rail.evaluate(element => element.clientWidth));
+    }
+  }
+});
+
+test("featured websites use real laptop and mobile screenshots with interruptible motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  for (const prefix of ["", "/en", "/it"]) {
+    await page.goto(prefix || "/");
+    const cards = page.locator("#work article[data-project]");
+    await expect(cards).toHaveCount(3);
+    for (const slug of ["ofoq", "simone-food", "ermetes"]) {
+      const card = page.locator(`#work article[data-project="${slug}"]`);
+      await card.scrollIntoViewIfNeeded();
+      for (const device of ["desktop", "mobile"]) {
+        const image = card.locator(`[data-work-device="${device}"] img`);
+        await expect(image).toBeVisible();
+        await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+        expect(decodeURIComponent(await image.getAttribute("src") ?? "")).toContain(`/projects/${slug}-${device}.webp`);
+      }
+    }
+    const first = cards.first();
+    await first.scrollIntoViewIfNeeded();
+    await page.mouse.move(0, 0);
+    const laptop = first.locator('[data-work-device="desktop"]');
+    const phone = first.locator('[data-work-device="mobile"]');
+    const restingLaptop = await laptop.evaluate(element => getComputedStyle(element).transform);
+    const restingPhone = await phone.evaluate(element => getComputedStyle(element).transform);
+    await first.hover();
+    await expect.poll(() => laptop.evaluate(element => getComputedStyle(element).transform)).not.toBe(restingLaptop);
+    await expect.poll(() => phone.evaluate(element => getComputedStyle(element).transform)).not.toBe(restingPhone);
+    await page.mouse.move(0, 0);
+    await expect.poll(() => laptop.evaluate(element => getComputedStyle(element).transform)).toBe(restingLaptop);
+    await expect.poll(() => phone.evaluate(element => getComputedStyle(element).transform)).toBe(restingPhone);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const card = page.locator("#work article[data-project]").first();
+  await card.scrollIntoViewIfNeeded();
+  const device = card.locator('[data-work-device="mobile"]');
+  const restingTransform = await device.evaluate(element => getComputedStyle(element).transform);
+  await card.hover();
+  await expect(device).toHaveCSS("transform", restingTransform);
+  expect(await card.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
+});
+
 test("website service exposes three plans and links to email enquiries", async ({ page }) => {
   await page.goto("/en/services");
   await page.locator(".service-list").getByRole("link", { name: /Website design & development/ }).click();
@@ -134,10 +267,8 @@ test("Instagram management stays local and exposes all three monthly plans", asy
   await expect(instagramService).toHaveAttribute("href", "/services/instagram-management");
   await instagramService.click();
   await expect(page).toHaveURL(/\/services\/instagram-management$/);
-  const instagramHero = page.locator(".service-detail__hero-media img");
-  await expect(instagramHero).toBeVisible();
-  await expect(instagramHero).toHaveJSProperty("complete", true);
-  expect(decodeURIComponent(await instagramHero.getAttribute("src") ?? "")).toContain("instagram-management-hero.webp");
+  await expect(page.locator(".service-detail__body")).toHaveCount(0);
+  await expect(page.locator(".service-detail__hero + #instagram-portfolio")).toBeVisible();
   await expect(page.locator(".pricing-plan")).toHaveCount(3);
   await expect(page.getByRole("heading", { name: "برنزی", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "نقره‌ای", exact: true })).toBeVisible();
@@ -148,6 +279,53 @@ test("Instagram management stays local and exposes all three monthly plans", asy
   await expect(page.locator("[data-yalda-offer]")).toHaveCount(active ? 1 : 0);
   await expect(page.getByText("خدمات مشترک در هر سه پلن")).toBeVisible();
   await expect(page.locator('a[href*="faratar.agency"]')).toHaveCount(0);
+});
+
+test("each service consultation card offers direct localized contact and fits narrow and wide screens", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [prefix, label, href] of [
+    ["", "تماس برای مشاوره", "tel:+989116004866"],
+    ["/en", "Email us", "/en/contact#message"],
+    ["/it", "Scrivici", "/it/contact#message"],
+  ]) {
+    for (const slug of ["web-development", "instagram-management", "smart-support"]) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(`${prefix}/services/${slug}`);
+      const card = page.locator(".service-detail__cta");
+      await expect(card).toHaveCount(1);
+      await expect(card.getByRole("heading", { level: 2 })).toBeVisible();
+      await expect(card.locator("p")).not.toBeEmpty();
+      await expect(card.getByRole("link")).toHaveCount(1);
+      const contact = card.getByRole("link", { name: label, exact: true });
+      await expect(contact).toHaveAttribute("href", href);
+      const illustration = card.locator('div[aria-hidden="true"] > svg');
+      await expect(illustration).toBeVisible();
+
+      for (const width of [1440, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect(contact).toBeVisible();
+        const layout = await card.evaluate(element => {
+          const bounds = element.getBoundingClientRect();
+          const action = element.querySelector("a")!.getBoundingClientRect();
+          const content = element.querySelector("h2")!.parentElement!;
+          return {
+            fitsViewport: bounds.left >= 0 && bounds.right <= document.documentElement.clientWidth,
+            contentFits: content.scrollWidth <= content.clientWidth + 1,
+            actionFits: action.left >= bounds.left && action.right <= bounds.right,
+            actionHeight: action.height,
+            actionWidth: action.width,
+            contentWidth: content.clientWidth,
+          };
+        });
+        expect(layout.fitsViewport && layout.contentFits && layout.actionFits).toBe(true);
+        expect(layout.actionHeight).toBeGreaterThanOrEqual(44);
+        if (width <= 600) {
+          await expect(illustration).toBeHidden();
+          expect(layout.actionWidth).toBeGreaterThanOrEqual(layout.contentWidth - 1);
+        }
+      }
+    }
+  }
 });
 
 test("Instagram portfolio has its own service gallery with real profile captures", async ({ page }) => {
@@ -162,6 +340,8 @@ test("Instagram portfolio has its own service gallery with real profile captures
     await expect(page).toHaveURL(new RegExp(`${prefix}/services/instagram-management#instagram-portfolio$`));
 
     const portfolio = page.locator("#instagram-portfolio");
+    await expect(page.locator(".service-detail__hero + #instagram-portfolio")).toHaveCount(1);
+    await expect(page.locator(".service-detail__body")).toHaveCount(0);
     await expect(portfolio.locator("[data-instagram-project]")).toHaveCount(handles.length);
     await expect(portfolio.locator(".project-card")).toHaveCount(0);
     for (const handle of handles) {
@@ -221,14 +401,14 @@ test("Instagram portfolio keeps phone mockups large enough across responsive bre
   }
 });
 
-test("the landing shows all ten plan options and links to the current Yalda offer", async ({ page }) => {
+test("the landing shows all nine plan options and links to the current Yalda offer", async ({ page }) => {
   await page.goto("/");
   const offer = page.locator("[data-yalda-offer]");
   const active = isYaldaOfferActive();
   const website = page.locator('#pricing a[data-service="web-development"]');
   const instagram = page.locator('#pricing a[data-service="instagram-management"]');
   const support = page.locator('#pricing a[data-service="smart-support"]');
-  await expect(support.locator("li strong")).toHaveText(["رایگان", "۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
+  await expect(support.locator("li strong")).toHaveText(["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
   await expect(support.locator("[data-three-month-offer] bdi")).toHaveText(["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰"]);
   await expect(support).toHaveAttribute("href", "/services/smart-support#service-pricing-title");
   await expect(website.locator("li strong")).toHaveText(["۴۵", "۸۵", "۱۶۵"]);
@@ -363,7 +543,7 @@ test("the landing offer, portfolio and contact are available without JavaScript"
     await expect(page.locator("#finder-instagram-management article:visible")).toHaveCount(3);
     await expect(page.locator("#finder-instagram-management article:visible").first()).toContainText("در ماه");
     await page.locator('input[name="finder-service"][value="smart-support"]').check();
-    await expect(page.locator("#finder-smart-support article:visible")).toHaveCount(4);
+    await expect(page.locator("#finder-smart-support article:visible")).toHaveCount(3);
     await page.getByRole("navigation", { name: "پیمایش پایین صفحه" }).getByRole("link", { name: "سوالات متداول" }).click();
     await expect(page).toHaveURL(/\/faq$/);
     const answer = page.locator("details").first();
@@ -378,14 +558,14 @@ test("the landing offer, portfolio and contact are available without JavaScript"
 });
 
 for (const locale of ["fa", "en"] as const) {
-  test(`all ten plans show their own deliverables and destinations in ${locale}`, async ({ page }) => {
+  test(`all nine plans show their own deliverables and destinations in ${locale}`, async ({ page }) => {
     const prefix = locale === "en" ? "/en" : "";
     await page.goto(`${prefix}/pricing`);
     const pricing = page.locator("#pricing");
     const active = isYaldaOfferActive();
     const prices = locale === "fa"
-      ? [["۴۵", "۸۵", "۱۶۵"], active ? ["۸٫۶", "۱۳٫۱", "۲۰٫۵"] : ["۱۱٫۹", "۱۶٫۴", "۲۳٫۸"], ["رایگان", "۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]]
-      : [["45M", "85M", "165M"], active ? ["8.6M", "13.1M", "20.5M"] : ["11.9M", "16.4M", "23.8M"], ["Free", "3,000,000", "5,500,000", "Contact for price"]];
+      ? [["۴۵", "۸۵", "۱۶۵"], active ? ["۸٫۶", "۱۳٫۱", "۲۰٫۵"] : ["۱۱٫۹", "۱۶٫۴", "۲۳٫۸"], ["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]]
+      : [["45M", "85M", "165M"], active ? ["8.6M", "13.1M", "20.5M"] : ["11.9M", "16.4M", "23.8M"], ["3,000,000", "5,500,000", "Contact for price"]];
     for (const [index, service] of ["web-development", "instagram-management", "smart-support"].entries()) {
       await pricing.locator(`input[name="finder-service"][value="${service}"]`).check();
       const panel = pricing.locator(`#finder-${service}`);
@@ -432,37 +612,55 @@ test("pricing stays usable at narrow widths and switches by keyboard", async ({ 
       return { left, right, top };
     }));
     expect(dimensions.every(plan => plan.left >= 0 && plan.right <= width)).toBe(true);
-    expect(new Set(dimensions.map(plan => plan.top)).size).toBe(width < 650 ? 4 : width < 1220 ? 2 : 1);
+    expect(new Set(dimensions.map(plan => plan.top)).size).toBe(width < 810 ? 3 : 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   }
 });
 
-test("support service distinguishes trial limits, team sizes and monthly charges", async ({ page }) => {
+test("support service distinguishes reply limits, team sizes and monthly charges", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/services");
   await page.locator('.service-list a[href="/services/smart-support"]').click();
   await expect(page).toHaveURL(/\/services\/smart-support$/);
   await page.locator('a[href="#service-pricing-title"]').click();
   const plans = page.locator('section[aria-labelledby="service-pricing-title"] article');
-  await expect(plans.locator("h3")).toHaveText(["آزمایشی", "پایه", "رشد", "حرفه‌ای"]);
-  await expect(plans.locator("strong bdi")).toHaveText(["رایگان", "۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
+  await expect(plans.locator("h3")).toHaveText(["پایه", "رشد", "حرفه‌ای"]);
+  await expect(plans.locator("strong bdi")).toHaveText(["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
   await expect(plans.locator("[data-three-month-offer] bdi")).toHaveText(["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰"]);
-  await expect(plans.first()).toContainText("۱۰۰ پاسخ در ماه");
-  await expect(plans.nth(1)).toContainText("۵۰۰ پاسخ");
-  await expect(plans.nth(2)).toContainText("۲ همکار");
-  await expect(plans.nth(3)).toContainText("۵ همکار");
-  await expect(plans.nth(3)).toContainText("پیشنهاد ما");
-  await expect(plans.locator('a[href="tel:+989116004866"]')).toHaveCount(4);
+  await expect(plans.first()).toContainText("۵۰۰ پاسخ");
+  await expect(plans.nth(1)).toContainText("۲ همکار");
+  await expect(plans.nth(2)).toContainText("۵ همکار");
+  await expect(plans.nth(2)).toContainText("پیشنهاد ما");
+  await expect(plans.locator('a[href="tel:+989116004866"]')).toHaveCount(3);
   await expect(plans.getByRole("link", { name: /درخواست آزمایش ۳ روزه/ })).toHaveCount(2);
   await expect(plans.last().getByRole("link", { name: /تماس برای استعلام قیمت/ })).toHaveAttribute("href", "tel:+989116004866");
-  await expect(plans.getByRole("link", { name: /درخواست شروع رایگان/ })).toHaveCount(1);
+  await expect(plans.getByRole("link", { name: /درخواست شروع رایگان/ })).toHaveCount(0);
   const service = (await page.locator('script[type="application/ld+json"]').allTextContents())
     .map(text => JSON.parse(text))
     .find(data => data["@type"] === "Service");
   const offers = service.offers as { name: string; priceSpecification: { price: number; referenceQuantity: { value: number } } }[];
   expect(offers.map(offer => [offer.priceSpecification.price, offer.priceSpecification.referenceQuantity.value]))
-    .toEqual([[0, 1], [30_000_000, 1], [78_000_000, 3], [55_000_000, 1], [123_000_000, 3]]);
+    .toEqual([[30_000_000, 1], [78_000_000, 3], [55_000_000, 1], [123_000_000, 3]]);
   expect(offers.map(offer => offer.name)).not.toContain("حرفه‌ای");
+});
+
+test("the support pricing preview uses readable full-width rows on small screens", async ({ page }) => {
+  for (const prefix of ["", "/en", "/it"]) {
+    await page.setViewportSize({ width: 320, height: 840 });
+    await page.goto(prefix || "/");
+    const rows = page.locator('#pricing a[data-service="smart-support"] li');
+    await expect(rows).toHaveCount(3);
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 840 });
+      const bounds = await rows.evaluateAll(items => items.map(element => ({
+        top: (element as HTMLElement).offsetTop,
+        fits: element.scrollWidth <= element.clientWidth + 1,
+      })));
+      expect(bounds.every(row => row.fits)).toBe(true);
+      expect(new Set(bounds.map(row => row.top)).size).toBe(width < 810 ? 3 : 1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+  }
 });
 
 test("reduced motion keeps landing imagery static and the work accessible", async ({ page }) => {
@@ -471,6 +669,36 @@ test("reduced motion keeps landing imagery static and the work accessible", asyn
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("link", { name: "Visit site — Simone Food" })).toBeVisible();
   expect(await page.locator("#top").evaluate(root => root.getAnimations({ subtree: true }).length)).toBe(0);
+});
+
+test("entrance motion runs once as the visitor scrolls and follows page navigation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const title = page.locator('h1[data-enter="title"]');
+  await expect(title).toBeVisible();
+  await expect(title).toHaveCSS("animation-name", "studio-enter");
+  await expect(page.locator('[data-enter="visual"] [data-art-motion="spark"]').first())
+    .toHaveCSS("animation-name", "studio-spark-enter");
+
+  const pricingIntro = page.locator("#pricing header[data-reveal]");
+  await expect(pricingIntro).toBeVisible();
+  await expect(pricingIntro).not.toHaveAttribute("data-revealed", "");
+  await expect(pricingIntro).toHaveCSS("opacity", "1");
+  await pricingIntro.scrollIntoViewIfNeeded();
+  await expect(pricingIntro).toHaveAttribute("data-revealed", "");
+  await expect(pricingIntro).toHaveCSS("animation-name", "studio-enter");
+  await pricingIntro.evaluate(async element => {
+    await Promise.all(element.getAnimations().map(animation => animation.finished));
+  });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await pricingIntro.scrollIntoViewIfNeeded();
+  expect(await pricingIntro.evaluate(element => element.getAnimations().length)).toBe(0);
+
+  await page.locator('.desktop-nav a[href="/services"]').click();
+  await expect(page).toHaveURL(/\/services$/);
+  const serviceCard = page.locator('.service-list article[data-reveal="card"]').first();
+  await serviceCard.scrollIntoViewIfNeeded();
+  await expect(serviceCard).toHaveAttribute("data-revealed", "");
 });
 
 test("native scrolling leaves every section accessible and the header marks the current page", async ({ page }) => {
@@ -541,6 +769,33 @@ test("portfolio cards are bilingual image previews linked directly to project we
   await expect(page.getByRole("link", { name: "بازدید از وب‌سایت: نورنگار" })).toBeVisible();
   await expect(page.getByRole("link", { name: "بازدید از وب‌سایت: سیمون فود" })).toHaveAttribute("href", "https://simonefood.ir");
   await expect(page.getByText(/سکّو|سکو/)).toHaveCount(0);
+});
+
+test("website portfolio ends with a localized project consultation action", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [prefix, label, href] of [
+    ["", "تماس برای مشاوره", "tel:+989116004866"],
+    ["/en", "Email us", "/en/contact#message"],
+    ["/it", "Scrivici", "/it/contact#message"],
+  ]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${prefix}/work`);
+    const card = page.locator("main > .work-page-gallery + .work-page-cta:last-child");
+    await expect(card).toHaveCount(1);
+    await expect(card.getByRole("heading", { level: 2 })).toBeVisible();
+    const action = card.getByRole("link", { name: label, exact: true });
+    await expect(action).toHaveAttribute("href", href);
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await action.scrollIntoViewIfNeeded();
+      await expect(action).toBeInViewport();
+      const bounds = await card.boundingBox();
+      const buttonBounds = await action.boundingBox();
+      expect(bounds!.x).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width + 1);
+      expect(buttonBounds!.height).toBeGreaterThanOrEqual(44);
+    }
+  }
 });
 
 test("portfolio imagery and cards remain responsive", async ({ page }) => {
@@ -658,8 +913,8 @@ test("email contact validates both fields, preserves a failed enquiry and confir
   await expect(message).toHaveValue("");
 });
 
-test("service directory exposes each individual offering in both languages", async ({ page }) => {
-  const paths = ["web-development/corporate-website", "web-development/online-store", "web-development/personal-website", "instagram-management/posts-and-stories", "instagram-management/reels-production"];
+test("service directory links to all primary services and website specialties", async ({ page }) => {
+  const paths = ["web-development/corporate-website", "web-development/online-store", "web-development/personal-website"];
   for (const prefix of ["", "/en"]) {
     await page.goto(prefix + "/services");
     await expect(page.locator("#services article h2")).toHaveCount(3);
@@ -681,6 +936,19 @@ test("service directory exposes each individual offering in both languages", asy
   }
 });
 
+test("individual Instagram service pages retain valid URLs and sitemap entries", async ({ page, request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const prefix of ["", "/en", "/it"]) {
+    for (const slug of ["posts-and-stories", "reels-production"]) {
+      const href = `${prefix}/services/instagram-management/${slug}`;
+      expect(sitemap).toContain(`<loc>https://futuremservices.ir${href}</loc>`);
+      expect((await page.goto(href))?.ok()).toBe(true);
+      await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://futuremservices.ir" + href);
+    }
+  }
+});
+
 test("technical SEO endpoints and metadata are present", async ({ page, request }) => {
   await page.goto("/en/services/web-development");
   await expect(page).toHaveTitle(/Website design & development/);
@@ -692,6 +960,50 @@ test("technical SEO endpoints and metadata are present", async ({ page, request 
   expect(sitemapPaths).toContain("/en/work/simone-food");
   const robots = await request.get("/robots.txt");
   expect(await robots.text()).toContain("Sitemap:");
+});
+
+test("the homepage identifies the FMS brand and links to the indexable main pages", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle(/فیوچر مدیا سرویسز \(FMS\)/);
+  const graph = (await page.locator('script[type="application/ld+json"]').allTextContents())
+    .flatMap(text => {
+      const node = JSON.parse(text);
+      return node["@graph"] ?? [node];
+    });
+  const website = graph.find(node => node["@type"] === "WebSite");
+  const organization = graph.find(node => node["@type"] === "Organization");
+  expect(website).toMatchObject({
+    name: "Future Media Services",
+    alternateName: expect.arrayContaining(["FMS", "فیوچر مدیا سرویسز"]),
+    url: "https://futuremservices.ir/",
+  });
+  expect(organization).toMatchObject({
+    name: website.name,
+    alternateName: website.alternateName,
+    logo: "https://futuremservices.ir/icon.png",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "چهارراه میکاییل، جنب کوچهٔ یاس، ساختمان واحدهای فناور",
+      addressLocality: "رشت",
+      addressRegion: "گیلان",
+      addressCountry: "IR",
+    },
+  });
+  expect((await request.get("/icon.png")).ok()).toBe(true);
+
+  const paths = ["/services", "/services/web-development", "/services/instagram-management", "/services/smart-support", "/pricing", "/work", "/about", "/contact", "/blog"];
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const path of paths) {
+    expect(await page.locator(`a[href="${path}"]`).count()).toBeGreaterThan(0);
+    expect(sitemap).toContain(`<loc>https://futuremservices.ir${path}</loc>`);
+  }
+  for (const path of paths) {
+    await page.goto(path);
+    await expect(page).toHaveTitle(/FMS/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://futuremservices.ir${path}`);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
 });
 
 for (const width of [320, 390, 768, 1440, 2560]) {
@@ -709,47 +1021,67 @@ for (const width of [320, 390, 768, 1440, 2560]) {
   });
 }
 
-test("the project showcase works in both directions and keeps captions linked to the visible project", async ({ page }) => {
-  for (const [prefix, width] of [["", 390], ["/en", 1440], ["/it", 810]] as const) {
-    await page.setViewportSize({ width, height: 900 });
+test("the homepage previews real Instagram profiles in readable phone frames and links to the full gallery", async ({ page }) => {
+  const handles = ["noora.skinhouse", "pettopofficial", "thermowood.sirjan"];
+  for (const prefix of ["", "/en", "/it"]) {
+    await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(prefix || "/");
-    await expect(page.locator(`section[aria-labelledby="page-title"] a[href="${prefix}/services"]`)).toBeInViewport();
-    const showcase = page.locator("#work");
-    await showcase.locator("figcaption").scrollIntoViewIfNeeded();
-    const thumbs = showcase.locator("button[aria-pressed]");
-    const arrows = showcase.locator("button:not([aria-pressed])");
-    const rail = showcase.locator('div[role="group"][tabindex]');
-    await expect(thumbs).toHaveCount(3);
-    await expect(thumbs.first()).toHaveAttribute("aria-pressed", "true");
-    const caption = showcase.locator("figcaption a");
-    const first = showcase.locator('[data-work="karats-diamond"]');
-    await first.scrollIntoViewIfNeeded();
-    await expect(first).toBeInViewport();
-    await expect(caption).toHaveAttribute("href", prefix + "/work/karats-diamond");
-    await expect.poll(() => first.locator("img").evaluateAll(images =>
-      images.every(image => (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
-    await thumbs.nth(1).click();
-    await expect(showcase.locator('[data-work="simone-food"]')).toBeInViewport({ ratio: 0.99 });
-    await expect(caption).toHaveAttribute("href", prefix + "/services/instagram-management#instagram-portfolio");
-    await expect(thumbs.nth(1)).toHaveAttribute("aria-pressed", "true");
-    if (width === 1440) await arrows.last().press("Enter");
-    else await rail.press(prefix ? "ArrowRight" : "ArrowLeft");
-    await expect(showcase.locator('[data-work="ofoq"]')).toBeInViewport({ ratio: 0.99 });
-    await expect(caption).toHaveAttribute("href", prefix + "/work/ofoq");
-    if (width === 1440) await arrows.last().click();
-    else await rail.press("Home");
-    await expect(first).toBeInViewport({ ratio: 0.99 });
-    if (width === 1440) await arrows.first().click();
-    else await thumbs.last().click();
-    await expect(thumbs.last()).toHaveAttribute("aria-pressed", "true");
-    await expect(caption).toHaveAttribute("href", prefix + "/work/ofoq");
-    await caption.click();
-    await expect(page).toHaveURL(new RegExp(prefix + "/work/ofoq$"));
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const preview = page.locator("#instagram-work");
+    const cards = preview.locator("[data-instagram-project]");
+    await expect(cards).toHaveCount(3);
+    expect(await cards.evaluateAll(elements => elements.map(element => element.getAttribute("data-instagram-project")))).toEqual(handles);
+    await expect(preview.getByRole("heading", { level: 2 })).toContainText(prefix ? "Instagram" : "اینستاگرام");
+    await expect(page.locator("#work [data-work]")).toHaveCount(0);
+    await expect(page.locator("#work article[data-project]")).toHaveCount(3);
+    const rail = cards.first().locator("..");
+
+    for (const handle of handles) {
+      const card = preview.locator(`[data-instagram-project="${handle}"]`);
+      await card.scrollIntoViewIfNeeded();
+      await expect(card.locator("[data-instagram-phone]")).toHaveCount(1);
+      await expect(card.locator(`a[href="https://www.instagram.com/${handle}/"]`)).toBeVisible();
+      await expect.poll(() => card.locator("img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    }
+
+    for (const width of [320, 390, 768, 1120, 1121, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const layout = await rail.evaluate(grid => ({
+        scrollWidth: grid.scrollWidth,
+        clientWidth: grid.clientWidth,
+        minimumPhoneWidth: Math.min(...Array.from(grid.querySelectorAll<HTMLElement>("[data-instagram-phone]")).map(phone => phone.offsetWidth)),
+      }));
+      expect(layout.minimumPhoneWidth).toBeGreaterThanOrEqual(170);
+      if (width <= 1120) {
+        expect(layout.scrollWidth).toBeGreaterThan(layout.clientWidth);
+      } else {
+        expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth + 1);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+
+    const all = preview.locator(`a[href="${prefix}/services/instagram-management#instagram-portfolio"]`);
+    await expect(all).toBeVisible();
+    await all.click();
+    await expect(page).toHaveURL(new RegExp(`${prefix}/services/instagram-management#instagram-portfolio$`));
+    await expect(page.locator("#instagram-portfolio [data-instagram-project]")).toHaveCount(6);
   }
   await page.goto("/en");
   await page.locator('#work a[href="/en/work/ofoq"]').first().click();
   await expect(page).toHaveURL(/\/en\/work\/ofoq$/);
+});
+
+test("the about page shows the office address in each language", async ({ page }) => {
+  for (const [prefix, address] of [
+    ["", "گیلان، رشت، چهارراه میکاییل، جنب کوچهٔ یاس، ساختمان واحدهای فناور"],
+    ["/en", "Technology Units Building, next to Yas Alley, Mikaeil Crossroads, Rasht, Gilan, Iran"],
+    ["/it", "Edificio delle unità tecnologiche, accanto a vicolo Yas, incrocio Mikaeil, Rasht, Gilan, Iran"],
+  ] as const) {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(`${prefix}/about`);
+    await expect(page.locator("main address")).toHaveText(address);
+    await expect(page.locator("main address")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  }
 });
 
 test("mobile visitors can see the three services and current starting prices", async ({ page }) => {
@@ -758,7 +1090,7 @@ test("mobile visitors can see the three services and current starting prices", a
   const websites = page.locator('.service-list a[href="/services/web-development"]');
   const instagram = page.locator('.service-list a[href="/services/instagram-management"]');
   const support = page.locator('.service-list a[href="/services/smart-support"]');
-  await expect(support).toContainText("شروع رایگان");
+  await expect(support).toContainText("۳٬۰۰۰٬۰۰۰ تومان");
   await expect(support).toBeInViewport();
   await expect(websites).toBeInViewport();
   await expect(instagram).toBeInViewport();
@@ -770,16 +1102,22 @@ test("mobile visitors can see the three services and current starting prices", a
   await expect(page.getByRole("heading", { name: "نمونه‌کارهای اینستاگرام", exact: true })).toBeInViewport();
 });
 
-test("monthly Instagram estimate combines motion stories, posts, banners and extras", async ({ page }) => {
-  await page.goto("/services/instagram-management#instagram-estimator");
-  const total = page.locator("#instagram-estimator output");
-  await expect(total).toContainText("۰ تومان");
-  await page.locator("#estimate-format").selectOption("motion");
-  await page.locator("#estimate-stories").fill("2");
-  await page.locator("#estimate-posts").fill("3");
-  await page.locator("#estimate-banners").fill("1");
-  await page.locator("#estimate-extra-0").check();
-  await expect(total).toContainText("۷۲۰٬۰۰۰ تومان");
+test("Instagram pricing links lead to all three monthly packages without the calculator in each locale", async ({ page }) => {
+  for (const prefix of ["", "/en", "/it"]) {
+    await page.goto(`${prefix}/pricing`);
+    await page.locator('label:has(input[name="finder-service"][value="instagram-management"])').click();
+    const panel = page.locator("#finder-instagram-management");
+    const service = `${prefix}/services/instagram-management`;
+    const packages = panel.locator(`a[href="${service}#service-pricing-title"]`);
+    await expect(packages).toBeVisible();
+    await expect(page.locator('a[href*="#instagram-estimator"]')).toHaveCount(0);
+    await packages.click();
+    await expect(page.locator("#service-pricing-title")).toBeVisible();
+    await expect(page.locator(".pricing-plan")).toHaveCount(3);
+    await expect(page.locator("#instagram-estimator")).toHaveCount(0);
+    await expect(page.locator("#instagram-individual-rates")).toHaveCount(0);
+    await expect(page.locator('a[href*="#instagram-estimator"]')).toHaveCount(0);
+  }
 });
 
 test("the Persian journal contents and sources can be reached without JavaScript", async ({ browser, baseURL }) => {
@@ -821,9 +1159,8 @@ test("Italian visitors can switch a case study, compare plans and request contac
   await page.locator('button[type="submit"]').click();
   await expect(page.getByRole("status")).toContainText("Descrivi brevemente il tuo progetto");
   await page.goto("/it/services/instagram-management");
-  await page.locator("#estimate-stories").fill("2");
-  await page.locator("#estimate-format").selectOption("motion");
-  await expect(page.locator("#instagram-estimator output")).toHaveText("160.000 toman");
+  await expect(page.locator(".pricing-plan")).toHaveCount(3);
+  await expect(page.getByRole("heading", { name: "Argento", exact: true })).toBeVisible();
 });
 
 test("mobile website plans stay in sync when picked by name or swiped", async ({ page }) => {

@@ -32,12 +32,12 @@ export function ServiceSpecialtyPage({ locale, specialty }: { locale: Locale; sp
       </nav>
       <header className="service-detail__hero">
         <div className="service-detail__hero-copy">
-          <p className="eyebrow">{parent.label}</p>
-          <h1>{t.title}</h1>
-          <p className={s.heroSummary}>{t.summary}</p>
-          <Link className="button" href={directContactHref(locale)}>{contactLabel[locale]}<ArrowIcon /></Link>
+          <p className="eyebrow" data-enter="label">{parent.label}</p>
+          <h1 data-enter="title">{t.title}</h1>
+          <p className={s.heroSummary} data-enter="body">{t.summary}</p>
+          <Link className="button" href={directContactHref(locale)} data-enter="actions">{contactLabel[locale]}<ArrowIcon /></Link>
         </div>
-        <div className={s.specialtyArt} aria-hidden="true"><ServiceScene slug={specialty.slug} /></div>
+        <div className={s.specialtyArt} aria-hidden="true" data-enter="visual"><ServiceScene slug={specialty.slug} /></div>
       </header>
       <dl className={s.rateStrip}>{prices.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       <div className="service-detail__body">
@@ -49,7 +49,7 @@ export function ServiceSpecialtyPage({ locale, specialty }: { locale: Locale; sp
           {t.orderComparison && <p>{t.orderComparison}</p>}
           {plan?.paymentNote && <p>{plan.paymentNote}</p>}
           <div className={s.relatedLinks}>
-            <Link href={parentPath + (plan ? "#service-pricing-title" : "#instagram-individual-rates")}>{interfaceCopy[locale].fullRates}<ArrowIcon /></Link>
+            <Link href={parentPath + "#service-pricing-title"}>{interfaceCopy[locale].fullRates}<ArrowIcon /></Link>
             {t.preparationLinks?.map(({ href, label }) => (
               <Link key={href} href={localePath(locale, href)}>{label}<ArrowIcon /></Link>
             ))}

@@ -2,7 +2,6 @@ import type { PricingPlan, Service } from "./site";
 import { numberLocales, type Locale } from "./locales";
 
 const tiers: { replies: number; monthlyToman?: number; threeMonthToman?: number }[] = [
-  { monthlyToman: 0, replies: 100 },
   { monthlyToman: 3_000_000, threeMonthToman: 7_800_000, replies: 500 },
   { monthlyToman: 5_500_000, threeMonthToman: 12_300_000, replies: 2_000 },
   { replies: 5_000 },
@@ -16,72 +15,60 @@ export const supportOfferCopy = {
 
 const planText = {
   fa: {
-    names: ["آزمایشی", "پایه", "رشد", "حرفه‌ای"],
-    free: "رایگان", unit: "تومان", monthly: "ماهانه",
+    names: ["پایه", "رشد", "حرفه‌ای"],
+    unit: "تومان", monthly: "ماهانه",
     audience: [
-      "برای شروع پاسخ‌گویی به مشتریان از روز اول",
       "برای کسب‌وکارهایی که دایرکت و کامنت هوشمند نامحدود می‌خواهند",
       "برای کسب‌وکارهایی که پیام‌های زیادی می‌گیرند",
       "برای برندهایی که تیم پشتیبانی دارند",
     ],
     descriptions: [
-      "کسب‌وکارتان را رایگان راه‌اندازی کنید و دایرکت هوشمند اینستاگرام را سه روز امتحان کنید.",
       "مدیر اصلی به‌تنهایی پاسخ‌ها را مدیریت می‌کند.",
       "هر همکار با شمارهٔ خودش وارد می‌شود و بدون دسترسی به پیج اینستاگرام یا تنظیمات، پیام‌ها را پاسخ می‌دهد و پیگیری می‌کند.",
       "اعضای تیم با شماره‌های جداگانه و سطح دسترسی مشخص، هم‌زمان پیام‌ها را پاسخ می‌دهند و پیگیری می‌کنند.",
     ],
-    trialReplies: "۱۰۰ پاسخ در ماه برای مجموع سرویس‌های هوش مصنوعی",
     replies: (count: string) => `${count} پاسخ تخصصی هوش مصنوعی در ماه بر اساس پایگاه دانش`,
     customers: "مشتری نامحدود در ماه",
     human: "پاسخ‌گویی انسانی نامحدود در تمام کانال‌ها",
     seats: ["فقط مدیر اصلی با ۱ جایگاه", "۳ جایگاه برای ۱ مدیر و ۲ همکار", "۶ جایگاه برای ۱ مدیر و ۵ همکار"],
-    trialDm: "۳ روز دایرکت هوشمند نامحدود اینستاگرام",
     dm: "دایرکت هوشمند نامحدود اینستاگرام",
   },
   en: {
-    names: ["Trial", "Basic", "Growth", "Professional"],
-    free: "Free", unit: "toman", monthly: "Monthly",
+    names: ["Basic", "Growth", "Professional"],
+    unit: "toman", monthly: "Monthly",
     audience: [
-      "For businesses getting started with customer support",
       "For unlimited smart replies to Instagram messages and comments",
       "For businesses with a high volume of messages",
       "For brands with a dedicated support team",
     ],
     descriptions: [
-      "Set up for free and try unlimited smart Instagram DMs for three days.",
       "The account owner manages replies independently.",
       "Teammates sign in with their own numbers to reply and follow up without access to the Instagram account or settings.",
       "Team members can reply and follow up at the same time with separate numbers and individual access permissions.",
     ],
-    trialReplies: "100 replies per month across all AI services",
     replies: (count: string) => `${count} AI replies per month based on your knowledge base`,
     customers: "Unlimited customers per month",
     human: "Unlimited human replies on all channels",
     seats: ["1 seat for the account owner", "3 seats for 1 manager and 2 teammates", "6 seats for 1 manager and 5 teammates"],
-    trialDm: "3 days of unlimited smart Instagram DMs",
     dm: "Unlimited smart Instagram DMs",
   },
   it: {
-    names: ["Prova", "Base", "Crescita", "Professionale"],
-    free: "Gratis", unit: "toman", monthly: "Al mese",
+    names: ["Base", "Crescita", "Professionale"],
+    unit: "toman", monthly: "Al mese",
     audience: [
-      "Per iniziare a rispondere ai clienti fin dal primo giorno",
       "Per risposte intelligenti illimitate ai messaggi e ai commenti su Instagram",
       "Per le attività che ricevono molti messaggi",
       "Per i marchi con un team di assistenza",
     ],
     descriptions: [
-      "Attiva il servizio gratis e prova per tre giorni i messaggi diretti intelligenti illimitati su Instagram.",
       "Il titolare gestisce in autonomia le risposte.",
       "Ogni collaboratore entra con il proprio numero e segue i messaggi senza accedere al profilo Instagram o alle impostazioni.",
       "I membri del team possono rispondere e seguire le conversazioni simultaneamente con numeri distinti e permessi individuali.",
     ],
-    trialReplies: "100 risposte al mese in totale per tutti i servizi di IA",
     replies: (count: string) => `${count} risposte AI al mese basate sulle informazioni aziendali`,
     customers: "Clienti illimitati ogni mese",
     human: "Risposte umane illimitate su tutti i canali",
     seats: ["1 accesso per il titolare", "3 accessi per 1 responsabile e 2 collaboratori", "6 accessi per 1 responsabile e 5 collaboratori"],
-    trialDm: "3 giorni di messaggi diretti intelligenti illimitati su Instagram",
     dm: "Messaggi diretti intelligenti illimitati su Instagram",
   },
 };
@@ -96,12 +83,10 @@ function supportPlans(locale: Locale): PricingPlan[] {
     monthlyToman,
     threeMonthToman,
     priceOnRequest: monthlyToman === undefined,
-    price: monthlyToman === undefined ? supportOfferCopy[locale].quotePrice : monthlyToman === 0 ? t.free : format.format(monthlyToman),
-    unit: monthlyToman ? t.unit : "",
+    price: monthlyToman === undefined ? supportOfferCopy[locale].quotePrice : format.format(monthlyToman),
+    unit: monthlyToman === undefined ? "" : t.unit,
     timeline: t.monthly,
-    features: monthlyToman === 0
-      ? [t.trialReplies, t.human, t.trialDm]
-      : [t.replies(format.format(replies)), t.customers, t.human, t.seats[index - 1], t.dm],
+    features: [t.replies(format.format(replies)), t.customers, t.human, t.seats[index], t.dm],
     featured: index === tiers.length - 1,
   }));
 }
@@ -126,6 +111,10 @@ export const supportService: Record<Locale, Service> = {
       { title: "تقسیم کار تیم", body: "تعداد پاسخ‌های ماهانه و نفراتی را که به گفتگوها دسترسی دارند انتخاب می‌کنید." },
     ],
     idealFor: ["فروشگاه‌های آنلاین", "پیج‌های پرپیام", "تیم‌های پشتیبانی مشتریان"],
+    consultation: {
+      title: "کدام پلن پشتیبانی مناسب شماست؟",
+      body: "تعداد پیام‌های ماهانه و اعضای تیم پشتیبانی‌تان را بگویید تا پلن مناسب کسب‌وکارتان را مشخص کنیم.",
+    },
     pricing: {
       eyebrow: "پشتیبانی هوشمند", title: "تعرفه‌های پشتیبانی هوشمند",
       body: "تعرفه‌های ماهانه و آفرهای سه‌ماهه را بر اساس تعداد پاسخ‌های هوش مصنوعی و دسترسی اعضای تیم مقایسه کنید. پاسخ‌گویی انسانی در همهٔ پلن‌ها نامحدود است.",
@@ -153,6 +142,10 @@ export const supportService: Record<Locale, Service> = {
       { title: "Set up your team", body: "Choose your monthly reply allowance and who can follow up on conversations." },
     ],
     idealFor: ["Online shops", "Busy Instagram profiles", "Customer support teams"],
+    consultation: {
+      title: "Find the right support plan",
+      body: "Tell us how many messages you handle each month and how many people are on your support team.",
+    },
     pricing: {
       eyebrow: "Smart support", title: "Smart support plans",
       body: "Compare monthly plans and three-month offers by AI reply allowances and team seats. All plans include unlimited human replies.",
@@ -180,6 +173,10 @@ export const supportService: Record<Locale, Service> = {
       { title: "Accessi al team", body: "Scegli il numero di risposte mensili e chi può seguire le conversazioni." },
     ],
     idealFor: ["Negozi online", "Profili Instagram con molti messaggi", "Team di assistenza clienti"],
+    consultation: {
+      title: "Trova il piano di assistenza adatto",
+      body: "Indica quanti messaggi gestisci ogni mese e quante persone fanno parte del tuo team di assistenza.",
+    },
     pricing: {
       eyebrow: "Assistenza intelligente", title: "Piani di assistenza intelligente",
       body: "Confronta i piani mensili e le offerte trimestrali in base alle risposte IA e agli accessi per il team. Tutti i piani includono risposte umane illimitate.",
