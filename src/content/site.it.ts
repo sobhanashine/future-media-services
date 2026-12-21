@@ -129,7 +129,14 @@ export const italianCopy: SiteCopy = {
     { title: "Verifiche concrete", body: "Proviamo i percorsi principali prima della consegna.", tag: "Sviluppo" },
     { title: "Confronto continuo", body: "Sai chi segue il progetto e quale decisione serve per procedere.", tag: "Collaborazione" },
   ],
-  work: { title: "I progetti dello studio", intro: "Dai servizi per l’edilizia ai negozi online. Apri una scheda per vedere il progetto, il nostro ruolo e le schermate su desktop e mobile." },
+  work: {
+    title: "I progetti dello studio",
+    intro: "Dai servizi per l’edilizia ai negozi online. Apri una scheda per vedere il progetto, il nostro ruolo e le schermate su desktop e mobile.",
+    consultation: {
+      title: "Parliamo del tuo nuovo sito web",
+      body: "Racconta al team di Future Media Services le esigenze della tua attività, le funzionalità che ti servono e il budget previsto.",
+    },
+  },
   social: [
     { tag: "Presentazione", title: "Conosci Future Media Services", body: "Un breve reel di presentazione dello studio.", href: "https://www.instagram.com/reel/DGiL0aHzUuq/" },
     { tag: "Dietro le quinte", title: "Riprese e montaggio", body: "Uno sguardo alla produzione dei nostri video brevi.", href: "https://www.instagram.com/reel/DCzrCJexQwi/" },

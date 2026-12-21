@@ -119,6 +119,7 @@
   border-radius: 16px;
   background: var(--mist);
 }
+.workConsultation { margin-block-end: var(--section); }
 .consultationCopy { display: grid; justify-items: start; gap: 12px; text-align: start; }
 .consultationCopy h2 { max-inline-size: 27ch; font-size: clamp(24px, 2.5vw, 36px); }
 .consultationCopy p { max-inline-size: 52ch; color: var(--copy); font-size: 16px; }

@@ -728,6 +728,33 @@ test("portfolio cards are bilingual image previews linked directly to project we
   await expect(page.getByText(/سکّو|سکو/)).toHaveCount(0);
 });
 
+test("website portfolio ends with a localized project consultation action", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [prefix, label, href] of [
+    ["", "تماس برای مشاوره", "tel:+989116004866"],
+    ["/en", "Email us", "/en/contact#message"],
+    ["/it", "Scrivici", "/it/contact#message"],
+  ]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${prefix}/work`);
+    const card = page.locator("main > .work-page-gallery + .work-page-cta:last-child");
+    await expect(card).toHaveCount(1);
+    await expect(card.getByRole("heading", { level: 2 })).toBeVisible();
+    const action = card.getByRole("link", { name: label, exact: true });
+    await expect(action).toHaveAttribute("href", href);
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await action.scrollIntoViewIfNeeded();
+      await expect(action).toBeInViewport();
+      const bounds = await card.boundingBox();
+      const buttonBounds = await action.boundingBox();
+      expect(bounds!.x).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width + 1);
+      expect(buttonBounds!.height).toBeGreaterThanOrEqual(44);
+    }
+  }
+});
+
 test("portfolio imagery and cards remain responsive", async ({ page }) => {
   const widths = [1440, 900, 390] as const;
 

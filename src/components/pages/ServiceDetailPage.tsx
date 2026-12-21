@@ -1,8 +1,8 @@
 import { interfaceCopy } from "@/content/interface";
 import { supportOfferCopy } from "@/content/smart-support";
 import Image from "next/image";
-import { ServiceScene, StudioTeam } from "@/components/landing/StudioScenes";
-import { Icon } from "@/components/landing/StudioVisuals";
+import { ServiceScene } from "@/components/landing/StudioScenes";
+import { ConsultationCard } from "./ConsultationCard";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { JsonLd } from "@/components/layout/JsonLd";
@@ -17,7 +17,6 @@ import { instagramPortfolioCopy } from "@/content/instagram-portfolio";
 import { findPersianBlogPost, relatedBlogPosts } from "@/content/blog";
 import { copy, formatIndex, formatNumber, localePath, type Locale, type Service } from "@/content/site";
 import { getServicePricingPlans, yaldaOffer, yaldaOfferCopy } from "@/content/yalda-offer";
-import { directContactHref, contactLabel } from "@/lib/contact";
 import { isYaldaOfferActiveForRequest } from "@/lib/yalda-offer";
 import { ServiceSpecialtyLinks } from "./ServiceSpecialtyLinks";
 import { siteUrl } from "@/lib/metadata";
@@ -233,17 +232,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
             </nav>
           </section>
         )}
-        <aside className={`service-detail__cta ${s.consultation}`} aria-labelledby="service-cta-title" data-reveal>
-          <div className={s.consultationCopy}>
-            <h2 id="service-cta-title">{service.consultation.title}</h2>
-            <p>{service.consultation.body}</p>
-            <Link href={directContactHref(locale)} className="button">
-              <Icon name={locale === "fa" ? "handset" : "mail"} />
-              {locale === "fa" ? "تماس برای مشاوره" : contactLabel[locale]}
-            </Link>
-          </div>
-          <div className={s.consultationArt} aria-hidden="true"><StudioTeam about /></div>
-        </aside>
+        <ConsultationCard locale={locale} content={service.consultation} headingId="service-cta-title" className="service-detail__cta" />
       </article>
     </>
   );

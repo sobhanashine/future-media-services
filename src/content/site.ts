@@ -42,6 +42,8 @@ export type PricingCopy = {
   mobileCarousel?: { hint: string };
 };
 
+export type ConsultationCopy = { title: string; body: string };
+
 export type Service = {
   slug: string;
   title: string;
@@ -56,7 +58,7 @@ export type Service = {
   overview: string;
   workflow: { title: string; body: string }[];
   idealFor: string[];
-  consultation: { title: string; body: string };
+  consultation: ConsultationCopy;
   plans?: PricingPlan[];
   pricing?: PricingCopy;
   sharedPlanTitle?: string;
@@ -111,6 +113,7 @@ export type SiteCopy = {
   work: {
     title: string;
     intro: string;
+    consultation: ConsultationCopy;
   };
   social: { title: string; body: string; href: string; tag: string }[];
   about: {
@@ -442,6 +445,10 @@ export const copy: Record<Locale, SiteCopy> = {
     work: {
       title: "نمونه‌کارهای فیوچر مدیا",
       intro: "از بین پروژه‌های طراحی سایت و مدیریت اینستاگرام انتخاب کنید. جزئیات هر پروژه و تصاویر کار را ببینید.",
+      consultation: {
+        title: "برای کسب‌وکارتان یک وب‌سایت می‌خواهید؟",
+        body: "دربارهٔ سایت موردنیاز، امکانات و بودجه‌تان با تیم فیوچر مدیا صحبت کنید تا مسیر اجرای پروژه را مشخص کنیم.",
+      },
     },
     social: [
       {
@@ -763,6 +770,10 @@ export const copy: Record<Locale, SiteCopy> = {
     work: {
       title: "Our work",
       intro: "Explore the designs, our role and the technology behind each project. The case studies include screenshots and links to the sites or demos.",
+      consultation: {
+        title: "Let’s talk about your new website",
+        body: "Tell the Future Media Services team what your business needs, which features matter and what budget you have in mind.",
+      },
     },
     social: [
       {
