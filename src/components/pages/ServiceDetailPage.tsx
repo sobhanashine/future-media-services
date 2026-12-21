@@ -7,7 +7,6 @@ import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { PlanCards } from "@/components/landing/PlanFinder";
 import { PricingPlans } from "@/components/pages/PricingPlans";
-import { InstagramEstimate } from "@/components/pages/InstagramEstimate";
 import { InstagramPortfolio, instagramPortfolioAnchor } from "@/components/pages/InstagramPortfolio";
 import { YaldaOffer } from "@/components/pages/YaldaOffer";
 import { guideEditions } from "@/content/guide-editions";
@@ -218,7 +217,6 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
             )}
           </section>
         )}
-        {isInstagramService && <InstagramEstimate locale={locale} />}
         {relatedGuides.length > 0 && (
           <section className="service-detail__fit blog-post__related" aria-labelledby="service-related-guides-title">
             <p className="eyebrow">{content.nav.blog}</p>

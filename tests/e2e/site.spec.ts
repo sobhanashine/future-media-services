@@ -971,32 +971,21 @@ test("mobile visitors can see the three services and current starting prices", a
   await expect(page.getByRole("heading", { name: "نمونه‌کارهای اینستاگرام", exact: true })).toBeInViewport();
 });
 
-test("monthly Instagram estimate combines motion stories, posts, banners and extras", async ({ page }) => {
-  await page.goto("/services/instagram-management#instagram-estimator");
-  await expect(page.locator("#instagram-individual-rates")).toHaveCount(0);
-  const total = page.locator("#instagram-estimator output");
-  await expect(total).toContainText("۰ تومان");
-  await page.locator("#estimate-format").selectOption("motion");
-  await page.locator("#estimate-stories").fill("2");
-  await page.locator("#estimate-posts").fill("3");
-  await page.locator("#estimate-banners").fill("1");
-  await page.locator("#estimate-extra-0").check();
-  await expect(total).toContainText("۷۲۰٬۰۰۰ تومان");
-});
-
-test("Instagram pricing links lead to monthly packages and the calculator in each locale", async ({ page }) => {
+test("Instagram pricing links lead to all three monthly packages without the calculator in each locale", async ({ page }) => {
   for (const prefix of ["", "/en", "/it"]) {
     await page.goto(`${prefix}/pricing`);
     await page.locator('label:has(input[name="finder-service"][value="instagram-management"])').click();
     const panel = page.locator("#finder-instagram-management");
     const service = `${prefix}/services/instagram-management`;
-    await expect(panel.locator(`a[href="${service}#service-pricing-title"]`)).toBeVisible();
-    const calculator = panel.locator(`a[href="${service}#instagram-estimator"]`);
-    await expect(calculator).toBeVisible();
-    await calculator.click();
-    await expect(page.locator("#instagram-estimator")).toBeVisible();
-    await expect(page.locator("#instagram-individual-rates")).toHaveCount(0);
+    const packages = panel.locator(`a[href="${service}#service-pricing-title"]`);
+    await expect(packages).toBeVisible();
+    await expect(page.locator('a[href*="#instagram-estimator"]')).toHaveCount(0);
+    await packages.click();
     await expect(page.locator("#service-pricing-title")).toBeVisible();
+    await expect(page.locator(".pricing-plan")).toHaveCount(3);
+    await expect(page.locator("#instagram-estimator")).toHaveCount(0);
+    await expect(page.locator("#instagram-individual-rates")).toHaveCount(0);
+    await expect(page.locator('a[href*="#instagram-estimator"]')).toHaveCount(0);
   }
 });
 
@@ -1039,9 +1028,8 @@ test("Italian visitors can switch a case study, compare plans and request contac
   await page.locator('button[type="submit"]').click();
   await expect(page.getByRole("status")).toContainText("Descrivi brevemente il tuo progetto");
   await page.goto("/it/services/instagram-management");
-  await page.locator("#estimate-stories").fill("2");
-  await page.locator("#estimate-format").selectOption("motion");
-  await expect(page.locator("#instagram-estimator output")).toHaveText("160.000 toman");
+  await expect(page.locator(".pricing-plan")).toHaveCount(3);
+  await expect(page.getByRole("heading", { name: "Argento", exact: true })).toBeVisible();
 });
 
 test("mobile website plans stay in sync when picked by name or swiped", async ({ page }) => {

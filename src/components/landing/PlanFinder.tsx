@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { instagramRateCopy } from "@/content/instagram-rates";
 import { landingCopy } from "@/content/landing";
 import { supportOfferCopy } from "@/content/smart-support";
 import { copy, formatNumber, localePath, type Locale, type PricingCopy } from "@/content/site";
@@ -119,9 +118,6 @@ export function PlanFinder({ locale, offerActive }: { locale: Locale; offerActiv
                 {instagram && locale === "fa" ? "تعرفه و پلن‌های ماهانهٔ ادمینی اینستاگرام" : service.title}
                 <Icon name="share" />
               </Link>
-              {instagram && <Link href={localePath(locale, "/services/instagram-management#instagram-estimator")}>
-                {instagramRateCopy[locale].more}<Icon name="share" />
-              </Link>}
             </div>
           </section>
         );

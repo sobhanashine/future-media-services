@@ -80,29 +80,6 @@ The initial Instagram account review is free.
 - Human voice-over on selected reels without AI
 - Sourcing photos and videos from reputable sites and channels and editing them for your brand when needed
 
-### Build a monthly estimate
-
-Choose monthly content quantities and optional services.
-
-- Stories (Standard) — 50,000 toman
-- Stories (Motion) — 80,000 toman
-- Posts — 100,000 toman
-- Promotion or competition banners — 60,000 toman
-
-Optional services
-
-- Reel cover and back cover — 200,000 toman
-- Saved story and cover — 150,000 toman
-- Logotype design — 100,000 toman
-- Profile bio setup — 50,000 toman
-- Account recovery — 500,000 toman
-- Content calendar — 300,000 toman
-- Scriptwriting — 400,000 toman
-- Account security — 200,000 toman
-- Support — 100,000 toman
-
-https://futuremservices.ir/en/services/instagram-management/#instagram-estimator
-
 ## Smart support across platforms
 
 [Service and plan comparison](https://futuremservices.ir/en/services/smart-support#service-pricing-title)

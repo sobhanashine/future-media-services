@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { copy, findService, localePath, serviceSlugs } from "./site";
 import { locales, switchLocalePath } from "./locales";
 import { readFileSync } from "node:fs";
-import { instagramRates, monthlyInstagramEstimate } from "./instagram-rates";
+import { instagramRates } from "./instagram-rates";
 import { getServicePricingPlans, isYaldaOfferActive } from "./yalda-offer";
 
 describe("localised content model", () => {
@@ -87,18 +87,11 @@ describe("localised content model", () => {
     }
     for (const locale of ["en", "fa"] as const) {
       const sheet = readFileSync(locale === "fa" ? "public/pricing-fa.md" : "public/pricing.md", "utf8");
+      expect(sheet).not.toContain("#instagram-estimator");
       for (const amount of Object.values(instagramRates.packages)) {
         expect(sheet).toContain(amount.toLocaleString(locale === "fa" ? "fa-IR" : "en-US"));
       }
     }
-  });
-
-  it("prices the monthly Instagram estimate using quantity rates and each selected extra once", () => {
-    const blank = { stories: 0, motion: false, posts: 0, banners: 0, extras: [] };
-    expect(monthlyInstagramEstimate(blank)).toBe(0);
-    expect(monthlyInstagramEstimate({ ...blank, stories: 2, posts: 3, banners: 1 })).toBe(460_000);
-    expect(monthlyInstagramEstimate({ ...blank, stories: 2, motion: true, posts: 3, banners: 1, extras: [0, 0] })).toBe(720_000);
-    expect(monthlyInstagramEstimate({ ...blank, extras: instagramRates.extras.map((_, index) => index) })).toBe(2_000_000);
   });
 
   it("applies the Yalda discount only during the published campaign window", () => {
