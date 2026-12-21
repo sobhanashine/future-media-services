@@ -85,6 +85,9 @@ describe("localised content model", () => {
     for (const service of [faService, enService]) {
       expect(service?.plans?.map(plan => plan.monthlyToman)).toEqual([11_900_000, 16_400_000, 23_800_000]);
     }
+    const serviceSummary = readFileSync("public/llms.txt", "utf8");
+    expect(serviceSummary).not.toMatch(/instagram service calculator|#instagram-estimator/i);
+    expect(serviceSummary).toContain("https://futuremservices.ir/services/instagram-management#service-pricing-title");
     for (const locale of ["en", "fa"] as const) {
       const sheet = readFileSync(locale === "fa" ? "public/pricing-fa.md" : "public/pricing.md", "utf8");
       expect(sheet).not.toContain("#instagram-estimator");
