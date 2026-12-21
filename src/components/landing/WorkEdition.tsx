@@ -12,7 +12,7 @@ const italianOrder = ["ermetes", "ofoq", "simone-food"] as const;
 export function WorkEdition({ locale }: { locale: Locale }) {
   const t = landingCopy[locale];
   const order = locale === "it" ? italianOrder : defaultOrder;
-  return <div className={s.caseGrid} role="group" aria-label={`${t.work[1]} ${t.work[2]}`}>
+  return <div className={s.caseGrid} role="group" aria-label={t.websiteWorkTitle}>
     {order.map(slug => {
       const project = findProject(slug);
       if (!project?.images) return null;

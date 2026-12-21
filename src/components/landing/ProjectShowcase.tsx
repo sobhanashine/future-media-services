@@ -11,14 +11,23 @@ const controls = {
   it: ["Progetto precedente", "Progetto successivo", "Scegli un progetto"],
 };
 
-type Slide = { name: string; artwork: ReactNode; caption: ReactNode; preview: ReactNode };
+export type ShowcaseSlide = {
+  name: string;
+  option: string;
+  category: string;
+  description: string;
+  artwork: ReactNode;
+  preview: ReactNode;
+  actions: ReactNode;
+};
 
-export function ProjectShowcase({ locale, slides }: { locale: Locale; slides: Slide[] }) {
+export function ProjectShowcase({ locale, slides }: { locale: Locale; slides: ShowcaseSlide[] }) {
   const track = useRef<HTMLDivElement>(null);
   const id = useId();
   const [current, setCurrent] = useState(0);
   const [previous, next, choose] = controls[locale];
   const direction = locale === "fa" ? -1 : 1;
+  const active = slides[current];
 
   function show(index: number) {
     const rail = track.current;
@@ -45,13 +54,30 @@ export function ProjectShowcase({ locale, slides }: { locale: Locale; slides: Sl
 
   return (
     <figure className={s.showcase} data-reveal>
+      <div className={s.controls} role="group" aria-label={choose}>
+        <button type="button" className={s.step} aria-label={previous} aria-controls={id} onClick={() => show(current - 1)}>
+          <ArrowIcon direction="left" />
+        </button>
+        <div className={s.showcaseOptions}>
+          {slides.map(({ name, option, preview }, index) => (
+            <button type="button" key={name} className={s.thumbnail}
+              aria-pressed={current === index} aria-controls={id} onClick={() => show(index)}>
+              <span className={s.thumbnailImage}>{preview}</span>
+              <span>{option}</span>
+            </button>
+          ))}
+        </div>
+        <button type="button" className={s.step} aria-label={next} aria-controls={id} onClick={() => show(current + 1)}>
+          <ArrowIcon direction="right" />
+        </button>
+      </div>
       <div
         id={id}
         className={s.track}
         ref={track}
         tabIndex={0}
         role="group"
-        aria-label={slides[current].name}
+        aria-label={active.name}
         onKeyDown={navigate}
         onScroll={event => {
           const rail = event.currentTarget;
@@ -61,22 +87,13 @@ export function ProjectShowcase({ locale, slides }: { locale: Locale; slides: Sl
       >
         {slides.map(({ name, artwork }) => <div key={name} className={s.slide}>{artwork}</div>)}
       </div>
-      <figcaption className={s.caption}>
-        <div aria-live="polite" aria-atomic="true">{slides[current].caption}</div>
-        <div className={s.controls} role="group" aria-label={choose}>
-          <button type="button" className={s.step} aria-label={previous} aria-controls={id} onClick={() => show(current - 1)}>
-            <ArrowIcon direction="left" />
-          </button>
-          {slides.map(({ name, preview }, index) => (
-            <button type="button" key={name} className={s.thumbnail}
-              aria-pressed={current === index} aria-label={name} aria-controls={id} onClick={() => show(index)}>
-              {preview}
-            </button>
-          ))}
-          <button type="button" className={s.step} aria-label={next} aria-controls={id} onClick={() => show(current + 1)}>
-            <ArrowIcon direction="right" />
-          </button>
+      <figcaption className={s.caption} aria-live="polite" aria-atomic="true">
+        <div className={s.showcaseCopy}>
+          <p className={s.projectType}>{active.category}</p>
+          <h3>{active.name}</h3>
+          <p className={s.projectDescription}>{active.description}</p>
         </div>
+        <div className={s.showcaseActions}>{active.actions}</div>
       </figcaption>
     </figure>
   );

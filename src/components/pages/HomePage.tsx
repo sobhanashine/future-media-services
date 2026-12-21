@@ -62,12 +62,15 @@ export async function HomePage({ locale }: { locale: Locale }) {
     <div className="container-shell" data-reveal><BrandReel locale={locale} /></div>
 
     <section id="work" className={`container-shell ${s.portfolio}`} aria-labelledby="work-title">
-      <div className={s.portfolioHeading}>
-        <Intro words={t.work} id="work-title" body={t.workBody}>
-          <Link className={s.more} href={localePath(locale,"/work")}>{t.allWork}<ArrowIcon /></Link>
-        </Intro>
-        <StudioWork locale={locale} />
-      </div>
+      <header className={s.portfolioHeading} data-reveal>
+        <div>
+          <h2 id="work-title">{t.workTitle}</h2>
+          <p>{t.workBody}</p>
+        </div>
+        <Link className="button button--outline" href={localePath(locale,"/work")}>{t.allWork}<ArrowIcon /></Link>
+      </header>
+      <StudioWork locale={locale} />
+      <h3 className={s.websiteWorkHeading} data-reveal>{t.websiteWorkTitle}</h3>
       <WorkEdition locale={locale} />
     </section>
 

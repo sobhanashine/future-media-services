@@ -844,7 +844,7 @@ for (const width of [320, 390, 768, 1440, 2560]) {
   });
 }
 
-test("the project showcase works in both directions and keeps captions linked to the visible project", async ({ page }) => {
+test("the project showcase identifies each service and keeps its description and actions synchronized", async ({ page }) => {
   for (const [prefix, width] of [["", 390], ["/en", 1440], ["/it", 810]] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(prefix || "/");
@@ -855,30 +855,43 @@ test("the project showcase works in both directions and keeps captions linked to
     const arrows = showcase.locator("button:not([aria-pressed])");
     const rail = showcase.locator('div[role="group"][tabindex]');
     await expect(thumbs).toHaveCount(3);
+    await expect(thumbs).toHaveText(prefix === "/en" ? ["OFOQ website", "Karats store", "Instagram"]
+      : prefix === "/it" ? ["Sito OFOQ", "Negozio Karats", "Instagram"] : ["سایت افق", "فروشگاه کاراتس", "اینستاگرام"]);
     await expect(thumbs.first()).toHaveAttribute("aria-pressed", "true");
-    const caption = showcase.locator("figcaption a");
-    const first = showcase.locator('[data-work="karats-diamond"]');
+    const caption = showcase.locator("figcaption");
+    const detail = caption.locator("[data-showcase-detail]");
+    const first = showcase.locator('[data-work="ofoq"]');
     await first.scrollIntoViewIfNeeded();
     await expect(first).toBeInViewport();
-    await expect(caption).toHaveAttribute("href", prefix + "/work/karats-diamond");
+    await expect(detail).toHaveAttribute("href", prefix + "/work/ofoq");
+    await expect(caption.locator("h3")).toContainText(prefix ? "OFOQ" : "افق");
+    await expect(caption.locator('a[href="https://ofoqbuild.com"]')).toBeVisible();
+    await expect(caption.locator("p").last()).not.toBeEmpty();
     await expect.poll(() => first.locator("img").evaluateAll(images =>
       images.every(image => (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
     await thumbs.nth(1).click();
-    await expect(showcase.locator('[data-work="simone-food"]')).toBeInViewport({ ratio: 0.99 });
-    await expect(caption).toHaveAttribute("href", prefix + "/services/instagram-management#instagram-portfolio");
+    await expect(showcase.locator('[data-work="karats-diamond"]')).toBeInViewport({ ratio: 0.99 });
+    await expect(detail).toHaveAttribute("href", prefix + "/work/karats-diamond");
+    await expect(caption.locator('a[href="https://karatsdiamond.shop"]')).toBeVisible();
+    await expect(caption.locator("p").last()).toContainText(prefix === "/en" ? "demonstration" : prefix === "/it" ? "demo" : "نسخهٔ نمایشی");
     await expect(thumbs.nth(1)).toHaveAttribute("aria-pressed", "true");
     if (width === 1440) await arrows.last().press("Enter");
     else await rail.press(prefix ? "ArrowRight" : "ArrowLeft");
-    await expect(showcase.locator('[data-work="ofoq"]')).toBeInViewport({ ratio: 0.99 });
-    await expect(caption).toHaveAttribute("href", prefix + "/work/ofoq");
+    const instagram = showcase.locator('[data-work="instagram-portfolio"]');
+    await expect(instagram).toBeInViewport({ ratio: 0.99 });
+    await expect(detail).toHaveAttribute("href", prefix + "/services/instagram-management#instagram-portfolio");
+    await expect(instagram.locator("img")).toHaveCount(2);
+    await expect(caption.locator("h3")).toContainText(prefix ? "Instagram" : "اینستاگرام");
     if (width === 1440) await arrows.last().click();
     else await rail.press("Home");
     await expect(first).toBeInViewport({ ratio: 0.99 });
     if (width === 1440) await arrows.first().click();
     else await thumbs.last().click();
     await expect(thumbs.last()).toHaveAttribute("aria-pressed", "true");
-    await expect(caption).toHaveAttribute("href", prefix + "/work/ofoq");
-    await caption.click();
+    await expect(detail).toHaveAttribute("href", prefix + "/services/instagram-management#instagram-portfolio");
+    await thumbs.first().click();
+    await expect(detail).toHaveAttribute("href", prefix + "/work/ofoq");
+    await detail.click();
     await expect(page).toHaveURL(new RegExp(prefix + "/work/ofoq$"));
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   }
