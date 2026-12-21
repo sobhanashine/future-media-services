@@ -111,6 +111,10 @@ export const supportService: Record<Locale, Service> = {
       { title: "تقسیم کار تیم", body: "تعداد پاسخ‌های ماهانه و نفراتی را که به گفتگوها دسترسی دارند انتخاب می‌کنید." },
     ],
     idealFor: ["فروشگاه‌های آنلاین", "پیج‌های پرپیام", "تیم‌های پشتیبانی مشتریان"],
+    consultation: {
+      title: "کدام پلن پشتیبانی مناسب شماست؟",
+      body: "تعداد پیام‌های ماهانه و اعضای تیم پشتیبانی‌تان را بگویید تا پلن مناسب کسب‌وکارتان را مشخص کنیم.",
+    },
     pricing: {
       eyebrow: "پشتیبانی هوشمند", title: "تعرفه‌های پشتیبانی هوشمند",
       body: "تعرفه‌های ماهانه و آفرهای سه‌ماهه را بر اساس تعداد پاسخ‌های هوش مصنوعی و دسترسی اعضای تیم مقایسه کنید. پاسخ‌گویی انسانی در همهٔ پلن‌ها نامحدود است.",
@@ -138,6 +142,10 @@ export const supportService: Record<Locale, Service> = {
       { title: "Set up your team", body: "Choose your monthly reply allowance and who can follow up on conversations." },
     ],
     idealFor: ["Online shops", "Busy Instagram profiles", "Customer support teams"],
+    consultation: {
+      title: "Find the right support plan",
+      body: "Tell us how many messages you handle each month and how many people are on your support team.",
+    },
     pricing: {
       eyebrow: "Smart support", title: "Smart support plans",
       body: "Compare monthly plans and three-month offers by AI reply allowances and team seats. All plans include unlimited human replies.",
@@ -165,6 +173,10 @@ export const supportService: Record<Locale, Service> = {
       { title: "Accessi al team", body: "Scegli il numero di risposte mensili e chi può seguire le conversazioni." },
     ],
     idealFor: ["Negozi online", "Profili Instagram con molti messaggi", "Team di assistenza clienti"],
+    consultation: {
+      title: "Trova il piano di assistenza adatto",
+      body: "Indica quanti messaggi gestisci ogni mese e quante persone fanno parte del tuo team di assistenza.",
+    },
     pricing: {
       eyebrow: "Assistenza intelligente", title: "Piani di assistenza intelligente",
       body: "Confronta i piani mensili e le offerte trimestrali in base alle risposte IA e agli accessi per il team. Tutti i piani includono risposte umane illimitate.",

@@ -240,6 +240,53 @@ test("Instagram management stays local and exposes all three monthly plans", asy
   await expect(page.locator('a[href*="faratar.agency"]')).toHaveCount(0);
 });
 
+test("each service consultation card offers direct localized contact and fits narrow and wide screens", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [prefix, label, href] of [
+    ["", "تماس برای مشاوره", "tel:+989116004866"],
+    ["/en", "Email us", "/en/contact#message"],
+    ["/it", "Scrivici", "/it/contact#message"],
+  ]) {
+    for (const slug of ["web-development", "instagram-management", "smart-support"]) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(`${prefix}/services/${slug}`);
+      const card = page.locator(".service-detail__cta");
+      await expect(card).toHaveCount(1);
+      await expect(card.getByRole("heading", { level: 2 })).toBeVisible();
+      await expect(card.locator("p")).not.toBeEmpty();
+      await expect(card.getByRole("link")).toHaveCount(1);
+      const contact = card.getByRole("link", { name: label, exact: true });
+      await expect(contact).toHaveAttribute("href", href);
+      const illustration = card.locator('div[aria-hidden="true"] > svg');
+      await expect(illustration).toBeVisible();
+
+      for (const width of [1440, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect(contact).toBeVisible();
+        const layout = await card.evaluate(element => {
+          const bounds = element.getBoundingClientRect();
+          const action = element.querySelector("a")!.getBoundingClientRect();
+          const content = element.querySelector("h2")!.parentElement!;
+          return {
+            fitsViewport: bounds.left >= 0 && bounds.right <= document.documentElement.clientWidth,
+            contentFits: content.scrollWidth <= content.clientWidth + 1,
+            actionFits: action.left >= bounds.left && action.right <= bounds.right,
+            actionHeight: action.height,
+            actionWidth: action.width,
+            contentWidth: content.clientWidth,
+          };
+        });
+        expect(layout.fitsViewport && layout.contentFits && layout.actionFits).toBe(true);
+        expect(layout.actionHeight).toBeGreaterThanOrEqual(44);
+        if (width <= 600) {
+          await expect(illustration).toBeHidden();
+          expect(layout.actionWidth).toBeGreaterThanOrEqual(layout.contentWidth - 1);
+        }
+      }
+    }
+  }
+});
+
 test("Instagram portfolio has its own service gallery with real profile captures", async ({ page }) => {
   const handles = ["noora.skinhouse", "pooyanwood", "thermowood.sirjan", "ekrami_yadaki", "wood_pelact", "pettopofficial"];
 

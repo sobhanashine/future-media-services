@@ -42,6 +42,10 @@ export const italianCopy: SiteCopy = {
         { title: "Verifichiamo e consegniamo", body: "Controlliamo navigazione, prestazioni, contenuti e SEO tecnica. Alla consegna ti mostriamo come aggiornare il sito." },
       ],
       idealFor: ["Professionisti che vogliono presentare competenze e lavori", "Aziende che vogliono spiegare meglio i servizi e ricevere richieste", "Negozi che vogliono vendere online e gestire gli ordini"],
+      consultation: {
+        title: "Progettiamo il tuo sito insieme",
+        body: "Parlaci delle funzionalità che ti servono, dei tempi e del budget. Ti aiuteremo a scegliere il piano adatto.",
+      },
       plans: [
         {
           name: "Personale", audience: "Per professionisti e freelance", price: "45 mln", unit: "di toman", timeline: "2–4 settimane",
@@ -73,6 +77,10 @@ export const italianCopy: SiteCopy = {
         { title: "Report e revisioni", body: "A fine mese rivediamo quanto è stato pubblicato e i dati disponibili per preparare il mese successivo." },
       ],
       idealFor: ["Attività che vogliono pubblicare con regolarità", "Team che hanno bisogno di un calendario condiviso", "Marchi che vogliono una linea visiva coerente e un report mensile"],
+      consultation: {
+        title: "Quale piano Instagram fa per te?",
+        body: "Indica quanti post, storie e reel ti servono ogni mese. Ti aiutiamo a scegliere il piano più adatto al tuo profilo.",
+      },
       pricing: {
         eyebrow: "Piani Instagram", title: "Tre piani per la gestione del profilo",
         body: "Bronzo, Argento e Oro si distinguono per il numero di contenuti mensili. Tutti includono 15 attività. Oro comprende anche le mappe e la pubblicazione su un secondo canale video.",
@@ -166,7 +174,7 @@ export const italianCopy: SiteCopy = {
       { question: "Quando viene confermato il prezzo?", answer: "Le tariffe dei siti sono prezzi di partenza in toman iraniani. Dopo il confronto su contenuti e funzioni ricevi il preventivo per il progetto concordato." },
     ],
   },
-  serviceDetail: { problem: "L’esigenza", deliverables: "Cosa comprende il servizio", approach: "Come lavoriamo", idealFor: "A chi si rivolge", ctaTitle: "Ti aiutiamo a scegliere il piano?" },
+  serviceDetail: { problem: "L’esigenza", deliverables: "Cosa comprende il servizio", approach: "Come lavoriamo", idealFor: "A chi si rivolge" },
   common: {
     explore: "Scopri il servizio", allServices: "Tutti i servizi", viewWork: "Guarda i progetti", pending: "Documentazione in preparazione",
     projectPrompt: "Scrivi allo studio", back: "Indietro", notFound: "Pagina non trovata", notFoundBody: "L’indirizzo potrebbe essere cambiato. Puoi proseguire dalla pagina iniziale.",

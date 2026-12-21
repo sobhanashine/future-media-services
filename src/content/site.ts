@@ -56,6 +56,7 @@ export type Service = {
   overview: string;
   workflow: { title: string; body: string }[];
   idealFor: string[];
+  consultation: { title: string; body: string };
   plans?: PricingPlan[];
   pricing?: PricingCopy;
   sharedPlanTitle?: string;
@@ -149,7 +150,6 @@ export type SiteCopy = {
     deliverables: string;
     approach: string;
     idealFor: string;
-    ctaTitle: string;
   };
   common: {
     explore: string;
@@ -277,6 +277,10 @@ export const copy: Record<Locale, SiteCopy> = {
           { title: "کنترل و تحویل", body: "موبایل، سرعت، SEO فنی و محتوا بررسی می‌شود؛ سپس پنل و مسیر ادامه کار را تحویل می‌دهیم." },
         ],
         idealFor: ["برند شخصی یا کسب‌وکاری که به یک حضور حرفه‌ای نیاز دارد", "شرکتی که می‌خواهد خدمات و نمونه‌کارهایش را شفاف‌تر ارائه کند", "فروشگاهی که مسیر خرید سریع و قابل‌اعتماد می‌خواهد"],
+        consultation: {
+          title: "برای طراحی سایتتان راهنمایی می‌خواهید؟",
+          body: "دربارهٔ نوع سایت، امکانات موردنیاز، زمان و بودجه‌تان صحبت کنیم تا پلن مناسب را انتخاب کنید.",
+        },
         plans: [
           {
             name: "شخصی",
@@ -350,6 +354,10 @@ export const copy: Record<Locale, SiteCopy> = {
           { title: "گزارش و بهبود", body: "در پایان هر ماه، روند انتشار و داده‌های قابل‌دسترسی را مرور می‌کنیم و برای ماه بعد جهت می‌دهیم." },
         ],
         idealFor: ["کسب‌وکاری که انتشار منظم و هویت بصری یکپارچه می‌خواهد", "تیمی که می‌خواهد تولید محتوا را با یک تقویم مشخص پیش ببرد", "برندی که به گزارش ماهانه و ارتباط روشن نیاز دارد"],
+        consultation: {
+          title: "کدام پلن برای پیج شما مناسب است؟",
+          body: "دربارهٔ تعداد پست، استوری و ریلز موردنیازتان با تیم ما صحبت کنید تا پلن مناسب پیجتان را پیدا کنیم.",
+        },
         pricing: {
           eyebrow: "پلن‌های مدیریت اینستاگرام",
           title: "تعرفهٔ ماهانهٔ ادمینی اینستاگرام",
@@ -507,7 +515,6 @@ export const copy: Record<Locale, SiteCopy> = {
       deliverables: "خروجی‌های قابل تعریف",
       approach: "رویکرد اجرا",
       idealFor: "این خدمت برای چه کسانی مناسب است؟",
-      ctaTitle: "برای انتخاب پلن مشاوره می‌خواهید؟",
     },
     common: {
       explore: "مشاهده جزئیات",
@@ -591,6 +598,10 @@ export const copy: Record<Locale, SiteCopy> = {
           { title: "Check and hand over", body: "We review mobile, performance, technical SEO and content, then hand over the CMS and next-step guidance." },
         ],
         idealFor: ["A personal brand or business that needs a credible digital home", "A company that wants to explain its services and work more clearly", "A shop that needs a fast, trustworthy buying journey"],
+        consultation: {
+          title: "Let’s plan your website",
+          body: "Tell us what your website needs, your timeline and your budget. We’ll help you choose the right plan.",
+        },
         plans: [
           {
             name: "Personal",
@@ -664,6 +675,10 @@ export const copy: Record<Locale, SiteCopy> = {
           { title: "Report and improve", body: "At the end of each month, we review the publishing rhythm and available data, then set direction for the next one." },
         ],
         idealFor: ["A business that needs consistent publishing and a unified visual identity", "A team that wants to work from a defined content calendar", "A brand that needs monthly reporting and clear communication"],
+        consultation: {
+          title: "Which Instagram plan fits your page?",
+          body: "Tell us how many posts, stories and reels you need each month. We’ll help you choose a plan.",
+        },
         pricing: {
           eyebrow: "Instagram management plans",
           title: "Three levels for consistent content management.",
@@ -821,7 +836,6 @@ export const copy: Record<Locale, SiteCopy> = {
       deliverables: "Possible deliverables",
       approach: "How it comes together",
       idealFor: "Who this is for",
-      ctaTitle: "Need help choosing a plan?",
     },
     common: {
       explore: "Explore service",

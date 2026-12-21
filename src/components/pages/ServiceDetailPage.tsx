@@ -1,7 +1,8 @@
 import { interfaceCopy } from "@/content/interface";
 import { supportOfferCopy } from "@/content/smart-support";
 import Image from "next/image";
-import { ServiceScene } from "@/components/landing/StudioScenes";
+import { ServiceScene, StudioTeam } from "@/components/landing/StudioScenes";
+import { Icon } from "@/components/landing/StudioVisuals";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { JsonLd } from "@/components/layout/JsonLd";
@@ -230,13 +231,16 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
             </nav>
           </section>
         )}
-        <aside className="service-detail__cta" aria-labelledby="service-cta-title">
-          <h2 id="service-cta-title">
-            {isPersianInstagramService ? "برای انتخاب پلن ادمینی اینستاگرام مشاوره می‌خواهید؟" : content.serviceDetail.ctaTitle}
-          </h2>
-          <Link href={directContactHref(locale)} className="button button--light">
-            {isPersianInstagramService ? "تماس برای استعلام ادمینی" : contactLabel[locale]}
-          </Link>
+        <aside className={`service-detail__cta ${s.consultation}`} aria-labelledby="service-cta-title" data-reveal>
+          <div className={s.consultationCopy}>
+            <h2 id="service-cta-title">{service.consultation.title}</h2>
+            <p>{service.consultation.body}</p>
+            <Link href={directContactHref(locale)} className="button">
+              <Icon name={locale === "fa" ? "handset" : "mail"} />
+              {locale === "fa" ? "تماس برای مشاوره" : contactLabel[locale]}
+            </Link>
+          </div>
+          <div className={s.consultationArt} aria-hidden="true"><StudioTeam about /></div>
         </aside>
       </article>
     </>
