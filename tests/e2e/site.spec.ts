@@ -28,6 +28,7 @@ test("mobile navigation fills the viewport, traps focus and opens standalone pag
   await toggle.click();
   const sheet = page.getByRole("dialog", { name: "پیمایش موبایل" });
   await expect(sheet).toBeVisible();
+  await expect(sheet.getByRole("button", { name: "بستن منو" })).toBeFocused();
   await expect(sheet.getByRole("link", { name: "تماس تلفنی" })).toHaveAttribute("href", "tel:+989116004866");
   await expect.poll(() => sheet.evaluate(el => ({ width: el.clientWidth, height: el.clientHeight }))).toEqual({ width: 390, height: 844 });
   for (let i = 0; i < 4; i++) {
@@ -43,6 +44,47 @@ test("mobile navigation fills the viewport, traps focus and opens standalone pag
   await expect(page).toHaveURL(/\/work$/);
   await expect(sheet).toBeHidden();
   await expect(page.getByRole("heading", {level: 1})).toBeVisible();
+});
+
+test("mobile menu transitions in both directions and keeps a discreet wordmark focus indicator", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "بازکردن منو" });
+  const sheet = page.locator("#mobile-menu");
+  const close = sheet.getByRole("button", { name: "بستن منو" });
+  const brand = sheet.getByText("Future Media Services.", { exact: true });
+
+  await sheet.evaluate(menu => {
+    menu.addEventListener("transitionrun", event => {
+      if (event.target !== menu || (event as TransitionEvent).propertyName !== "opacity") return;
+      menu.setAttribute(menu.hasAttribute("data-visible") ? "data-motion-open" : "data-motion-close", "");
+    });
+  });
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(close).toBeFocused();
+  await expect(brand).not.toBeFocused();
+  await expect(sheet).toHaveAttribute("data-motion-open", "");
+  await page.keyboard.press("Shift+Tab");
+  await expect(brand).toBeFocused();
+  await expect(brand).toHaveCSS("outline-style", "none");
+  await expect(brand).toHaveCSS("text-decoration-line", "underline");
+  await expect(sheet).toHaveCSS("opacity", "1");
+
+  await close.click();
+  await expect(sheet).toHaveAttribute("data-motion-close", "");
+  await expect(sheet).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await toggle.click();
+  await expect(close).toBeFocused();
+  expect(await sheet.evaluate(menu => menu.getAnimations().length)).toBe(0);
+  await close.click();
+  await expect(sheet).toBeHidden();
+  await expect(page.locator("body")).not.toHaveAttribute("data-menu-open", "true");
 });
 
 test("home and contact pages offer the contact method for the current language", async ({ page }) => {

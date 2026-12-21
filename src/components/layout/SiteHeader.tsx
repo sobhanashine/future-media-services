@@ -15,6 +15,7 @@ import s from "./Navigation.module.css";
 export function SiteHeader({ locale, common, nav }: { locale: Locale; common: SiteCopy["common"]; nav: SiteCopy["nav"] }) {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const home = localePath(locale);
   const contact = localePath(locale, "/contact");
@@ -30,21 +31,52 @@ export function SiteHeader({ locale, common, nav }: { locale: Locale; common: Si
   ];
   const mobilePages = [{ label: interfaceCopy[locale].home, href: home, language: undefined }, ...pages, { label: nav.contact, href: contact, language: undefined }];
   const isCurrent = (href: string) => pathname === href || (href !== home && pathname.startsWith(href + "/"));
-  const close = () => dialog.current?.close();
+  const openMenu = () => {
+    const menu = dialog.current;
+    if (!menu || menu.open) return;
+    menu.showModal();
+    closeButton.current?.focus({ preventScroll: true });
+    setOpen(true);
+    // Commit the initial styles before starting the opening transition.
+    menu.getBoundingClientRect();
+    menu.setAttribute("data-visible", "");
+  };
+
+  const close = () => {
+    const menu = dialog.current;
+    if (!menu?.open || !menu.hasAttribute("data-visible")) return;
+    menu.removeAttribute("data-visible");
+    const transitions = menu.getAnimations?.() ?? [];
+    if (transitions.length === 0) {
+      menu.close();
+      return;
+    }
+
+    // Keep the dialog modal, and keep the page scroll locked, until the exit finishes.
+    void Promise.allSettled(transitions.map(animation => animation.finished)).then(() => {
+      if (menu.open && !menu.hasAttribute("data-visible")) menu.close();
+    });
+  };
 
   useEffect(() => {
     if (!open) return;
     const desktop = window.matchMedia("(min-width: 810px)");
-    const handleResize = () => { if (desktop.matches) close(); };
+    const closeImmediately = () => {
+      const menu = dialog.current;
+      if (!menu?.open) return;
+      menu.removeAttribute("data-visible");
+      menu.close();
+    };
+    const handleResize = () => { if (desktop.matches) closeImmediately(); };
     document.body.dataset.menuOpen = "true";
     desktop.addEventListener("change", handleResize);
-    window.addEventListener("popstate", close);
-    window.addEventListener("pagehide", close);
+    window.addEventListener("popstate", closeImmediately);
+    window.addEventListener("pagehide", closeImmediately);
     return () => {
       delete document.body.dataset.menuOpen;
       desktop.removeEventListener("change", handleResize);
-      window.removeEventListener("popstate", close);
-      window.removeEventListener("pagehide", close);
+      window.removeEventListener("popstate", closeImmediately);
+      window.removeEventListener("pagehide", closeImmediately);
     };
   }, [open]);
 
@@ -68,17 +100,26 @@ export function SiteHeader({ locale, common, nav }: { locale: Locale; common: Si
           </Link>
           <button type="button" className="menu-toggle" aria-label={nav.menu} aria-haspopup="dialog"
             aria-expanded={open} aria-controls="mobile-menu"
-            onClick={() => { dialog.current?.showModal(); setOpen(true); }}>
+            onClick={openMenu}>
             <span /><span />
           </button>
         </div>
       </div>
 
-      <dialog ref={dialog} id="mobile-menu" className={s.menu} aria-label={common.mobileNavAria} onClose={() => setOpen(false)}>
+      <dialog ref={dialog} id="mobile-menu" className={s.menu} aria-label={common.mobileNavAria}
+        onCancel={event => {
+          event.preventDefault();
+          close();
+        }}
+        onClose={event => {
+          if (event.currentTarget.open) return;
+          event.currentTarget.removeAttribute("data-visible");
+          setOpen(false);
+        }}>
         <div className={s.sheet}>
           <div className={s.bar}>
             <Link href={home} onClick={close} className={s.wordmark} aria-label={common.homeAria} dir="ltr">Future Media Services<span>.</span></Link>
-            <button type="button" className={s.close} aria-label={nav.close} onClick={close}>
+            <button ref={closeButton} type="button" className={s.close} aria-label={nav.close} onClick={close}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
             </button>
           </div>
