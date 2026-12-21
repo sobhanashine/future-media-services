@@ -473,6 +473,36 @@ test("reduced motion keeps landing imagery static and the work accessible", asyn
   expect(await page.locator("#top").evaluate(root => root.getAnimations({ subtree: true }).length)).toBe(0);
 });
 
+test("entrance motion runs once as the visitor scrolls and follows page navigation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const title = page.locator('h1[data-enter="title"]');
+  await expect(title).toBeVisible();
+  await expect(title).toHaveCSS("animation-name", "studio-enter");
+  await expect(page.locator('[data-enter="visual"] [data-art-motion="spark"]').first())
+    .toHaveCSS("animation-name", "studio-spark-enter");
+
+  const pricingIntro = page.locator("#pricing header[data-reveal]");
+  await expect(pricingIntro).toBeVisible();
+  await expect(pricingIntro).not.toHaveAttribute("data-revealed", "");
+  await expect(pricingIntro).toHaveCSS("opacity", "1");
+  await pricingIntro.scrollIntoViewIfNeeded();
+  await expect(pricingIntro).toHaveAttribute("data-revealed", "");
+  await expect(pricingIntro).toHaveCSS("animation-name", "studio-enter");
+  await pricingIntro.evaluate(async element => {
+    await Promise.all(element.getAnimations().map(animation => animation.finished));
+  });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await pricingIntro.scrollIntoViewIfNeeded();
+  expect(await pricingIntro.evaluate(element => element.getAnimations().length)).toBe(0);
+
+  await page.locator('.desktop-nav a[href="/services"]').click();
+  await expect(page).toHaveURL(/\/services$/);
+  const serviceCard = page.locator('.service-list article[data-reveal="card"]').first();
+  await serviceCard.scrollIntoViewIfNeeded();
+  await expect(serviceCard).toHaveAttribute("data-revealed", "");
+});
+
 test("native scrolling leaves every section accessible and the header marks the current page", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/en");
@@ -772,6 +802,7 @@ test("mobile visitors can see the three services and current starting prices", a
 
 test("monthly Instagram estimate combines motion stories, posts, banners and extras", async ({ page }) => {
   await page.goto("/services/instagram-management#instagram-estimator");
+  await expect(page.locator("#instagram-individual-rates")).toHaveCount(0);
   const total = page.locator("#instagram-estimator output");
   await expect(total).toContainText("۰ تومان");
   await page.locator("#estimate-format").selectOption("motion");
@@ -780,6 +811,22 @@ test("monthly Instagram estimate combines motion stories, posts, banners and ext
   await page.locator("#estimate-banners").fill("1");
   await page.locator("#estimate-extra-0").check();
   await expect(total).toContainText("۷۲۰٬۰۰۰ تومان");
+});
+
+test("Instagram pricing links lead to monthly packages and the calculator in each locale", async ({ page }) => {
+  for (const prefix of ["", "/en", "/it"]) {
+    await page.goto(`${prefix}/pricing`);
+    await page.locator('label:has(input[name="finder-service"][value="instagram-management"])').click();
+    const panel = page.locator("#finder-instagram-management");
+    const service = `${prefix}/services/instagram-management`;
+    await expect(panel.locator(`a[href="${service}#service-pricing-title"]`)).toBeVisible();
+    const calculator = panel.locator(`a[href="${service}#instagram-estimator"]`);
+    await expect(calculator).toBeVisible();
+    await calculator.click();
+    await expect(page.locator("#instagram-estimator")).toBeVisible();
+    await expect(page.locator("#instagram-individual-rates")).toHaveCount(0);
+    await expect(page.locator("#service-pricing-title")).toBeVisible();
+  }
 });
 
 test("the Persian journal contents and sources can be reached without JavaScript", async ({ browser, baseURL }) => {

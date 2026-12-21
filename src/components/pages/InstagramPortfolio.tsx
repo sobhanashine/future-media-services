@@ -47,7 +47,7 @@ function InstagramProjectCard({ project, locale }: { project: InstagramPortfolio
   const name = project.name[locale];
 
   return (
-    <article className={s.card} data-instagram-project={project.handle}>
+    <article className={s.card} data-instagram-project={project.handle} data-reveal="card">
       <div className={s.cover}>
         <div className={s.phone} data-instagram-phone>
           <div className={s.phoneGlass}>
@@ -116,7 +116,7 @@ export function InstagramPortfolio({ locale }: { locale: Locale }) {
 
   return (
     <section className={s.portfolio} id={instagramPortfolioAnchor} aria-labelledby="instagram-portfolio-title">
-      <header className={s.header}>
+      <header className={s.header} data-reveal>
         <div>
           <h2 id="instagram-portfolio-title">{text.title}</h2>
           <p>{text.intro}</p>

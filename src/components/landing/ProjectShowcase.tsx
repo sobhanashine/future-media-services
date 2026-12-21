@@ -44,7 +44,7 @@ export function ProjectShowcase({ locale, slides }: { locale: Locale; slides: Sl
   }
 
   return (
-    <figure className={s.showcase}>
+    <figure className={s.showcase} data-reveal>
       <div
         id={id}
         className={s.track}

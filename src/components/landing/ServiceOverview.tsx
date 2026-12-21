@@ -32,14 +32,14 @@ export function IllustratedBanner({ locale, title, category, subject = "puzzle",
     <section className={s.banner} aria-labelledby={id} data-subject={subject}>
       <div className={`container-shell ${s.bannerInner}`}>
         <div className={s.intro}>
-          <div className={s.path}>
+          <div className={s.path} data-enter="label">
             <Link href={localePath(locale)}>{interfaceCopy[locale].home}</Link>
             <svg width="7" height="10" viewBox="0 0 7 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="m1 1 4 4-4 4" /></svg>
             <span>{category ?? nav.services}</span>
           </div>
-          <h1 id={id}>{heading}</h1>
+          <h1 id={id} data-enter="title">{heading}</h1>
         </div>
-        <div className={s.illustration}><BannerDrawing subject={subject} /></div>
+        <div className={s.illustration} data-enter="visual"><BannerDrawing subject={subject} /></div>
       </div>
     </section>
   );
@@ -55,7 +55,7 @@ export function ServiceOverview({ locale, offerActive }: { locale: Locale; offer
         const first = getServicePricingPlans(service, locale, offerActive)?.[0];
         const prefix = first?.monthlyToman ? interfaceCopy[locale].monthlyFrom : content.pricing.from;
         return (
-          <article className={s.card} key={service.slug}>
+          <article className={s.card} key={service.slug} data-reveal="card">
             <Link href={localePath(locale, "/services/" + service.slug)}>
               <span className={s.disc}><Icon name={serviceIcons[index]} /></span>
               <h2>{service.title}</h2>
@@ -76,14 +76,14 @@ export function Workflow({ locale }: { locale: Locale }) {
   const t = words[locale];
   return (
     <section className={`container-shell ${s.workflow}`} id="process" aria-labelledby="process-title">
-      <header>
+      <header data-reveal>
         <p>{t.method}</p>
         <h2 id="process-title">{t.process[0]}<br />{t.process[1]}</h2>
       </header>
-      <div className={s.drawing}><WorkflowDrawing /></div>
+      <div className={s.drawing} data-reveal="visual"><WorkflowDrawing /></div>
       <ol>
         {copy[locale].process.map((step, index) => (
-          <li key={step.title}>
+          <li key={step.title} data-reveal>
             <span aria-hidden="true">{formatIndex(index + 1, locale)}</span>
             <div><h3>{step.title}</h3><p>{step.body}</p></div>
           </li>

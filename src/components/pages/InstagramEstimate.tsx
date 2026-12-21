@@ -22,7 +22,7 @@ export function InstagramEstimate({ locale }: { locale: Locale }) {
   const fields: Quantity[] = ["stories", "posts", "banners"];
   return (
     <section id="instagram-estimator" className={s.estimator} aria-labelledby="instagram-estimator-title">
-      <h2 id="instagram-estimator-title">{t.estimate}</h2>
+      <h2 id="instagram-estimator-title" data-reveal>{t.estimate}</h2>
       <p>{t.estimateIntro}</p>
       <label className={s.format} htmlFor="estimate-format">
         {t.format}

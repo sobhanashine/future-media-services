@@ -27,7 +27,7 @@ function ProjectCard({ project, locale }: { project: Project; locale: Locale }) 
   const actionLabel = project.available ? text.visit : text.details;
 
   return (
-    <article className="project-card" id={`case-${project.slug}`}>
+    <article className="project-card" id={`case-${project.slug}`} data-reveal="card">
       <a
         href={project.available ? project.url : detailsHref}
         target={project.available ? "_blank" : undefined}

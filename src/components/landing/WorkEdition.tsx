@@ -18,7 +18,7 @@ export function WorkEdition({ locale }: { locale: Locale }) {
       if (!project?.images) return null;
       const { title } = project.copy[locale];
       const url = localePath(locale, "/work/" + slug);
-      return <article className={s.case} data-project={slug} key={slug}>
+      return <article className={s.case} data-project={slug} key={slug} data-reveal="card">
         <div className={s.caseText}>
           <span className={s.caseCategory}>{t.workNames[slug]}</span>
           <h3><Link href={url}>{title}</Link></h3>

@@ -33,7 +33,7 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
 
   return (
     <section id="pricing" className={`container-shell ${s.section}`} aria-labelledby="pricing-title">
-      <header className={s.heading}>
+      <header className={s.heading} data-reveal>
         <div>
           <p className="eyebrow">{t.pricing[0]}</p>
           <h2 id="pricing-title">{t.pricing[1]} {t.pricing[2]}</h2>
@@ -50,7 +50,7 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
           if (!plans?.length) return null;
           if (service.slug === "smart-support") {
             return (
-              <Link key={service.slug} data-service={service.slug} className={s.support}
+              <Link key={service.slug} data-service={service.slug} className={s.support} data-reveal="card"
                 aria-labelledby="support-preview-title support-preview-action"
                 href={localePath(locale, "/services/smart-support#service-pricing-title")}>
                 <div className={s.cardHeading}>
@@ -88,7 +88,7 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
           return (
             <Link
               key={service.slug}
-              className={s.card}
+              className={s.card} data-reveal="card"
               data-service={service.slug}
               data-yalda-price={discounted || undefined}
               href={localePath(locale, `/services/${service.slug}#service-pricing-title`)}

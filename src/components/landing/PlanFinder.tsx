@@ -38,7 +38,7 @@ export function PlanCards({ locale, slug, plans, rates, heading: Heading = "h2" 
         const titleId = `plan-${slug}-${index}`;
         const action = plan.priceOnRequest ? supportOffer.quoteAction : support ? (free ? t.free : t.trial) : contactLabel[locale];
         return (
-          <article key={plan.name} className={s.plan} data-featured={plan.featured || undefined} aria-labelledby={titleId}>
+          <article key={plan.name} className={s.plan} data-featured={plan.featured || undefined} aria-labelledby={titleId} data-reveal="plan">
             <div className={s.name}>
               <Heading id={titleId}>{plan.name}</Heading>
               {plan.featured && <span>{rates.featured}</span>}
@@ -119,7 +119,7 @@ export function PlanFinder({ locale, offerActive }: { locale: Locale; offerActiv
                 {instagram && locale === "fa" ? "تعرفه و پلن‌های ماهانهٔ ادمینی اینستاگرام" : service.title}
                 <Icon name="share" />
               </Link>
-              {instagram && <Link href={localePath(locale, "/services/instagram-management#instagram-individual-rates")}>
+              {instagram && <Link href={localePath(locale, "/services/instagram-management#instagram-estimator")}>
                 {instagramRateCopy[locale].more}<Icon name="share" />
               </Link>}
             </div>

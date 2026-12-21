@@ -22,7 +22,7 @@ function VideoCard({ video }: { video: LibraryVideo }) {
   const platform = video.links.aparat ? "aparat" : "youtube";
 
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-reveal="card">
       <a
         className={styles.cover}
         href={video.links[platform]}

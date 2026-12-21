@@ -80,17 +80,9 @@ The initial Instagram account review is free.
 - Human voice-over on selected reels without AI
 - Sourcing photos and videos from reputable sites and channels and editing them for your brand when needed
 
-### Individual Instagram services
-
-- Audience outreach campaign — 7,500,000 toman for three months. Customer acquisition through targeted engagement, direct-message and comment marketing on relevant accounts, content likes and story views.
-- Post or reel with front and back covers — From 800,000 toman. For videos from 10 seconds to 3 minutes, with up to 48 hours for design. Email us for a custom edit or a video longer than 3 minutes.
-- Photo story — 250,000 to 1,000,000 toman
-- Motion story — 450,000 to 1,500,000 toman
-Email us for custom story pricing. Story video editing takes up to 5 hours.
-
 ### Build a monthly estimate
 
-Choose monthly content quantities and optional services. Individual design commissions have their own rates above.
+Choose monthly content quantities and optional services.
 
 - Stories (Standard) — 50,000 toman
 - Stories (Motion) — 80,000 toman
