@@ -24,6 +24,7 @@ test("mobile navigation fills the viewport, traps focus and opens standalone pag
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const toggle = page.getByRole("button", { name: "بازکردن منو" });
+  await expect(page.locator("a.header-cta")).toHaveAttribute("href", "tel:+989116004866");
   const menu = page.getByRole("navigation", { name: "پیمایش موبایل" });
   await toggle.click();
   const sheet = page.getByRole("dialog", { name: "پیمایش موبایل" });
@@ -102,8 +103,10 @@ test("home and contact pages offer the contact method for the current language",
   await expect(footer.getByRole("link", { name: /اینستاگرام Future Media Services/ })).toHaveAttribute("href", "https://www.instagram.com/future.m.services/");
   await expect(footer.getByRole("link", { name: "همه خدمات" })).toHaveAttribute("href", "/services");
   await expect(footer.getByRole("link", { name: "نمونه‌کارها" })).toHaveAttribute("href", "/work");
-  await page.locator(".header-cta").click();
-  await expect(page).toHaveURL(/\/contact#phone$/);
+  await expect(page.locator("a.header-cta")).toHaveAttribute("href", "tel:+989116004866");
+  await footer.getByRole("link", { name: "تماس", exact: true }).click();
+  await expect(page).toHaveURL(/\/contact$/);
+  await phone.scrollIntoViewIfNeeded();
   await expect(phone).toBeInViewport();
   await expect(phone).toHaveAttribute("href", "tel:+989116004866");
   await expect(page.locator("body")).not.toContainText("0911 600 4866");

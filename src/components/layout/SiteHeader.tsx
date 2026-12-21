@@ -95,9 +95,15 @@ export function SiteHeader({ locale, common, nav }: { locale: Locale; common: Si
             {alternatives.map(target => <a key={target} className="language-switch" href={switchLocalePath(target, pathname)}
               hrefLang={target} lang={target} aria-label={languageLabel[target]}>{target === "fa" ? "فا" : target.toUpperCase()}</a>)}
           </div>
-          <Link href={contactHref(locale)} className="button button--compact header-cta" aria-current={isCurrent(contact) ? "page" : undefined}>
-            {{fa: "شروع همکاری", en: "Start a project", it: "Parliamone"}[locale]}
-          </Link>
+          {locale === "fa" ? (
+            <a href={directContactHref(locale)} className="button button--compact header-cta" aria-label="شروع همکاری با تماس تلفنی">
+              شروع همکاری
+            </a>
+          ) : (
+            <Link href={contactHref(locale)} className="button button--compact header-cta" aria-current={isCurrent(contact) ? "page" : undefined}>
+              {locale === "en" ? "Start a project" : "Parliamone"}
+            </Link>
+          )}
           <button type="button" className="menu-toggle" aria-label={nav.menu} aria-haspopup="dialog"
             aria-expanded={open} aria-controls="mobile-menu"
             onClick={openMenu}>
