@@ -5,26 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { copy, localePath, type Locale } from "@/content/site";
+import { officeCopy } from "@/content/office";
 import { directContactHref, contactLabel } from "@/lib/contact";
 import symbol from "@/components/landing/art/studio-symbol.webp";
 import webPhoto from "@/components/landing/art/studio-reel.webp";
 import campaign from "@/components/landing/art/simone-chess.webp";
 import s from "./StudioEditorial.module.css";
-
-const office = {
-  fa: {
-    title: "دفتر ما در رشت",
-    address: "گیلان، رشت، چهارراه میکاییل، جنب کوچهٔ یاس، ساختمان واحدهای فناور",
-  },
-  en: {
-    title: "Our office in Rasht",
-    address: "Technology Units Building, next to Yas Alley, Mikaeil Crossroads, Rasht, Gilan, Iran",
-  },
-  it: {
-    title: "Il nostro ufficio a Rasht",
-    address: "Edificio delle unità tecnologiche, accanto a vicolo Yas, incrocio Mikaeil, Rasht, Gilan, Iran",
-  },
-} as const;
 
 export function AboutPage({ locale }: { locale: Locale }) {
   const { about, nav } = copy[locale];
@@ -37,8 +23,8 @@ export function AboutPage({ locale }: { locale: Locale }) {
           <div className={s.office}>
             <span className={s.officeIcon}><Icon name="pin" /></span>
             <div>
-              <h2>{office[locale].title}</h2>
-              <address>{office[locale].address}</address>
+              <h2>{officeCopy[locale].title}</h2>
+              <address>{officeCopy[locale].address}</address>
             </div>
           </div>
           <Link className="button" href={directContactHref(locale)}>{contactLabel[locale]}<ArrowIcon /></Link>

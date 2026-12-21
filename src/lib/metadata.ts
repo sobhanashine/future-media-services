@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { localePath, type Locale } from "@/content/locales";
+import { officeLocation } from "@/content/office";
 import { videoChannels } from "@/content/video-channels";
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://futuremservices.ir";
+const siteName = "Future Media Services";
+const siteAlternateNames = ["FMS", "فیوچر مدیا سرویسز", "فیوچر مدیا"];
+const canonicalHome = new URL("/", siteUrl).toString();
 
 export function createMetadata(
   locale: Locale,
@@ -33,7 +37,7 @@ export function createMetadata(
       title,
       description,
       url: canonical,
-      siteName: "Future Media Services",
+      siteName,
       images: [{ url: socialImage, width: 1200, height: 630 }],
     },
     twitter: {
@@ -66,7 +70,7 @@ export function createPersianOnlyMetadata(title: string, description: string, pa
       title,
       description,
       url: canonical,
-      siteName: "Future Media Services",
+      siteName,
       images: [{ url: socialImage, width: 1200, height: 630 }],
     },
     twitter: {
@@ -82,9 +86,18 @@ export const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
-  name: "Future Media Services",
-  url: siteUrl,
+  name: siteName,
+  alternateName: siteAlternateNames,
+  url: canonicalHome,
+  logo: new URL("/icon.png", siteUrl).toString(),
   description: "Future Media Services designs and develops custom websites, manages Instagram content and provides smart customer support for brands and businesses.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: officeLocation.street,
+    addressLocality: officeLocation.city,
+    addressRegion: officeLocation.region,
+    addressCountry: officeLocation.country,
+  },
   sameAs: [
     "https://www.instagram.com/future.m.services/",
     videoChannels.youtube.url,
@@ -100,8 +113,9 @@ export function siteJsonLd(locale: Locale) {
       {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
-        name: "Future Media Services",
-        url: siteUrl,
+        name: siteName,
+        alternateName: siteAlternateNames,
+        url: canonicalHome,
         inLanguage: locale === "fa" ? "fa-IR" : locale,
         publisher: { "@id": `${siteUrl}/#organization` },
       },

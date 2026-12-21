@@ -128,7 +128,7 @@ export const italianCopy: SiteCopy = {
     { tag: "Instagram", title: "@future.m.services", body: "Segui il profilo dello studio per vedere gli ultimi lavori.", href: "https://www.instagram.com/future.m.services/" },
   ],
   about: {
-    eyebrow: "Lo studio", title: "Chi realizza il tuo sito e i tuoi contenuti",
+    eyebrow: "Lo studio", title: "Lo studio Future Media Services",
     intro: "Future Media Services riunisce chi disegna l’interfaccia, chi sviluppa il sito e chi prepara i contenuti per Instagram.",
     statement: "Un sito è pronto quando un cliente trova ciò che cerca e il tuo team sa aggiornarlo in autonomia.",
     values: [
@@ -138,7 +138,7 @@ export const italianCopy: SiteCopy = {
     ],
   },
   contact: {
-    eyebrow: "Contatti", title: "Parliamo del tuo progetto",
+    eyebrow: "Contatti", title: "Contatta Future Media Services",
     intro: "Raccontaci di cosa hai bisogno per il sito o per Instagram. Ti risponderemo via email per definire attività, tempi e preventivo.",
     briefLabel: "Prima di scriverci",
     estimateNote: "Sapere quali lingue ti servono e quando vuoi pubblicare ci aiuta a preparare un preventivo più preciso.",
@@ -170,7 +170,7 @@ export const italianCopy: SiteCopy = {
   common: {
     explore: "Scopri il servizio", allServices: "Tutti i servizi", viewWork: "Guarda i progetti", pending: "Documentazione in preparazione",
     projectPrompt: "Scrivi allo studio", back: "Indietro", notFound: "Pagina non trovata", notFoundBody: "L’indirizzo potrebbe essere cambiato. Puoi proseguire dalla pagina iniziale.",
-    home: "Torna alla home", skipToContent: "Vai al contenuto", privacy: "Privacy", homeAria: "Pagina iniziale di FMS", mainNavAria: "Navigazione principale",
+    home: "Torna alla home", skipToContent: "Vai al contenuto", privacy: "Privacy", homeAria: "Pagina iniziale di Future Media Services (FMS)", mainNavAria: "Navigazione principale",
     mobileNavAria: "Menu di navigazione", footerNavAria: "Navigazione a piè di pagina", switchToEnglishAria: "Switch to English", switchToPersianAria: "تغییر زبان به فارسی",
     footerLine: "Siti web, gestione di Instagram e assistenza intelligente.", rights: "Tutti i diritti riservati.",
   },

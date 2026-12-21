@@ -457,7 +457,7 @@ export const copy: Record<Locale, SiteCopy> = {
     ],
     about: {
       eyebrow: "درباره FMS",
-      title: "تیم پشت سایت و پیج شما",
+      title: "درباره فیوچر مدیا سرویسز",
       intro: "ما در فیوچر مدیا سرویسز طراحی سایت، برنامه‌نویسی و تولید محتوای اینستاگرام را در یک تیم پیش می‌بریم.",
       statement: "کار ما از یک سؤال شروع می‌شود. مشتری وقتی به سایت یا پیج شما می‌رسد، دنبال چه چیزی می‌گردد؟",
       values: [
@@ -468,7 +468,7 @@ export const copy: Record<Locale, SiteCopy> = {
     },
     contact: {
       eyebrow: "تماس با FMS",
-      title: "دربارهٔ پروژه‌تان صحبت کنیم",
+      title: "تماس با فیوچر مدیا",
       intro: "برای انتخاب خدمت و بررسی زمان و هزینهٔ اجرا با تیم فیوچر مدیا تماس بگیرید.",
       briefLabel: "پیش از تماس",
       estimateNote: "برای برآورد هزینه، امکانات سایت یا تعداد پست و استوری موردنظرتان را مشخص کنید. برای پشتیبانی هوشمند، تعداد تقریبی پیام‌های ماهانه و اعضای تیم را بگویید.",
@@ -521,7 +521,7 @@ export const copy: Record<Locale, SiteCopy> = {
       home: "بازگشت به خانه",
       skipToContent: "رفتن به محتوای اصلی",
       privacy: "حریم خصوصی",
-      homeAria: "خانه FMS",
+      homeAria: "صفحهٔ اصلی فیوچر مدیا سرویسز (FMS)",
       mainNavAria: "پیمایش اصلی",
       mobileNavAria: "پیمایش موبایل",
       footerNavAria: "پیمایش پایین صفحه",
@@ -771,7 +771,7 @@ export const copy: Record<Locale, SiteCopy> = {
     ],
     about: {
       eyebrow: "About FMS",
-      title: "The team behind your website and content",
+      title: "About Future Media Services",
       intro: "Future Media Services brings web designers, developers and content creators together to build websites and manage Instagram for businesses.",
       statement: "At handover, your customers should be able to find what they need and your team should know how to update the site.",
       values: [
@@ -782,7 +782,7 @@ export const copy: Record<Locale, SiteCopy> = {
     },
     contact: {
       eyebrow: "Contact FMS",
-      title: "Let’s talk about your project",
+      title: "Contact Future Media Services",
       intro: "Tell us about your website or Instagram project. Our team will reply by email about the scope, timing and cost.",
       briefLabel: "Before you write",
       estimateNote: "An initial estimate is more precise if you know the site type, languages, available content and preferred timing.",
@@ -835,7 +835,7 @@ export const copy: Record<Locale, SiteCopy> = {
       home: "Back home",
       skipToContent: "Skip to main content",
       privacy: "Privacy",
-      homeAria: "FMS home",
+      homeAria: "Future Media Services (FMS) home",
       mainNavAria: "Main navigation",
       mobileNavAria: "Mobile navigation",
       footerNavAria: "Footer navigation",

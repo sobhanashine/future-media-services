@@ -54,11 +54,12 @@ export function ServiceOverview({ locale, offerActive }: { locale: Locale; offer
       {content.services.map((service, index) => {
         const first = getServicePricingPlans(service, locale, offerActive)?.[0];
         const prefix = first?.monthlyToman ? interfaceCopy[locale].monthlyFrom : content.pricing.from;
+        const titleId = `service-card-${service.slug}`;
         return (
           <article className={s.card} key={service.slug} data-reveal="card">
-            <Link href={localePath(locale, "/services/" + service.slug)}>
+            <Link href={localePath(locale, "/services/" + service.slug)} aria-labelledby={titleId}>
               <span className={s.disc}><Icon name={serviceIcons[index]} /></span>
-              <h2>{service.title}</h2>
+              <h2 id={titleId}>{service.title}</h2>
               <p>{landing.serviceCards[index]}</p>
               <div className={s.action}>
                 {first && <span>{first.monthlyToman === 0 ? t.free : <>{prefix} <bdi>{first.price} {first.unit}</bdi></>}</span>}

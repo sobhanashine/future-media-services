@@ -832,6 +832,50 @@ test("technical SEO endpoints and metadata are present", async ({ page, request 
   expect(await robots.text()).toContain("Sitemap:");
 });
 
+test("the homepage identifies the FMS brand and links to the indexable main pages", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle(/فیوچر مدیا سرویسز \(FMS\)/);
+  const graph = (await page.locator('script[type="application/ld+json"]').allTextContents())
+    .flatMap(text => {
+      const node = JSON.parse(text);
+      return node["@graph"] ?? [node];
+    });
+  const website = graph.find(node => node["@type"] === "WebSite");
+  const organization = graph.find(node => node["@type"] === "Organization");
+  expect(website).toMatchObject({
+    name: "Future Media Services",
+    alternateName: expect.arrayContaining(["FMS", "فیوچر مدیا سرویسز"]),
+    url: "https://futuremservices.ir/",
+  });
+  expect(organization).toMatchObject({
+    name: website.name,
+    alternateName: website.alternateName,
+    logo: "https://futuremservices.ir/icon.png",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "چهارراه میکاییل، جنب کوچهٔ یاس، ساختمان واحدهای فناور",
+      addressLocality: "رشت",
+      addressRegion: "گیلان",
+      addressCountry: "IR",
+    },
+  });
+  expect((await request.get("/icon.png")).ok()).toBe(true);
+
+  const paths = ["/services", "/services/web-development", "/services/instagram-management", "/services/smart-support", "/pricing", "/work", "/about", "/contact", "/blog"];
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const path of paths) {
+    expect(await page.locator(`a[href="${path}"]`).count()).toBeGreaterThan(0);
+    expect(sitemap).toContain(`<loc>https://futuremservices.ir${path}</loc>`);
+  }
+  for (const path of paths) {
+    await page.goto(path);
+    await expect(page).toHaveTitle(/FMS/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://futuremservices.ir${path}`);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
+});
+
 for (const width of [320, 390, 768, 1440, 2560]) {
   test(`no horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
