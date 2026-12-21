@@ -224,10 +224,8 @@ test("Instagram management stays local and exposes all three monthly plans", asy
   await expect(instagramService).toHaveAttribute("href", "/services/instagram-management");
   await instagramService.click();
   await expect(page).toHaveURL(/\/services\/instagram-management$/);
-  const instagramHero = page.locator(".service-detail__hero-media img");
-  await expect(instagramHero).toBeVisible();
-  await expect(instagramHero).toHaveJSProperty("complete", true);
-  expect(decodeURIComponent(await instagramHero.getAttribute("src") ?? "")).toContain("instagram-management-hero.webp");
+  await expect(page.locator(".service-detail__body")).toHaveCount(0);
+  await expect(page.locator(".service-detail__hero + #instagram-portfolio")).toBeVisible();
   await expect(page.locator(".pricing-plan")).toHaveCount(3);
   await expect(page.getByRole("heading", { name: "برنزی", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "نقره‌ای", exact: true })).toBeVisible();
@@ -299,6 +297,8 @@ test("Instagram portfolio has its own service gallery with real profile captures
     await expect(page).toHaveURL(new RegExp(`${prefix}/services/instagram-management#instagram-portfolio$`));
 
     const portfolio = page.locator("#instagram-portfolio");
+    await expect(page.locator(".service-detail__hero + #instagram-portfolio")).toHaveCount(1);
+    await expect(page.locator(".service-detail__body")).toHaveCount(0);
     await expect(portfolio.locator("[data-instagram-project]")).toHaveCount(handles.length);
     await expect(portfolio.locator(".project-card")).toHaveCount(0);
     for (const handle of handles) {
@@ -843,8 +843,8 @@ test("email contact validates both fields, preserves a failed enquiry and confir
   await expect(message).toHaveValue("");
 });
 
-test("service directory exposes each individual offering in both languages", async ({ page }) => {
-  const paths = ["web-development/corporate-website", "web-development/online-store", "web-development/personal-website", "instagram-management/posts-and-stories", "instagram-management/reels-production"];
+test("service directory links to all primary services and website specialties", async ({ page }) => {
+  const paths = ["web-development/corporate-website", "web-development/online-store", "web-development/personal-website"];
   for (const prefix of ["", "/en"]) {
     await page.goto(prefix + "/services");
     await expect(page.locator("#services article h2")).toHaveCount(3);
@@ -862,6 +862,19 @@ test("service directory exposes each individual offering in both languages", asy
       await expect(page.getByRole("main").getByRole("heading", {level: 1})).toBeVisible();
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://futuremservices.ir" + href);
       await page.goto(prefix + "/services");
+    }
+  }
+});
+
+test("individual Instagram service pages retain valid URLs and sitemap entries", async ({ page, request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const prefix of ["", "/en", "/it"]) {
+    for (const slug of ["posts-and-stories", "reels-production"]) {
+      const href = `${prefix}/services/instagram-management/${slug}`;
+      expect(sitemap).toContain(`<loc>https://futuremservices.ir${href}</loc>`);
+      expect((await page.goto(href))?.ok()).toBe(true);
+      await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://futuremservices.ir" + href);
     }
   }
 });

@@ -108,7 +108,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
             <p className="pricing-disclaimer">{pricingCopy.disclaimer}</p>
           </section>
         )}
-        {!smart && <section className={s.scopeNav} aria-label={interfaceCopy[locale].category}>
+        {!smart && !isInstagramService && <section className={s.scopeNav} aria-label={interfaceCopy[locale].category}>
           <h2>{interfaceCopy[locale].choose}</h2>
           {locale === "fa" && service.slug === "web-development" && (
             <p>
@@ -119,31 +119,33 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
           )}
           <ServiceSpecialtyLinks service={service} locale={locale} />
         </section>}
-        <div className="service-detail__body">
-          <section>
-            <p className="eyebrow">{content.serviceDetail.problem}</p>
-            <h2>{service.problem}</h2>
-            {service.heroImage && <div className={s.serviceArt}>
-              <figure className="service-detail__hero-media">
-                <Image
-                  src={service.heroImage.src}
-                  alt={service.heroImage.alt}
-                  fill
-                  sizes="(max-width: 809px) 90vw, (min-width: 1440px) 640px, 46vw"
-                  loading="eager"
-                />
-              </figure>
-            </div>}
-          </section>
-          <section>
-            <p className="eyebrow">{content.serviceDetail.deliverables}</p>
-            <ul>
-              {service.deliverables.map((item) => (
-                <li key={item}><span aria-hidden="true">✓</span>{item}</li>
-              ))}
-            </ul>
-          </section>
-        </div>
+        {!isInstagramService && (
+          <div className="service-detail__body">
+            <section>
+              <p className="eyebrow">{content.serviceDetail.problem}</p>
+              <h2>{service.problem}</h2>
+              {service.heroImage && <div className={s.serviceArt}>
+                <figure className="service-detail__hero-media">
+                  <Image
+                    src={service.heroImage.src}
+                    alt={service.heroImage.alt}
+                    fill
+                    sizes="(max-width: 809px) 90vw, (min-width: 1440px) 640px, 46vw"
+                    loading="eager"
+                  />
+                </figure>
+              </div>}
+            </section>
+            <section>
+              <p className="eyebrow">{content.serviceDetail.deliverables}</p>
+              <ul>
+                {service.deliverables.map((item) => (
+                  <li key={item}><span aria-hidden="true">✓</span>{item}</li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        )}
         {isInstagramService && <InstagramPortfolio locale={locale} />}
         <section className="service-detail__content">
           <div>
