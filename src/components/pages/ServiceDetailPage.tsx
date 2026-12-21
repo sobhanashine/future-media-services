@@ -2,12 +2,12 @@ import { interfaceCopy } from "@/content/interface";
 import { supportOfferCopy } from "@/content/smart-support";
 import Image from "next/image";
 import { ServiceScene } from "@/components/landing/StudioScenes";
+import { ConsultationCard } from "./ConsultationCard";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { PlanCards } from "@/components/landing/PlanFinder";
 import { PricingPlans } from "@/components/pages/PricingPlans";
-import { InstagramRates } from "@/components/pages/InstagramRates";
 import { InstagramPortfolio, instagramPortfolioAnchor } from "@/components/pages/InstagramPortfolio";
 import { YaldaOffer } from "@/components/pages/YaldaOffer";
 import { guideEditions } from "@/content/guide-editions";
@@ -17,7 +17,6 @@ import { instagramPortfolioCopy } from "@/content/instagram-portfolio";
 import { findPersianBlogPost, relatedBlogPosts } from "@/content/blog";
 import { copy, formatIndex, formatNumber, localePath, type Locale, type Service } from "@/content/site";
 import { getServicePricingPlans, yaldaOffer, yaldaOfferCopy } from "@/content/yalda-offer";
-import { directContactHref, contactLabel } from "@/lib/contact";
 import { isYaldaOfferActiveForRequest } from "@/lib/yalda-offer";
 import { ServiceSpecialtyLinks } from "./ServiceSpecialtyLinks";
 import { siteUrl } from "@/lib/metadata";
@@ -79,9 +78,9 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
         </Link>
         <header className="service-detail__hero">
           <div className="service-detail__hero-copy">
-            <p className="eyebrow">{service.label}</p>
-            <h1>{service.title}</h1>
-            <p className={s.heroSummary}>{service.summary}</p>
+            <p className="eyebrow" data-enter="label">{service.label}</p>
+            <h1 data-enter="title">{service.title}</h1>
+            <p className={s.heroSummary} data-enter="body">{service.summary}</p>
             {offerActive ? <YaldaOffer locale={locale} href="#service-pricing-title" /> : plans && (
               <a href="#service-pricing-title" className="button">
                 {landingCopy[locale].comparePlans}<ArrowIcon direction="down" />
@@ -96,11 +95,11 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
               </a>
             )}
           </div>
-          <div className={s.specialtyArt}><ServiceScene slug={service.slug} /></div>
+          <div className={s.specialtyArt} data-enter="visual"><ServiceScene slug={service.slug} /></div>
         </header>
         {smart && plans && (
           <section className={s.supportPlans} aria-labelledby="service-pricing-title">
-            <header className="pricing-section__intro">
+            <header className="pricing-section__intro" data-reveal>
               <h2 id="service-pricing-title">{pricingCopy.title}</h2>
               <p>{pricingCopy.body}</p>
             </header>
@@ -108,7 +107,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
             <p className="pricing-disclaimer">{pricingCopy.disclaimer}</p>
           </section>
         )}
-        {!smart && <section className={s.scopeNav} aria-label={interfaceCopy[locale].category}>
+        {!smart && !isInstagramService && <section className={s.scopeNav} aria-label={interfaceCopy[locale].category}>
           <h2>{interfaceCopy[locale].choose}</h2>
           {locale === "fa" && service.slug === "web-development" && (
             <p>
@@ -119,31 +118,33 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
           )}
           <ServiceSpecialtyLinks service={service} locale={locale} />
         </section>}
-        <div className="service-detail__body">
-          <section>
-            <p className="eyebrow">{content.serviceDetail.problem}</p>
-            <h2>{service.problem}</h2>
-            {service.heroImage && <div className={s.serviceArt}>
-              <figure className="service-detail__hero-media">
-                <Image
-                  src={service.heroImage.src}
-                  alt={service.heroImage.alt}
-                  fill
-                  sizes="(max-width: 809px) 90vw, (min-width: 1440px) 640px, 46vw"
-                  loading="eager"
-                />
-              </figure>
-            </div>}
-          </section>
-          <section>
-            <p className="eyebrow">{content.serviceDetail.deliverables}</p>
-            <ul>
-              {service.deliverables.map((item) => (
-                <li key={item}><span aria-hidden="true">✓</span>{item}</li>
-              ))}
-            </ul>
-          </section>
-        </div>
+        {!isInstagramService && (
+          <div className="service-detail__body">
+            <section>
+              <p className="eyebrow">{content.serviceDetail.problem}</p>
+              <h2>{service.problem}</h2>
+              {service.heroImage && <div className={s.serviceArt}>
+                <figure className="service-detail__hero-media">
+                  <Image
+                    src={service.heroImage.src}
+                    alt={service.heroImage.alt}
+                    fill
+                    sizes="(max-width: 809px) 90vw, (min-width: 1440px) 640px, 46vw"
+                    loading="eager"
+                  />
+                </figure>
+              </div>}
+            </section>
+            <section>
+              <p className="eyebrow">{content.serviceDetail.deliverables}</p>
+              <ul>
+                {service.deliverables.map((item) => (
+                  <li key={item}><span aria-hidden="true">✓</span>{item}</li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        )}
         {isInstagramService && <InstagramPortfolio locale={locale} />}
         <section className="service-detail__content">
           <div>
@@ -165,7 +166,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
         </section>
         {plans && !smart && (
           <section className="service-detail__pricing" aria-labelledby="service-pricing-title">
-            <header className="pricing-section__intro">
+            <header className="pricing-section__intro" data-reveal>
               <p className="eyebrow">{pricingCopy.eyebrow}</p>
               <h2 id="service-pricing-title">{pricingCopy.title}</h2>
               <p>
@@ -218,7 +219,6 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
             )}
           </section>
         )}
-        {isInstagramService && <InstagramRates locale={locale} />}
         {relatedGuides.length > 0 && (
           <section className="service-detail__fit blog-post__related" aria-labelledby="service-related-guides-title">
             <p className="eyebrow">{content.nav.blog}</p>
@@ -232,14 +232,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
             </nav>
           </section>
         )}
-        <aside className="service-detail__cta" aria-labelledby="service-cta-title">
-          <h2 id="service-cta-title">
-            {isPersianInstagramService ? "برای انتخاب پلن ادمینی اینستاگرام مشاوره می‌خواهید؟" : content.serviceDetail.ctaTitle}
-          </h2>
-          <Link href={directContactHref(locale)} className="button button--light">
-            {isPersianInstagramService ? "تماس برای استعلام ادمینی" : contactLabel[locale]}
-          </Link>
-        </aside>
+        <ConsultationCard locale={locale} content={service.consultation} headingId="service-cta-title" className="service-detail__cta" />
       </article>
     </>
   );

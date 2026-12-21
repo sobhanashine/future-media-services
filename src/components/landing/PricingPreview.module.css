@@ -185,35 +185,54 @@
 }
 .support ul {
   display: grid;
-  gap: 1px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-radius: 8px;
-  background: var(--line);
-  overflow: hidden;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
 }
 .support li {
-  padding: 14px 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   background: var(--surface);
-  text-align: center;
   font-size: 13px;
   color: var(--copy);
 }
-.support h4 { color: var(--ink); margin-block-end: 4px; font-size: 17px; }
-.support strong { font-size: 19px; font-weight: 700; color: var(--ink); }
+.support h4 { color: var(--ink); font-size: 18px; }
+.supportMonthly {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 2px 6px;
+}
+.supportMonthly strong { font-size: clamp(17px, 2.2vw, 23px); font-weight: 700; color: var(--ink); }
 .supportTerm {
-  margin-block-start: 9px;
-  padding-block-start: 8px;
-  border-block-start: 1px solid var(--line);
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: var(--wash);
   color: var(--pressed);
   font-size: 13px;
   line-height: 1.5;
 }
-.supportTerm span { display: block; font-size: 12px; margin-block-end: 3px; }
-.supportTerm bdi { font-size: 17px; font-weight: 700; white-space: nowrap; }
+.supportTerm > span:first-child { font-size: 12px; font-weight: 600; }
+.supportTotal { display: inline-flex; gap: 4px; align-items: baseline; white-space: nowrap; }
+.supportTerm bdi { color: var(--ink); font-size: 17px; font-weight: 700; }
 .support:hover .cardAction { background: var(--studio-red); }
-@media (min-width: 660px) {
+@media (min-width: 810px) {
   .support { grid-template-columns: 1fr auto; }
-  .support ul { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .support ul { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .support li { display: flex; flex-direction: column; align-items: stretch; padding: 16px; }
+  .supportMonthly { justify-content: flex-start; }
+  .supportTerm { margin-block-start: auto; }
 }
 @media (min-width: 881px) {
   .cards {
@@ -256,8 +275,8 @@
 @media (max-width: 380px) {
   .card { padding: 12px; }
   .plan { gap: 8px; padding: 12px 10px; }
-  .support li { padding-inline: 8px; }
-  .supportTerm bdi { font-size: 15px; }
+  .support { padding: 12px; gap: 14px; }
+  .support li { padding-inline: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

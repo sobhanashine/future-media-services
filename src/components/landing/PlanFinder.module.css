@@ -41,7 +41,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 1.45vw, 22px);
 }
-.planGrid[data-kind="smart-support"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .plan {
   display: grid;
   grid-row: span 6;
@@ -136,6 +135,11 @@
 .termOffer {
   flex: 1 0 100%;
   min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
   margin-block-start: 10px;
   padding: 10px 12px;
   border-radius: 9px;
@@ -145,7 +149,7 @@
   line-height: 1.5;
 }
 .planGrid[data-kind="smart-support"] .price .termOffer span { white-space: normal; font-weight: 600; }
-.termOffer p { color: var(--ink); margin-block-start: 4px; }
+.termOffer p { color: var(--ink); }
 .termOffer bdi { font-size: clamp(19px, 1.6vw, 22px); font-weight: 700; white-space: nowrap; }
 .shared { margin-block-start: 28px; border-block-end: 1px solid var(--line); }
 .shared summary { min-height: 62px; }
@@ -156,13 +160,6 @@
 .links a { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--studio-red); }
 .links a:hover { color: var(--pressed); text-decoration: underline; }
 .links:dir(rtl) svg { transform: scaleX(-1); }
-@media (max-width: 1219px) {
-  .planGrid[data-kind="smart-support"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .planGrid[data-kind="smart-support"] .plan { padding: 22px; }
-}
-@media (min-width: 1220px) {
-  .planGrid[data-kind="smart-support"] .price span { flex-basis: 100%; }
-}
 @media (min-width: 810px) and (max-width: 950px) {
   .planGrid[data-kind="web-development"] .price span:last-child { flex-basis: 100%; }
 }
@@ -173,7 +170,7 @@
   .plan .features { padding-block: 16px; gap: 10px; }
 }
 @media (max-width: 649px) {
-  .planGrid[data-kind="smart-support"], .shared ul { grid-template-columns: minmax(0, 1fr); }
+  .shared ul { grid-template-columns: minmax(0, 1fr); }
   .serviceSwitch { grid-template-columns: 1fr 1fr 1.24fr; padding: 4px; gap: 3px; margin-block-end: 18px; }
   .serviceSwitch label { flex-direction: column; padding: 9px 3px; gap: 5px; font-size: clamp(13px, 3.5vw, 15px); text-wrap: balance; }
   .serviceSwitch svg { width: 21px; height: 21px; }

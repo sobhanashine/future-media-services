@@ -95,6 +95,13 @@
   gap: clamp(13px, 1.8vw, 24px);
 }
 
+.preview {
+  padding-block: 0;
+  border-block-start: 0;
+}
+
+.preview .header h2 { font-size: var(--h2); }
+
 .card {
   display: flex;
   flex-direction: column;
@@ -525,6 +532,24 @@
   .archiveSummary {
     gap: 5px 12px;
   }
+}
+
+@media (max-width: 1120px) {
+  .previewGrid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(92%, 360px);
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    padding-block: 4px 16px;
+  }
+
+  .previewGrid .card { scroll-snap-align: start; }
+  .previewGrid .cover { min-height: 420px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

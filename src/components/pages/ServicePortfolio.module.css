@@ -109,8 +109,33 @@
 .service :global(.service-detail__fit) li { list-style: disc; margin-inline-start: 20px; }
 .service :global(.blog-post__related) nav { margin-block-start: 24px; columns: 2; column-gap: var(--gap); }
 .service :global(.blog-post__related) a { break-inside: avoid; padding-block: 16px; }
-.service :global(.service-detail__cta) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: var(--ink); color: white; border-radius: 10px; padding: var(--gap); }
-.service :global(.service-detail__cta) h2 { max-width: 760px; font-size: clamp(24px, 2.5vw, 36px); }
+.consultation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .66fr);
+  align-items: center;
+  gap: clamp(24px, 3.2vw, 48px);
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--mist);
+}
+.workConsultation { margin-block-end: var(--section); }
+.consultationCopy { display: grid; justify-items: start; gap: 12px; text-align: start; }
+.consultationCopy h2 { max-inline-size: 27ch; font-size: clamp(24px, 2.5vw, 36px); }
+.consultationCopy p { max-inline-size: 52ch; color: var(--copy); font-size: 16px; }
+.consultationCopy :global(.button) { margin-block-start: 4px; }
+.consultationCopy :global(.button) svg { width: 20px; height: 20px; flex: none; }
+.consultationArt { width: min(100%, 340px); justify-self: center; }
+.consultationArt svg { display: block; width: 100%; height: auto; }
+@media (max-width: 600px) {
+  .consultation { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+  .consultationCopy h2 { max-inline-size: none; font-size: 24px; }
+  .consultationCopy :global(.button) { justify-self: stretch; }
+  .consultationArt { display: none; }
+}
+@media (max-width: 359px) {
+  .consultation { padding: 20px; }
+}
 
 /* Plans */
 .supportPlans { padding-block-end: 32px; border-block-end: 1px solid var(--line); }

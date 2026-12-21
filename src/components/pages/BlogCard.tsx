@@ -34,7 +34,7 @@ export function BlogVisual({ post }: { post: BlogPost }) {
 export function BlogCard({ post }: { post: BlogPost }) {
   const url = localePath("fa", `/blog/${post.slug}`);
   return (
-    <article className={s.card}>
+    <article className={s.card} data-reveal="card">
       <div className={s.cardMeta}><time dateTime={post.publishedAt}>{articleDate(post.publishedAt)}</time><span>{formatNumber(post.readingTime, "fa")} دقیقه مطالعه</span></div>
       <h3><Link href={url}>{post.title}</Link></h3>
       <p>{post.excerpt}</p>

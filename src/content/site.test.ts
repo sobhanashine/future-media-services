@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { copy, findService, localePath, serviceSlugs } from "./site";
 import { locales, switchLocalePath } from "./locales";
 import { readFileSync } from "node:fs";
-import { instagramRates, monthlyInstagramEstimate } from "./instagram-rates";
+import { instagramRates } from "./instagram-rates";
 import { getServicePricingPlans, isYaldaOfferActive } from "./yalda-offer";
 
 describe("localised content model", () => {
@@ -47,20 +47,19 @@ describe("localised content model", () => {
       const service = findService(locale, "smart-support")!;
       const plans = getServicePricingPlans(service, locale, true)!;
       expect(plans).toEqual(service.plans);
-      expect(plans.map(plan => plan.monthlyToman)).toEqual([0, 3_000_000, 5_500_000, undefined]);
-      expect(plans.map(plan => plan.threeMonthToman)).toEqual([undefined, 7_800_000, 12_300_000, undefined]);
-      expect(plans.map(plan => plan.priceOnRequest)).toEqual([false, false, false, true]);
-      expect(plans[3].unit).toBe("");
-      expect(plans.map(plan => plan.featured)).toEqual([false, false, false, true]);
+      expect(plans.map(plan => plan.monthlyToman)).toEqual([3_000_000, 5_500_000, undefined]);
+      expect(plans.map(plan => plan.threeMonthToman)).toEqual([7_800_000, 12_300_000, undefined]);
+      expect(plans.map(plan => plan.priceOnRequest)).toEqual([false, false, true]);
+      expect(plans[2].unit).toBe("");
+      expect(plans.map(plan => plan.featured)).toEqual([false, false, true]);
     }
     const fa = findService("fa", "smart-support")!.plans!;
-    expect(fa.map(plan => plan.name)).toEqual(["آزمایشی", "پایه", "رشد", "حرفه‌ای"]);
-    expect(fa.map(plan => plan.price)).toEqual(["رایگان", "۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
-    expect(fa.map(plan => plan.features[0].split(" ")[0])).toEqual(["۱۰۰", "۵۰۰", "۲٬۰۰۰", "۵٬۰۰۰"]);
-    expect(fa[0].features[2]).toContain("۳ روز");
-    expect(fa[1].features[3]).toContain("۱ جایگاه");
-    expect(fa[2].features[3]).toContain("۲ همکار");
-    expect(fa[3].features[3]).toContain("۵ همکار");
+    expect(fa.map(plan => plan.name)).toEqual(["پایه", "رشد", "حرفه‌ای"]);
+    expect(fa.map(plan => plan.price)).toEqual(["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
+    expect(fa.map(plan => plan.features[0].split(" ")[0])).toEqual(["۵۰۰", "۲٬۰۰۰", "۵٬۰۰۰"]);
+    expect(fa[0].features[3]).toContain("۱ جایگاه");
+    expect(fa[1].features[3]).toContain("۲ همکار");
+    expect(fa[2].features[3]).toContain("۵ همکار");
   });
 
   it("keeps three website plans aligned across locales", () => {
@@ -86,20 +85,16 @@ describe("localised content model", () => {
     for (const service of [faService, enService]) {
       expect(service?.plans?.map(plan => plan.monthlyToman)).toEqual([11_900_000, 16_400_000, 23_800_000]);
     }
+    const serviceSummary = readFileSync("public/llms.txt", "utf8");
+    expect(serviceSummary).not.toMatch(/instagram service calculator|#instagram-estimator/i);
+    expect(serviceSummary).toContain("https://futuremservices.ir/services/instagram-management#service-pricing-title");
     for (const locale of ["en", "fa"] as const) {
       const sheet = readFileSync(locale === "fa" ? "public/pricing-fa.md" : "public/pricing.md", "utf8");
+      expect(sheet).not.toContain("#instagram-estimator");
       for (const amount of Object.values(instagramRates.packages)) {
         expect(sheet).toContain(amount.toLocaleString(locale === "fa" ? "fa-IR" : "en-US"));
       }
     }
-  });
-
-  it("prices the monthly Instagram estimate using quantity rates and each selected extra once", () => {
-    const blank = { stories: 0, motion: false, posts: 0, banners: 0, extras: [] };
-    expect(monthlyInstagramEstimate(blank)).toBe(0);
-    expect(monthlyInstagramEstimate({ ...blank, stories: 2, posts: 3, banners: 1 })).toBe(460_000);
-    expect(monthlyInstagramEstimate({ ...blank, stories: 2, motion: true, posts: 3, banners: 1, extras: [0, 0] })).toBe(720_000);
-    expect(monthlyInstagramEstimate({ ...blank, extras: instagramRates.extras.map((_, index) => index) })).toBe(2_000_000);
   });
 
   it("applies the Yalda discount only during the published campaign window", () => {

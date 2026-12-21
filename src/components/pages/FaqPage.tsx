@@ -21,13 +21,13 @@ export function FaqPage({ locale }: { locale: Locale }) {
       }}/>
       <IllustratedBanner locale={locale} subject="faq" title={faq.allLabel} category={faq.eyebrow} />
       <div className={`container-shell ${s.faqLayout}`}>
-        <header className={s.lead}>
+        <header className={s.lead} data-reveal>
           <p className={s.dek}>{faq.intro}</p>
           <Link className="button" href={contact}>{contactLabel[locale]}<ArrowIcon /></Link>
         </header>
         <FaqSection locale={locale}/>
       </div>
-      <section className={`container-shell ${s.faqCall}`}>
+      <section className={`container-shell ${s.faqCall}`} data-reveal>
         <div><p className={s.label}>{faq.contactPrompt}</p><h2>{faq.contactTitle}</h2></div>
         <Link className="button" href={contact}>{contactLabel[locale]}<ArrowIcon /></Link>
       </section>

@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(
   "it",
-  "Siti web e contenuti Instagram | Future Media Services",
+  "Future Media Services (FMS) | Siti web e Instagram",
   "Progettiamo siti web ed e-commerce, gestiamo Instagram e offriamo assistenza intelligente ai clienti. Scopri i progetti e confronta i piani.",
 );
 

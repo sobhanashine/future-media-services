@@ -146,7 +146,8 @@ details:not([open]) > summary > i::after { transform: rotate(90deg); }
 @media (max-width: 359px) { :root { --gutter: 16px; } .button { padding-inline: 12px; } }
 @media (prefers-reduced-motion: no-preference) {
   .button, button:enabled { transition: color .16s var(--ease), background-color .16s var(--ease), border-color .16s var(--ease), transform .12s var(--ease); }
-  .button:active, button:enabled:active { transform: translateY(1px); }
+  .button:active { transform: translateY(1px) scale(.98); }
+  button:enabled:active { transform: translateY(1px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

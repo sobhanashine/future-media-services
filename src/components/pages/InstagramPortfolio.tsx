@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import {
   featuredInstagramProjects,
+  instagramPreviewProjects,
   instagramPortfolioCopy,
   otherInstagramCollaborations,
   type InstagramPortfolioProject,
@@ -47,7 +48,7 @@ function InstagramProjectCard({ project, locale }: { project: InstagramPortfolio
   const name = project.name[locale];
 
   return (
-    <article className={s.card} data-instagram-project={project.handle}>
+    <article className={s.card} data-instagram-project={project.handle} data-reveal="card">
       <div className={s.cover}>
         <div className={s.phone} data-instagram-phone>
           <div className={s.phoneGlass}>
@@ -91,6 +92,29 @@ function InstagramProjectCard({ project, locale }: { project: InstagramPortfolio
   );
 }
 
+export function InstagramPortfolioPreview({ locale }: { locale: Locale }) {
+  const text = instagramPortfolioCopy[locale];
+
+  return (
+    <section className={`${s.portfolio} ${s.preview}`} id="instagram-work" aria-labelledby="instagram-work-title">
+      <header className={s.header} data-reveal>
+        <div>
+          <h2 id="instagram-work-title">{text.title}</h2>
+          <p>{text.previewIntro}</p>
+        </div>
+        <Link className="button button--outline" href={localePath(locale, `/services/instagram-management#${instagramPortfolioAnchor}`)}>
+          {text.allPortfolio}<ArrowIcon />
+        </Link>
+      </header>
+      <div className={`${s.grid} ${s.previewGrid}`} role="group" aria-label={text.title}>
+        {instagramPreviewProjects.map(project => (
+          <InstagramProjectCard key={project.handle} project={project} locale={locale} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function ArchiveProfile({ profile }: { profile: InstagramProfile }) {
   const identity = (
     <>
@@ -116,7 +140,7 @@ export function InstagramPortfolio({ locale }: { locale: Locale }) {
 
   return (
     <section className={s.portfolio} id={instagramPortfolioAnchor} aria-labelledby="instagram-portfolio-title">
-      <header className={s.header}>
+      <header className={s.header} data-reveal>
         <div>
           <h2 id="instagram-portfolio-title">{text.title}</h2>
           <p>{text.intro}</p>

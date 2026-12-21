@@ -17,7 +17,7 @@ function Scene({ box, children }: { box: string; children: ReactNode }) {
 
 function Heart({ x, y, size = 1 }: { x: number; y: number; size?: number }) {
   return <g transform={`translate(${x} ${y}) scale(${size})`} stroke="none">
-    <path d="M0 25C-7 19-30 6-30-10C-30-28-9-33 0-19C9-33 30-28 30-10C30 6 7 19 0 25Z" fill={red} />
+    <path d="M0 25C-7 19-30 6-30-10C-30-28-9-33 0-19C9-33 30-28 30-10C30 6 7 19 0 25Z" fill={red} data-art-motion="heart" />
   </g>;
 }
 

@@ -94,9 +94,9 @@ export function ProjectDetailPage({ project, locale }: { project: Project; local
           {text.back}
         </Link>
         <div className={s.caseIntro}>
-          <p className={s.descriptor}>{hasIntro ? featured.workNames[slug] : content.descriptor}</p>
-          <h1>{content.title}</h1>
-          <div className="project-detail__lead">
+          <p className={s.descriptor} data-enter="label">{hasIntro ? featured.workNames[slug] : content.descriptor}</p>
+          <h1 data-enter="title">{content.title}</h1>
+          <div className="project-detail__lead" data-enter="body">
             <p>{hasIntro ? featured.workDescriptions[slug] : content.summary}</p>
             {project.available ? (
               <a className="button" href={project.url} target="_blank" rel="noreferrer">
@@ -108,7 +108,7 @@ export function ProjectDetailPage({ project, locale }: { project: Project; local
             )}
           </div>
         </div>
-        <figure className={s.caseHeroArt}>
+        <figure className={s.caseHeroArt} data-enter="visual">
           <ProjectDevice project={project} locale={locale} priority />
           <figcaption>
             <bdi dir="ltr">{project.domain}</bdi>

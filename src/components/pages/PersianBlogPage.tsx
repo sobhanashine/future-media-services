@@ -34,11 +34,11 @@ export function PersianBlogPage() {
       }}/>
       <IllustratedBanner locale="fa" title="راهنمای طراحی سایت و اینستاگرام" category="مجلهٔ FMS" subject="journal" id="blog-page-title" />
       <div className={`container-shell ${s.archiveHero}`}>
-        <header className={s.masthead}>
+        <header className={s.masthead} data-reveal>
           <p>از انتخاب نوع سایت و برآورد هزینه تا سئو و برنامه‌ریزی محتوا، راهنمای موردنیازتان را بر اساس موضوع پیدا کنید.</p>
           <a className={s.textAction} href="#blog-archive-title">{formatNumber(posts.length, "fa")} یادداشت منتشرشده<ArrowIcon direction="down" /></a>
         </header>
-        {featuredPost && <article className={s.feature} aria-labelledby="featured-blog-title">
+        {featuredPost && <article className={s.feature} aria-labelledby="featured-blog-title" data-reveal>
           <BlogVisual post={featuredPost} />
           <div className={s.featureText}>
             <div className={s.cardMeta}><span>یادداشت منتخب</span><span>{featuredPost.category}</span></div>

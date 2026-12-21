@@ -42,6 +42,10 @@ export const italianCopy: SiteCopy = {
         { title: "Verifichiamo e consegniamo", body: "Controlliamo navigazione, prestazioni, contenuti e SEO tecnica. Alla consegna ti mostriamo come aggiornare il sito." },
       ],
       idealFor: ["Professionisti che vogliono presentare competenze e lavori", "Aziende che vogliono spiegare meglio i servizi e ricevere richieste", "Negozi che vogliono vendere online e gestire gli ordini"],
+      consultation: {
+        title: "Progettiamo il tuo sito insieme",
+        body: "Parlaci delle funzionalità che ti servono, dei tempi e del budget. Ti aiuteremo a scegliere il piano adatto.",
+      },
       plans: [
         {
           name: "Personale", audience: "Per professionisti e freelance", price: "45 mln", unit: "di toman", timeline: "2–4 settimane",
@@ -73,6 +77,10 @@ export const italianCopy: SiteCopy = {
         { title: "Report e revisioni", body: "A fine mese rivediamo quanto è stato pubblicato e i dati disponibili per preparare il mese successivo." },
       ],
       idealFor: ["Attività che vogliono pubblicare con regolarità", "Team che hanno bisogno di un calendario condiviso", "Marchi che vogliono una linea visiva coerente e un report mensile"],
+      consultation: {
+        title: "Quale piano Instagram fa per te?",
+        body: "Indica quanti post, storie e reel ti servono ogni mese. Ti aiutiamo a scegliere il piano più adatto al tuo profilo.",
+      },
       pricing: {
         eyebrow: "Piani Instagram", title: "Tre piani per la gestione del profilo",
         body: "Bronzo, Argento e Oro si distinguono per il numero di contenuti mensili. Tutti includono 15 attività. Oro comprende anche le mappe e la pubblicazione su un secondo canale video.",
@@ -121,14 +129,21 @@ export const italianCopy: SiteCopy = {
     { title: "Verifiche concrete", body: "Proviamo i percorsi principali prima della consegna.", tag: "Sviluppo" },
     { title: "Confronto continuo", body: "Sai chi segue il progetto e quale decisione serve per procedere.", tag: "Collaborazione" },
   ],
-  work: { title: "I progetti dello studio", intro: "Dai servizi per l’edilizia ai negozi online. Apri una scheda per vedere il progetto, il nostro ruolo e le schermate su desktop e mobile." },
+  work: {
+    title: "I progetti dello studio",
+    intro: "Dai servizi per l’edilizia ai negozi online. Apri una scheda per vedere il progetto, il nostro ruolo e le schermate su desktop e mobile.",
+    consultation: {
+      title: "Parliamo del tuo nuovo sito web",
+      body: "Racconta al team di Future Media Services le esigenze della tua attività, le funzionalità che ti servono e il budget previsto.",
+    },
+  },
   social: [
     { tag: "Presentazione", title: "Conosci Future Media Services", body: "Un breve reel di presentazione dello studio.", href: "https://www.instagram.com/reel/DGiL0aHzUuq/" },
     { tag: "Dietro le quinte", title: "Riprese e montaggio", body: "Uno sguardo alla produzione dei nostri video brevi.", href: "https://www.instagram.com/reel/DCzrCJexQwi/" },
     { tag: "Instagram", title: "@future.m.services", body: "Segui il profilo dello studio per vedere gli ultimi lavori.", href: "https://www.instagram.com/future.m.services/" },
   ],
   about: {
-    eyebrow: "Lo studio", title: "Chi realizza il tuo sito e i tuoi contenuti",
+    eyebrow: "Lo studio", title: "Lo studio Future Media Services",
     intro: "Future Media Services riunisce chi disegna l’interfaccia, chi sviluppa il sito e chi prepara i contenuti per Instagram.",
     statement: "Un sito è pronto quando un cliente trova ciò che cerca e il tuo team sa aggiornarlo in autonomia.",
     values: [
@@ -138,7 +153,7 @@ export const italianCopy: SiteCopy = {
     ],
   },
   contact: {
-    eyebrow: "Contatti", title: "Parliamo del tuo progetto",
+    eyebrow: "Contatti", title: "Contatta Future Media Services",
     intro: "Raccontaci di cosa hai bisogno per il sito o per Instagram. Ti risponderemo via email per definire attività, tempi e preventivo.",
     briefLabel: "Prima di scriverci",
     estimateNote: "Sapere quali lingue ti servono e quando vuoi pubblicare ci aiuta a preparare un preventivo più preciso.",
@@ -166,11 +181,11 @@ export const italianCopy: SiteCopy = {
       { question: "Quando viene confermato il prezzo?", answer: "Le tariffe dei siti sono prezzi di partenza in toman iraniani. Dopo il confronto su contenuti e funzioni ricevi il preventivo per il progetto concordato." },
     ],
   },
-  serviceDetail: { problem: "L’esigenza", deliverables: "Cosa comprende il servizio", approach: "Come lavoriamo", idealFor: "A chi si rivolge", ctaTitle: "Ti aiutiamo a scegliere il piano?" },
+  serviceDetail: { problem: "L’esigenza", deliverables: "Cosa comprende il servizio", approach: "Come lavoriamo", idealFor: "A chi si rivolge" },
   common: {
     explore: "Scopri il servizio", allServices: "Tutti i servizi", viewWork: "Guarda i progetti", pending: "Documentazione in preparazione",
     projectPrompt: "Scrivi allo studio", back: "Indietro", notFound: "Pagina non trovata", notFoundBody: "L’indirizzo potrebbe essere cambiato. Puoi proseguire dalla pagina iniziale.",
-    home: "Torna alla home", skipToContent: "Vai al contenuto", privacy: "Privacy", homeAria: "Pagina iniziale di FMS", mainNavAria: "Navigazione principale",
+    home: "Torna alla home", skipToContent: "Vai al contenuto", privacy: "Privacy", homeAria: "Pagina iniziale di Future Media Services (FMS)", mainNavAria: "Navigazione principale",
     mobileNavAria: "Menu di navigazione", footerNavAria: "Navigazione a piè di pagina", switchToEnglishAria: "Switch to English", switchToPersianAria: "تغییر زبان به فارسی",
     footerLine: "Siti web, gestione di Instagram e assistenza intelligente.", rights: "Tutti i diritti riservati.",
   },

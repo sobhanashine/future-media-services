@@ -10,7 +10,9 @@ export function Spark({ x, y, radius, color, angle = 0 }: {
 }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${radius / 36})`} stroke={color} strokeWidth="4.6" strokeLinecap="butt">
-      {[0, 60, 120, 180, 240, 300].map(a => <path key={a} transform={`rotate(${a})`} d="M19 0H36" />)}
+      <g data-art-motion="spark">
+        {[0, 60, 120, 180, 240, 300].map(a => <path key={a} transform={`rotate(${a})`} d="M19 0H36" />)}
+      </g>
     </g>
   );
 }
@@ -50,12 +52,14 @@ export function PuzzleDrawing() {
 export function Gear({ x, y, radius, color }: { x: number; y: number; radius: number; color: string }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${radius / 48})`} fill={color} stroke="none">
-      {[0,45,90,135,180,225,270,315].map(angle =>
-        <rect key={angle} x="-9" y="-48" width="18" height="14" rx="1" transform={`rotate(${angle})`} />)}
-      <circle r="38" />
-      <circle r="24" fill={paper} />
-      <circle r="22.5" />
-      <circle r="12" fill={paper} />
+      <g data-art-motion="spark">
+        {[0,45,90,135,180,225,270,315].map(angle =>
+          <rect key={angle} x="-9" y="-48" width="18" height="14" rx="1" transform={`rotate(${angle})`} />)}
+        <circle r="38" />
+        <circle r="24" fill={paper} />
+        <circle r="22.5" />
+        <circle r="12" fill={paper} />
+      </g>
     </g>
   );
 }
