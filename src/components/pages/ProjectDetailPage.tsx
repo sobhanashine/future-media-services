@@ -1,8 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ProjectDevice } from "@/components/pages/ProjectDevice";
+import { ProjectViewer } from "./ProjectViewer";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { projects, projectTechnologies, type Project } from "@/content/projects";
+import { landingCopy } from "@/content/landing";
 import { formatIndex, localePath, type Locale } from "@/content/site";
 import { contactHref } from "@/lib/contact";
 import s from "./ServicePortfolio.module.css";
@@ -20,7 +22,7 @@ const labels = {
     highlights: "نکات کلیدی تجربه",
     enquiry: "برای پروژه‌ای مشابه تماس بگیرید",
     webDevelopment: "خدمات طراحی و توسعه وب",
-    role: "نقش پروژه",
+    role: "نقش تیم ما",
     status: "وضعیت",
     statusLive: "فعال",
     statusDemo: "دموی آنلاین",
@@ -28,8 +30,7 @@ const labels = {
     statusArchive: "آرشیوی / خارج از دسترس",
     focus: "فناوری / تمرکز",
     domain: "دامنه",
-    responsive: "سه نمای واقعی از همان وب‌سایت: لپ‌تاپ، تبلت و موبایل.",
-    evidence: "رکورد Future Media Services",
+    evidence: "دربارهٔ این نمونه‌کار",
     next: "پروژه بعدی",
   },
   en: {
@@ -52,8 +53,7 @@ const labels = {
     statusArchive: "Archived / unavailable",
     focus: "Technology / focus",
     domain: "Domain",
-    responsive: "Three real views of the same website: laptop, tablet and mobile.",
-    evidence: "Future Media Services record",
+    evidence: "About this example",
     next: "Next project",
   },
   it: {
@@ -62,13 +62,16 @@ const labels = {
     highlights: "Funzionalità principali", enquiry: "Scrivici per un progetto simile", webDevelopment: "Progettazione e sviluppo web",
     role: "Il nostro ruolo", status: "Stato", statusLive: "Online", statusDemo: "Demo online", statusPreview: "Anteprima del design",
     statusArchive: "Archiviato o non disponibile", focus: "Tecnologie e ambiti", domain: "Dominio",
-    responsive: "Lo stesso sito su computer, tablet e telefono.", evidence: "Documentazione del progetto", next: "Progetto successivo",
+    evidence: "Note sul progetto", next: "Progetto successivo",
   },
 } satisfies Record<Locale, Record<string, string>>;
 
 export function ProjectDetailPage({ project, locale }: { project: Project; locale: Locale }) {
   const content = project.copy[locale];
   const text = labels[locale];
+  const featured = landingCopy[locale];
+  const { slug } = project;
+  const hasIntro = slug === "ofoq" || slug === "simone-food" || slug === "ermetes";
   const projectIndex = projects.findIndex((item) => item.slug === project.slug);
   const nextProject = projects[(projectIndex + 1) % projects.length];
   const nextContent = nextProject.copy[locale];
@@ -86,15 +89,15 @@ export function ProjectDetailPage({ project, locale }: { project: Project; local
   return (
     <article className={`project-detail ${s.project}`}>
       <header className="project-detail__hero container-shell">
-        <Link href={localePath(locale, "/work")} className="back-link" data-hero-reveal>
+        <Link href={localePath(locale, "/work")} className="back-link">
           <ArrowIcon direction="left" />
           {text.back}
         </Link>
         <div className={s.caseIntro}>
-          <p className={s.descriptor} data-hero-reveal>{content.descriptor}</p>
-          <h1 data-hero-reveal>{content.title}</h1>
-          <div className="project-detail__lead" data-hero-reveal>
-            <p>{content.summary}</p>
+          <p className={s.descriptor}>{hasIntro ? featured.workNames[slug] : content.descriptor}</p>
+          <h1>{content.title}</h1>
+          <div className="project-detail__lead">
+            <p>{hasIntro ? featured.workDescriptions[slug] : content.summary}</p>
             {project.available ? (
               <a className="button" href={project.url} target="_blank" rel="noreferrer">
                 {actionLabel}
@@ -105,14 +108,19 @@ export function ProjectDetailPage({ project, locale }: { project: Project; local
             )}
           </div>
         </div>
-        <figure className={s.caseHeroArt} data-fms-reveal="media">
+        <figure className={s.caseHeroArt}>
           <ProjectDevice project={project} locale={locale} priority />
-          <figcaption><bdi dir="ltr">{project.domain}</bdi><span>{project.images ? text.responsive : statusLabel}</span></figcaption>
+          <figcaption>
+            <bdi dir="ltr">{project.domain}</bdi>
+            {project.images ? (
+              <ProjectViewer locale={locale} title={content.title} domain={project.domain} images={project.images} />
+            ) : <span>{statusLabel}</span>}
+          </figcaption>
         </figure>
       </header>
 
       <section className="project-detail__body container-shell">
-        <aside data-reveal>
+        <aside>
           <dl>
             <div>
               <dt>{text.role}</dt>
@@ -134,19 +142,21 @@ export function ProjectDetailPage({ project, locale }: { project: Project; local
         </aside>
 
         <div className="project-detail__story">
-          <section data-reveal>
-            <p className="eyebrow">{text.overview}</p>
-            <h2>{content.summary}</h2>
-          </section>
-          <section data-reveal>
+          {hasIntro && (
+            <section>
+              <h2>{text.overview}</h2>
+              <p>{content.summary}</p>
+            </section>
+          )}
+          <section>
             <h2>{text.challenge}</h2>
             <p>{content.challenge}</p>
           </section>
-          <section data-reveal>
+          <section>
             <h2>{text.approach}</h2>
             <p>{content.approach}</p>
           </section>
-          <section data-reveal>
+          <section>
             <h2>{text.highlights}</h2>
             <ul>
               {content.highlights.map((highlight, index) => (
@@ -156,27 +166,25 @@ export function ProjectDetailPage({ project, locale }: { project: Project; local
                 </li>
               ))}
             </ul>
-            {project.slug === "ermetes" && (
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-                <Link href={contactHref(locale)} className="button">
-                  {text.enquiry}
-                  <ArrowIcon />
-                </Link>
-                <Link href={localePath(locale, "/services/web-development")} className="text-link">
-                  {text.webDevelopment}
-                  <ArrowIcon />
-                </Link>
-              </div>
-            )}
+            <div className={s.projectActions}>
+              <Link href={contactHref(locale)} className="button">
+                {text.enquiry}
+                <ArrowIcon />
+              </Link>
+              <Link href={localePath(locale, "/services/web-development")} className="text-link">
+                {text.webDevelopment}
+                <ArrowIcon />
+              </Link>
+            </div>
           </section>
-          <aside className="project-detail__source" data-reveal>
+          <aside className="project-detail__source">
             <span>{text.evidence}</span>
             <p>{content.sourceNote}</p>
           </aside>
         </div>
       </section>
 
-      <Link href={localePath(locale, `/work/${nextProject.slug}`)} className={`project-next container-shell ${s.next}`} data-reveal>
+      <Link href={localePath(locale, `/work/${nextProject.slug}`)} className={`project-next container-shell ${s.next}`}>
         {nextProject.images && <Image className={s.nextImage} src={nextProject.images.desktop} width={240} height={150} sizes="(max-width: 679px) 76px, 150px" alt="" />}
         <div><small>{text.next}</small><strong>{nextContent.title}</strong></div>
         <ArrowIcon />

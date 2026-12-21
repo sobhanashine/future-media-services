@@ -1,14 +1,15 @@
+import { IllustratedBanner } from "@/components/landing/ServiceOverview";
 import Link from "next/link";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { FaqSection } from "@/components/pages/FaqSection";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { copy, type Locale } from "@/content/site";
-import { contactHref, contactLabel } from "@/lib/contact";
+import { directContactHref, contactLabel } from "@/lib/contact";
 import s from "./StudioEditorial.module.css";
 
 export function FaqPage({ locale }: { locale: Locale }) {
   const { faq } = copy[locale];
-  const contact = contactHref(locale);
+  const contact = directContactHref(locale);
   return (
     <div className={s.page}>
       <JsonLd data={{
@@ -18,15 +19,15 @@ export function FaqPage({ locale }: { locale: Locale }) {
           acceptedAnswer: { "@type": "Answer", text: item.answer },
         })),
       }}/>
+      <IllustratedBanner locale={locale} subject="faq" title={faq.allLabel} category={faq.eyebrow} />
       <div className={`container-shell ${s.faqLayout}`}>
-        <header className={s.lead} data-hero-reveal>
-          <p className={s.label}>{faq.eyebrow}</p><h1>{faq.allLabel}</h1>
+        <header className={s.lead}>
           <p className={s.dek}>{faq.intro}</p>
           <Link className="button" href={contact}>{contactLabel[locale]}<ArrowIcon /></Link>
         </header>
         <FaqSection locale={locale}/>
       </div>
-      <section className={`container-shell ${s.faqCall}`} data-reveal>
+      <section className={`container-shell ${s.faqCall}`}>
         <div><p className={s.label}>{faq.contactPrompt}</p><h2>{faq.contactTitle}</h2></div>
         <Link className="button" href={contact}>{contactLabel[locale]}<ArrowIcon /></Link>
       </section>

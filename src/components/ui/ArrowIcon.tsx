@@ -1,5 +1,6 @@
 const paths = {
   "up-right": "M7 7h10v10M7 17 17 7",
+  right: "M5 12h14m-7-7 7 7-7 7",
   left: "M19 12H5m7 7-7-7 7-7",
   down: "M12 5v14m-7-7 7 7 7-7",
 } as const;
@@ -13,7 +14,7 @@ export function ArrowIcon({ direction = "up-right" }: { direction?: keyof typeof
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.7"
         strokeLinecap="round"
         strokeLinejoin="round"
         focusable="false"

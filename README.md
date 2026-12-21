@@ -2,7 +2,7 @@
 
 # Future Media Services · FMS
 
-The portfolio and digital-services website for **Sobhan Ashineh / Future Media Services**. FMS brings project case studies, responsive product previews, website-development services, and Instagram content services into one multilingual site.
+The portfolio and digital-services website for **Sobhan Ashineh / Future Media Services**. FMS brings project case studies, responsive product previews, website design, Instagram content management and smart support into one multilingual site.
 
 **[Website](https://futuremservices.ir)** · **[Portfolio](https://futuremservices.ir/en/work)** · **[نمونه‌کارها](https://futuremservices.ir/work)** · **[Contact](https://futuremservices.ir/en/contact)**
 
@@ -11,7 +11,7 @@ Persian lives at `/` with RTL layouts. English and Italian use `/en` and `/it` w
 ## What is inside
 
 - **Portfolio and case studies:** project overviews, challenges, approach, role, technology, and desktop/tablet/mobile imagery.
-- **Bilingual service pages:** website design/development and Instagram content management, with local service and pricing content.
+- **Multilingual service pages:** website design and development, Instagram content management and smart support, with localized pricing.
 - **Persian editorial content:** repository articles with metadata, source links, and contextual service links.
 - **Technical SEO:** localized canonicals and `hreflang`, JSON-LD, sitemap, robots, and Open Graph images.
 - **Motion and 3D:** Framer Motion and React Three Fiber, with static fallbacks and reduced-motion/data-saver handling.
@@ -43,7 +43,7 @@ Project status and attribution follow the [content inventory](docs/content-inven
 | Layer | Technology |
 | --- | --- |
 | Application | Next.js 16 App Router, React 19, TypeScript |
-| Interface | Tailwind CSS 4, Yekan Bakh |
+| Interface | Tailwind CSS 4, Morabba, Ravi and DM Sans |
 | Motion | Framer Motion, Three.js, React Three Fiber, Drei |
 | Runtime | Cloudflare Workers, OpenNext, Wrangler |
 | Verification | Vitest, Testing Library, Playwright, axe, ESLint |

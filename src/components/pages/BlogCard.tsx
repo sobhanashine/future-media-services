@@ -28,13 +28,13 @@ export function articleDate(value: string) {
 
 export function BlogVisual({ post }: { post: BlogPost }) {
   const cover = articleCovers[post.slug] ?? categoryCovers[post.category] ?? studioReel;
-  return <div className={s.cover} data-screen={typeof cover === "string"} aria-hidden="true"><Image src={cover} fill sizes="(min-width: 900px) 37vw, 92vw" alt="" /></div>;
+  return <div className={s.cover} data-screen={typeof cover === "string"} aria-hidden="true"><Image src={cover} fill sizes="(min-width: 900px) 44vw, 92vw" loading="eager" alt="" /></div>;
 }
 
 export function BlogCard({ post }: { post: BlogPost }) {
   const url = localePath("fa", `/blog/${post.slug}`);
   return (
-    <article className={s.card} data-reveal>
+    <article className={s.card}>
       <div className={s.cardMeta}><time dateTime={post.publishedAt}>{articleDate(post.publishedAt)}</time><span>{formatNumber(post.readingTime, "fa")} دقیقه مطالعه</span></div>
       <h3><Link href={url}>{post.title}</Link></h3>
       <p>{post.excerpt}</p>

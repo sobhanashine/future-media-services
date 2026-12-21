@@ -6,18 +6,18 @@ test("Persian and English home experiences are reachable", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "fa");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("وب‌سایت و محتوا");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("وب‌سایت و مدیریت اینستاگرام");
   await expect(page.getByRole("link", { name: "بازدید از سایت — سیمون فود" }))
     .toHaveAttribute("href", "https://simonefood.ir");
   const brandImages = page.locator(".brand-symbol img");
   await expect(brandImages).toHaveCount(2);
   await expect(brandImages.first()).toHaveJSProperty("complete", true);
-  expect(decodeURIComponent(await brandImages.first().getAttribute("src") ?? "")).toMatch(/brand-mark(?:\.[^/]+)?\.webp/);
+  expect(decodeURIComponent(await brandImages.first().getAttribute("src") ?? "")).toMatch(/studio-symbol(?:\.[^/]+)?\.webp/);
 
   await page.getByRole("link", { name: "Switch to English" }).click();
   await expect(page).toHaveURL(/\/en$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("design & content");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("design & Instagram management");
 });
 
 test("mobile navigation fills the viewport, traps focus and opens standalone pages", async ({ page }) => {
@@ -28,6 +28,7 @@ test("mobile navigation fills the viewport, traps focus and opens standalone pag
   await toggle.click();
   const sheet = page.getByRole("dialog", { name: "پیمایش موبایل" });
   await expect(sheet).toBeVisible();
+  await expect(sheet.getByRole("link", { name: "تماس تلفنی" })).toHaveAttribute("href", "tel:+989116004866");
   await expect.poll(() => sheet.evaluate(el => ({ width: el.clientWidth, height: el.clientHeight }))).toEqual({ width: 390, height: 844 });
   for (let i = 0; i < 4; i++) {
     await page.keyboard.press("Tab");
@@ -48,7 +49,11 @@ test("home and contact pages offer the contact method for the current language",
   await page.goto("/");
   const footer = page.locator(".site-footer");
 
-  const phone = page.getByRole("link", { name: "0911 600 4866" });
+  const phone = page.getByRole("main").getByRole("link", { name: "تماس با فیوچر مدیا" });
+  await expect(page.locator("body")).not.toContainText("0911 600 4866");
+  await expect(page.getByRole("button", { name: "کپی شماره" })).toHaveCount(0);
+  await expect(footer.locator('a[href^="tel:"]')).toHaveCount(0);
+  await expect(footer.getByRole("link", { name: "تماس", exact: true })).toHaveAttribute("href", "/contact");
   const contactForm = page.locator('form[action="/api/contact"]');
   await expect(phone).toHaveAttribute("href", "tel:+989116004866");
   await expect(contactForm).toHaveCount(0);
@@ -58,6 +63,9 @@ test("home and contact pages offer the contact method for the current language",
   await page.locator(".header-cta").click();
   await expect(page).toHaveURL(/\/contact#phone$/);
   await expect(phone).toBeInViewport();
+  await expect(phone).toHaveAttribute("href", "tel:+989116004866");
+  await expect(page.locator("body")).not.toContainText("0911 600 4866");
+  await expect(page.getByRole("button", { name: "کپی شماره" })).toHaveCount(0);
   await expect(contactForm).toHaveCount(0);
 
   for (const locale of ["en", "it"]) {
@@ -122,7 +130,7 @@ test("website service exposes three plans and links to email enquiries", async (
 
 test("Instagram management stays local and exposes all three monthly plans", async ({ page }) => {
   await page.goto("/services");
-  const instagramService = page.locator(".service-list").getByRole("link", { name: /ادمینی اینستاگرام و مدیریت محتوا/ });
+  const instagramService = page.locator(".service-list").getByRole("link", { name: /مدیریت و تولید محتوای اینستاگرام/ });
   await expect(instagramService).toHaveAttribute("href", "/services/instagram-management");
   await instagramService.click();
   await expect(page).toHaveURL(/\/services\/instagram-management$/);
@@ -213,10 +221,21 @@ test("Instagram portfolio keeps phone mockups large enough across responsive bre
   }
 });
 
-test("the Yalda offer links from the landing to the discounted Instagram plans", async ({ page }) => {
+test("the landing shows all ten plan options and links to the current Yalda offer", async ({ page }) => {
   await page.goto("/");
   const offer = page.locator("[data-yalda-offer]");
-  if (isYaldaOfferActive()) {
+  const active = isYaldaOfferActive();
+  const website = page.locator('#pricing a[data-service="web-development"]');
+  const instagram = page.locator('#pricing a[data-service="instagram-management"]');
+  const support = page.locator('#pricing a[data-service="smart-support"]');
+  await expect(support.locator("li strong")).toHaveText(["رایگان", "۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
+  await expect(support.locator("[data-three-month-offer] bdi")).toHaveText(["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰"]);
+  await expect(support).toHaveAttribute("href", "/services/smart-support#service-pricing-title");
+  await expect(website.locator("li strong")).toHaveText(["۴۵", "۸۵", "۱۶۵"]);
+  await expect(instagram.locator("li strong")).toHaveText(active ? ["۸٫۶", "۱۳٫۱", "۲۰٫۵"] : ["۱۱٫۹", "۱۶٫۴", "۲۳٫۸"]);
+  await expect(website).toHaveAttribute("href", "/services/web-development#service-pricing-title");
+  await expect(instagram).toHaveAttribute("href", "/services/instagram-management#service-pricing-title");
+  if (active) {
     await expect(offer).toContainText("۳٬۳۰۰٬۰۰۰");
     await expect(offer).toContainText("تا پایان ۱ دی ۱۴۰۵");
     await expect(page.locator("#pricing a[data-yalda-price] del")).toHaveCount(3);
@@ -301,19 +320,21 @@ test("Instagram plans stack in reading order on mobile and share a row on deskto
   }
 });
 
-test("both mobile service choices lead to details and pricing", async ({ page }) => {
+test("all three mobile service choices lead to details and pricing", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
-  const services = page.getByRole("region", { name: /طراحی وب و تولید محتوا/ });
-  await expect(services.getByRole("link", { name: /طراحی وب‌سایت اختصاصی/ })).toHaveAttribute("href", "/services/web-development");
-  await services.getByRole("link", { name: /ادمینی اینستاگرام و مدیریت محتوا/ }).click();
+  const services = page.locator("#services");
+  await expect(services.getByRole("link")).toHaveCount(3);
+  await expect(services.getByRole("link", { name: /پشتیبانی هوشمند در تمامی پلتفرم‌ها/ })).toHaveAttribute("href", "/services/smart-support");
+  await expect(services.getByRole("link", { name: /طراحی وب‌سایت/ })).toHaveAttribute("href", "/services/web-development");
+  await services.getByRole("link", { name: /مدیریت و تولید محتوای اینستاگرام/ }).click();
   await expect(page).toHaveURL(/\/services\/instagram-management$/);
   await expect(page.locator(".pricing-plan")).toHaveCount(3);
 });
 
 test("key pages have no serious accessibility violations", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const path of ["/", "/en", "/contact", "/en/services", "/services/instagram-management", "/pricing", "/en/services/instagram-management/posts-and-stories", "/en/work", "/en/work/ofoq"]) {
+  for (const path of ["/", "/en", "/contact", "/en/services", "/services/instagram-management", "/services/smart-support", "/pricing", "/it/pricing", "/en/services/instagram-management/posts-and-stories", "/en/work", "/en/work/ofoq"]) {
     await page.goto(path, { waitUntil: "domcontentloaded" });
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations.filter((item) => ["critical", "serious"].includes(item.impact ?? ""))).toEqual([]);
@@ -325,12 +346,12 @@ test("the landing offer, portfolio and contact are available without JavaScript"
   try {
     const page = await context.newPage();
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("وب‌سایت و محتوا");
-    const hero = page.getByRole("region", { name: /طراحی وب‌سایت و محتوا/ });
-    await expect(hero.getByRole("link", { name: "تماس تلفنی" })).toHaveAttribute("href", "#contact");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("وب‌سایت و مدیریت اینستاگرام");
+    const hero = page.getByRole("region", { name: /طراحی وب‌سایت و مدیریت اینستاگرام/ });
+    await expect(hero.getByRole("link", { name: "تماس تلفنی" })).toHaveAttribute("href", "tel:+989116004866");
     await expect(page.locator('#contact a[href="tel:+989116004866"]')).toBeVisible();
     await expect(page.getByRole("link", { name: "جزئیات پروژه — سیمون فود" })).toHaveAttribute("href", "/work/simone-food");
-    await hero.getByRole("link", { name: "دیدن سرویس‌ها" }).click();
+    await hero.getByRole("link", { name: "مشاهده همه خدمات" }).click();
     await expect(page).toHaveURL(/\/services$/);
     await expect(page.getByRole("heading", {level: 1})).toBeInViewport();
     await expect(page.locator('.service-list a[href="/services/web-development"]')).toBeVisible();
@@ -339,7 +360,10 @@ test("the landing offer, portfolio and contact are available without JavaScript"
     await expect(page).toHaveURL(/\/pricing$/);
     const instagram = page.locator('label:has(input[name="finder-service"][value="instagram-management"])');
     await instagram.click();
-    await expect(page.locator("#finder-instagram-management article:visible")).toContainText("ماهانه");
+    await expect(page.locator("#finder-instagram-management article:visible")).toHaveCount(3);
+    await expect(page.locator("#finder-instagram-management article:visible").first()).toContainText("در ماه");
+    await page.locator('input[name="finder-service"][value="smart-support"]').check();
+    await expect(page.locator("#finder-smart-support article:visible")).toHaveCount(4);
     await page.getByRole("navigation", { name: "پیمایش پایین صفحه" }).getByRole("link", { name: "سوالات متداول" }).click();
     await expect(page).toHaveURL(/\/faq$/);
     const answer = page.locator("details").first();
@@ -354,33 +378,92 @@ test("the landing offer, portfolio and contact are available without JavaScript"
 });
 
 for (const locale of ["fa", "en"] as const) {
-  test(`all six plans show their own deliverables and destinations in ${locale}`, async ({ page }) => {
+  test(`all ten plans show their own deliverables and destinations in ${locale}`, async ({ page }) => {
     const prefix = locale === "en" ? "/en" : "";
     await page.goto(`${prefix}/pricing`);
     const pricing = page.locator("#pricing");
     const active = isYaldaOfferActive();
     const prices = locale === "fa"
-      ? [["۴۵", "۸۵", "۱۶۵"], active ? ["۸٫۶", "۱۳٫۱", "۲۰٫۵"] : ["۱۱٫۹", "۱۶٫۴", "۲۳٫۸"]]
-      : [["45M", "85M", "165M"], active ? ["8.6M", "13.1M", "20.5M"] : ["11.9M", "16.4M", "23.8M"]];
-    for (const [index, service] of ["web-development", "instagram-management"].entries()) {
-      await pricing.locator(`label:has(input[name="finder-service"][value="${service}"])`).click();
+      ? [["۴۵", "۸۵", "۱۶۵"], active ? ["۸٫۶", "۱۳٫۱", "۲۰٫۵"] : ["۱۱٫۹", "۱۶٫۴", "۲۳٫۸"], ["رایگان", "۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]]
+      : [["45M", "85M", "165M"], active ? ["8.6M", "13.1M", "20.5M"] : ["11.9M", "16.4M", "23.8M"], ["Free", "3,000,000", "5,500,000", "Contact for price"]];
+    for (const [index, service] of ["web-development", "instagram-management", "smart-support"].entries()) {
+      await pricing.locator(`input[name="finder-service"][value="${service}"]`).check();
       const panel = pricing.locator(`#finder-${service}`);
-      const choices = panel.locator("label");
-      await expect(choices).toHaveCount(3);
-      for (let tier = 0; tier < 3; tier++) {
-        const choice = choices.nth(tier);
-        await expect(choice).toContainText(prices[index][tier]);
-        await choice.click();
-        const article = panel.getByRole("article");
-        await expect(article).toHaveCount(1);
-        await expect(choice).toContainText(await article.getByRole("heading").innerText());
+      const articles = panel.getByRole("article");
+      await expect(pricing.getByRole("article")).toHaveCount(prices[index].length);
+      await expect(articles.locator("strong bdi")).toHaveText(prices[index]);
+      if (service === "smart-support") {
+        await expect(articles.locator("[data-three-month-offer] bdi")).toHaveText(locale === "fa" ? ["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰"] : ["7,800,000", "12,300,000"]);
+        await expect(articles.last().locator("[data-price-on-request]")).toBeVisible();
+        await expect(articles.last().locator("[data-three-month-offer]")).toHaveCount(0);
+      }
+      for (let tier = 0; tier < prices[index].length; tier++) {
+        const article = articles.nth(tier);
+        await expect(article.getByRole("heading", { level: 2 })).toBeVisible();
         expect(await article.getByRole("listitem").count()).toBeGreaterThan(0);
-        await expect(article.getByRole("link", { name: locale === "fa" ? "تماس تلفنی" : "Email us" })).toHaveAttribute("href", locale === "fa" ? "/contact#phone" : `${prefix}/contact#message`);
-        await expect(article.locator('a[href*="/services/"]')).toHaveAttribute("href", `${prefix}/services/${service}#service-pricing-title`);
+        await article.locator("summary").click();
+        await expect(article.locator("details p").first()).toBeVisible();
+        await expect(article.getByRole("link")).toHaveAttribute("href", locale === "fa" ? "tel:+989116004866" : `${prefix}/contact#message`);
+      }
+      await expect(panel.locator(`a[href="${prefix}/services/${service}#service-pricing-title"]`)).toBeVisible();
+      if (service === "instagram-management") {
+        await expect(panel.locator("article del")).toHaveCount(active ? 3 : 0);
+        await panel.locator("details:has(ul) summary").click();
+        await expect(panel.locator("details ul li")).toHaveCount(15);
       }
     }
   });
 }
+
+test("pricing stays usable at narrow widths and switches by keyboard", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/pricing");
+  const services = page.locator('input[name="finder-service"]');
+  await services.first().focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(services.nth(1)).toBeChecked();
+  await page.keyboard.press("ArrowLeft");
+  await expect(services.nth(2)).toBeChecked();
+  const plans = page.locator("#finder-smart-support article");
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 840 });
+    const dimensions = await plans.evaluateAll(items => items.map(element => {
+      const { left, right, top } = element.getBoundingClientRect();
+      return { left, right, top };
+    }));
+    expect(dimensions.every(plan => plan.left >= 0 && plan.right <= width)).toBe(true);
+    expect(new Set(dimensions.map(plan => plan.top)).size).toBe(width < 650 ? 4 : width < 1220 ? 2 : 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
+test("support service distinguishes trial limits, team sizes and monthly charges", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/services");
+  await page.locator('.service-list a[href="/services/smart-support"]').click();
+  await expect(page).toHaveURL(/\/services\/smart-support$/);
+  await page.locator('a[href="#service-pricing-title"]').click();
+  const plans = page.locator('section[aria-labelledby="service-pricing-title"] article');
+  await expect(plans.locator("h3")).toHaveText(["آزمایشی", "پایه", "رشد", "حرفه‌ای"]);
+  await expect(plans.locator("strong bdi")).toHaveText(["رایگان", "۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
+  await expect(plans.locator("[data-three-month-offer] bdi")).toHaveText(["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰"]);
+  await expect(plans.first()).toContainText("۱۰۰ پاسخ در ماه");
+  await expect(plans.nth(1)).toContainText("۵۰۰ پاسخ");
+  await expect(plans.nth(2)).toContainText("۲ همکار");
+  await expect(plans.nth(3)).toContainText("۵ همکار");
+  await expect(plans.nth(3)).toContainText("پیشنهاد ما");
+  await expect(plans.locator('a[href="tel:+989116004866"]')).toHaveCount(4);
+  await expect(plans.getByRole("link", { name: /درخواست آزمایش ۳ روزه/ })).toHaveCount(2);
+  await expect(plans.last().getByRole("link", { name: /تماس برای استعلام قیمت/ })).toHaveAttribute("href", "tel:+989116004866");
+  await expect(plans.getByRole("link", { name: /درخواست شروع رایگان/ })).toHaveCount(1);
+  const service = (await page.locator('script[type="application/ld+json"]').allTextContents())
+    .map(text => JSON.parse(text))
+    .find(data => data["@type"] === "Service");
+  const offers = service.offers as { name: string; priceSpecification: { price: number; referenceQuantity: { value: number } } }[];
+  expect(offers.map(offer => [offer.priceSpecification.price, offer.priceSpecification.referenceQuantity.value]))
+    .toEqual([[0, 1], [30_000_000, 1], [78_000_000, 3], [55_000_000, 1], [123_000_000, 3]]);
+  expect(offers.map(offer => offer.name)).not.toContain("حرفه‌ای");
+});
 
 test("reduced motion keeps landing imagery static and the work accessible", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -390,40 +473,30 @@ test("reduced motion keeps landing imagery static and the work accessible", asyn
   expect(await page.locator("#top").evaluate(root => root.getAnimations({ subtree: true }).length)).toBe(0);
 });
 
-test("wheel scrolling eases through intermediate positions and each landing section has an entrance", async ({ page }) => {
+test("native scrolling leaves every section accessible and the header marks the current page", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/en");
-  const root = page.locator("#top");
-  await expect(root.locator("[data-fms-reveal]").first()).toBeAttached();
-  const headingsWithoutMotion = await root.locator("section[aria-labelledby]").evaluateAll(sections =>
-    sections.filter(section => !section.querySelector("h1, [data-fms-reveal]")).map(section => section.getAttribute("aria-labelledby")),
-  );
-  expect(headingsWithoutMotion).toEqual([]);
-
-  await page.mouse.move(160, 320);
-  const positions = page.evaluate(() => new Promise<{ samples: number[]; target: number }>(resolve => {
-    const samples: number[] = [];
-    let target = window.scrollY;
-    // Browsers can scale synthetic wheel input for the device pixel ratio.
-    window.addEventListener("wheel", event => { target += event.deltaY; }, { once: true });
-    const record = () => samples.push(window.scrollY);
-    window.addEventListener("scroll", record, { passive: true });
-    window.setTimeout(() => {
-      window.removeEventListener("scroll", record);
-      resolve({ samples, target });
-    }, 1100);
+  const home = page.locator("#top");
+  await expect(home.locator("h1")).toHaveCount(1);
+  await expect(home.locator("#services article h2")).toHaveCount(3);
+  await expect(home.locator("#services article a")).toHaveCount(3);
+  for (const id of ["about", "work", "pricing", "faq", "contact"]) {
+    await expect(home.locator("#" + id + " h2").first()).toBeVisible();
+  }
+  const wheel = page.evaluate(() => new Promise<boolean>(resolve => {
+    window.addEventListener("wheel", event => requestAnimationFrame(() => resolve(event.defaultPrevented)), { once: true });
   }));
+  await page.mouse.move(160, 320);
   await page.mouse.wheel(0, 450);
-  const { samples, target } = await positions;
-  expect(target).toBeGreaterThan(0);
-  expect(samples.filter(y => y > 0 && y < target).length).toBeGreaterThan(2);
-  expect(samples.at(-1)).toBe(target);
+  expect(await wheel).toBe(false);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  const position = await page.evaluate(() => window.scrollY);
   await page.keyboard.press("PageDown");
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(target);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(position);
 
   const nav = page.locator(".desktop-nav");
   await page.locator("#pricing-title").scrollIntoViewIfNeeded();
-  await expect(page.locator("#pricing-title")).toHaveAttribute("data-fms-entered", "");
+  await expect(page.locator("#pricing-title")).toBeInViewport();
   await nav.getByRole("link", { name: "Pricing", exact: true }).click();
   await expect(page).toHaveURL(/\/en\/pricing$/);
   await expect(nav.getByRole("link", { name: "Pricing" })).toHaveAttribute("aria-current", "page");
@@ -432,18 +505,18 @@ test("wheel scrolling eases through intermediate positions and each landing sect
 test("the first mobile screen presents the offer and both primary actions", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
-  const hero = page.getByRole("region", { name: /طراحی وب‌سایت و محتوا/ });
+  const hero = page.getByRole("region", { name: /طراحی وب‌سایت و مدیریت اینستاگرام/ });
   await expect(hero.getByRole("heading", { level: 1 })).toBeInViewport();
   await expect(hero.getByRole("link", { name: "تماس تلفنی" })).toBeInViewport();
-  const services = hero.getByRole("link", { name: "دیدن سرویس‌ها" });
+  const services = hero.getByRole("link", { name: "مشاهده همه خدمات" });
   await expect(services).toBeInViewport();
   await services.click();
   await expect(page).toHaveURL(/\/services$/);
   const choices = page.locator(".service-list");
-  await choices.getByRole("link", { name: /طراحی وب‌سایت اختصاصی/ }).click();
+  await choices.getByRole("link", { name: /طراحی وب‌سایت/ }).click();
   await expect(page).toHaveURL(/\/services\/web-development$/);
   await page.goBack();
-  await choices.getByRole("link", { name: /ادمینی اینستاگرام و مدیریت محتوا/ }).click();
+  await choices.getByRole("link", { name: /مدیریت و تولید محتوای اینستاگرام/ }).click();
   await expect(page).toHaveURL(/\/services\/instagram-management$/);
 });
 
@@ -565,6 +638,7 @@ test("email contact validates both fields, preserves a failed enquiry and confir
   await submit.click();
   await expect(message).toHaveAttribute("aria-invalid", "true");
   await expect(message).toBeFocused();
+  await expect(status).toContainText("Tell us a little about your project");
   await message.fill("A website for my studio.");
   let attempts = 0;
   await page.route("**/api/contact", route => {
@@ -588,13 +662,21 @@ test("service directory exposes each individual offering in both languages", asy
   const paths = ["web-development/corporate-website", "web-development/online-store", "web-development/personal-website", "instagram-management/posts-and-stories", "instagram-management/reels-production"];
   for (const prefix of ["", "/en"]) {
     await page.goto(prefix + "/services");
+    await expect(page.locator("#services article h2")).toHaveCount(3);
+    await expect(page.locator("#services a")).toHaveCount(3);
+    for (const service of ["web-development", "instagram-management", "smart-support"]) {
+      await expect(page.locator(`#services a[href="${prefix}/services/${service}"]`)).toBeVisible();
+    }
+    await expect(page.locator("#process ol li")).toHaveCount(5);
     for (const path of paths) {
       const href = prefix + "/services/" + path;
-      await expect(page.locator(`.service-list a[href="${href}"]`)).toBeVisible();
-      await page.locator(`.service-list a[href="${href}"]`).click();
+      await page.locator(`#services a[href="${prefix}/services/${path.split("/")[0]}"]`).click();
+      const specialty = page.locator(`main ul a[href="${href}"]`).first();
+      await expect(specialty).toBeVisible();
+      await specialty.click();
       await expect(page.getByRole("main").getByRole("heading", {level: 1})).toBeVisible();
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://futuremservices.ir" + href);
-      await page.goBack();
+      await page.goto(prefix + "/services");
     }
   }
 });
@@ -627,25 +709,65 @@ for (const width of [320, 390, 768, 1440, 2560]) {
   });
 }
 
-test("the Earth pulses in the hero and project cases open from the portfolio", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  for (const width of [1440, 390]) {
+test("the project showcase works in both directions and keeps captions linked to the visible project", async ({ page }) => {
+  for (const [prefix, width] of [["", 390], ["/en", 1440], ["/it", 810]] as const) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/en");
-    const hero = page.locator('section[aria-labelledby="home-title"]');
-    const halo = hero.locator('[data-fms-halo="earth"]');
-    await expect(halo).toBeInViewport();
-    await expect(halo).not.toHaveCSS("animation-name", "none");
-    await expect(hero.locator('a[href*="/work/"]')).toHaveCount(0);
-    const services = hero.getByRole("link", { name: "View services" });
-    await expect(services).toBeInViewport();
-    await expect(services).toHaveAttribute("href", "/en/services");
-    await page.locator("#work").scrollIntoViewIfNeeded();
-    await expect(halo).toHaveCSS("animation-name", "none");
+    await page.goto(prefix || "/");
+    await expect(page.locator(`section[aria-labelledby="page-title"] a[href="${prefix}/services"]`)).toBeInViewport();
+    const showcase = page.locator("#work");
+    await showcase.locator("figcaption").scrollIntoViewIfNeeded();
+    const thumbs = showcase.locator("button[aria-pressed]");
+    const arrows = showcase.locator("button:not([aria-pressed])");
+    const rail = showcase.locator('div[role="group"][tabindex]');
+    await expect(thumbs).toHaveCount(3);
+    await expect(thumbs.first()).toHaveAttribute("aria-pressed", "true");
+    const caption = showcase.locator("figcaption a");
+    const first = showcase.locator('[data-work="karats-diamond"]');
+    await first.scrollIntoViewIfNeeded();
+    await expect(first).toBeInViewport();
+    await expect(caption).toHaveAttribute("href", prefix + "/work/karats-diamond");
+    await expect.poll(() => first.locator("img").evaluateAll(images =>
+      images.every(image => (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
+    await thumbs.nth(1).click();
+    await expect(showcase.locator('[data-work="simone-food"]')).toBeInViewport({ ratio: 0.99 });
+    await expect(caption).toHaveAttribute("href", prefix + "/services/instagram-management#instagram-portfolio");
+    await expect(thumbs.nth(1)).toHaveAttribute("aria-pressed", "true");
+    if (width === 1440) await arrows.last().press("Enter");
+    else await rail.press(prefix ? "ArrowRight" : "ArrowLeft");
+    await expect(showcase.locator('[data-work="ofoq"]')).toBeInViewport({ ratio: 0.99 });
+    await expect(caption).toHaveAttribute("href", prefix + "/work/ofoq");
+    if (width === 1440) await arrows.last().click();
+    else await rail.press("Home");
+    await expect(first).toBeInViewport({ ratio: 0.99 });
+    if (width === 1440) await arrows.first().click();
+    else await thumbs.last().click();
+    await expect(thumbs.last()).toHaveAttribute("aria-pressed", "true");
+    await expect(caption).toHaveAttribute("href", prefix + "/work/ofoq");
+    await caption.click();
+    await expect(page).toHaveURL(new RegExp(prefix + "/work/ofoq$"));
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   }
+  await page.goto("/en");
   await page.locator('#work a[href="/en/work/ofoq"]').first().click();
   await expect(page).toHaveURL(/\/en\/work\/ofoq$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveAttribute("data-fms-reveal", "title");
+});
+
+test("mobile visitors can see the three services and current starting prices", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/services");
+  const websites = page.locator('.service-list a[href="/services/web-development"]');
+  const instagram = page.locator('.service-list a[href="/services/instagram-management"]');
+  const support = page.locator('.service-list a[href="/services/smart-support"]');
+  await expect(support).toContainText("شروع رایگان");
+  await expect(support).toBeInViewport();
+  await expect(websites).toBeInViewport();
+  await expect(instagram).toBeInViewport();
+  await expect(websites).toContainText("۴۵ میلیون تومان");
+  await expect(instagram).toContainText(isYaldaOfferActive() ? "۸٫۶ میلیون تومان" : "۱۱٫۹ میلیون تومان");
+  await instagram.click();
+  const jump = page.locator('.service-detail__hero a[href="#instagram-portfolio"]');
+  await jump.click();
+  await expect(page.getByRole("heading", { name: "نمونه‌کارهای اینستاگرام", exact: true })).toBeInViewport();
 });
 
 test("monthly Instagram estimate combines motion stories, posts, banners and extras", async ({ page }) => {
@@ -689,18 +811,86 @@ test("Italian visitors can switch a case study, compare plans and request contac
   const instagram = page.locator('label:has(input[name="finder-service"][value="instagram-management"])');
   await instagram.click();
   const panel = page.locator("#finder-instagram-management");
-  await panel.locator("label").filter({ hasText: "Argento" }).click();
-  const plan = panel.locator("article:visible");
+  const plan = panel.getByRole("article", { name: "Argento" });
   await expect(plan.getByRole("heading")).toHaveText("Argento");
-  await expect(panel.locator("label").filter({ hasText: "Argento" })).toContainText(isYaldaOfferActive() ? "13,1 mln" : "16,4 mln");
+  await expect(plan).toContainText(isYaldaOfferActive() ? "13,1 mln" : "16,4 mln");
   await plan.getByRole("link", { name: "Scrivici" }).click();
   await expect(page).toHaveURL(/\/it\/contact#message$/);
   await page.getByRole("textbox", { name: "La tua email" }).fill("reader@example.test");
   await page.getByRole("textbox", { name: "Il tuo messaggio" }).fill("   ");
   await page.locator('button[type="submit"]').click();
-  await expect(page.getByRole("status")).toContainText("Inserisci un indirizzo email valido");
+  await expect(page.getByRole("status")).toContainText("Descrivi brevemente il tuo progetto");
   await page.goto("/it/services/instagram-management");
   await page.locator("#estimate-stories").fill("2");
   await page.locator("#estimate-format").selectOption("motion");
   await expect(page.locator("#instagram-estimator output")).toHaveText("160.000 toman");
+});
+
+test("mobile website plans stay in sync when picked by name or swiped", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [prefix, width] of [["", 390], ["/en", 375], ["/it", 320]] as const) {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto(prefix + "/services/web-development#service-pricing-title");
+    const choices = page.locator(".plan-picker button");
+    const rail = page.locator(".pricing-plans--carousel");
+    await expect(choices).toHaveCount(3);
+    for (const index of [2, 1, 0]) {
+      await choices.nth(index).click();
+      await expect(choices.nth(index)).toHaveAttribute("aria-pressed", "true");
+      await expect.poll(() => rail.evaluate(element => {
+        const bounds = element.getBoundingClientRect();
+        const center = bounds.left + bounds.width / 2;
+        return Array.from(element.children).findIndex(card => {
+          const box = card.getBoundingClientRect();
+          return box.left < center && center < box.right;
+        });
+      })).toBe(index);
+    }
+    await rail.evaluate(row => { row.scrollLeft = (getComputedStyle(row).direction === "rtl" ? -1 : 1) * row.scrollWidth; });
+    await expect(choices.last()).toHaveAttribute("aria-pressed", "true");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(choices.first()).toBeHidden();
+  }
+});
+
+test("project previews switch between real devices and return focus when closed", async ({ page }) => {
+  for (const [prefix, width] of [["", 375], ["/it", 768], ["/en", 1440]] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(prefix + "/work/ofoq");
+    const open = page.locator('figure a[aria-haspopup="dialog"]');
+    await open.press("Enter");
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    const capture = dialog.locator("img");
+    await expect(capture).toHaveAttribute("src", width < 600 ? "/projects/ofoq-mobile.webp" : "/projects/ofoq-desktop.webp");
+    for (const device of ["desktop", "tablet", "mobile"]) {
+      await dialog.locator('input[value="' + device + '"]').check();
+      const src = "/projects/ofoq-" + device + ".webp";
+      await expect(capture).toHaveAttribute("src", src);
+      await expect(dialog.getByRole("link")).toHaveAttribute("href", src);
+      await expect.poll(() => capture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+      await expect(dialog.getByRole("button")).toBeInViewport();
+    }
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(open).toBeFocused();
+  }
+  await page.goto("/work/mehrshad-store");
+  await expect(page.locator('figure a[aria-haspopup="dialog"]')).toHaveCount(0);
+});
+
+test("the Persian footer links to a contact page with a single direct-call action", async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const footer = page.locator("footer");
+    await expect(footer.locator(".site-footer__call")).toHaveCount(0);
+    await footer.getByRole("link", { name: "تماس", exact: true }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+    const panel = page.locator("#phone");
+    await expect(panel.getByRole("link")).toHaveCount(1);
+    await expect(panel.getByRole("link")).toHaveAttribute("href", "tel:+989116004866");
+    await expect(panel.getByRole("button")).toHaveCount(0);
+    await expect(footer.locator('a[href^="tel:"]')).toHaveCount(0);
+  }
 });

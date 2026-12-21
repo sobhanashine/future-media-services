@@ -4,11 +4,12 @@ import { interfaceCopy } from "@/content/interface";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Icon } from "@/components/landing/StudioVisuals";
 import { BrandIdentity } from "@/components/layout/BrandIdentity";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import type { SiteCopy } from "@/content/site";
 import { languageNames, localePath, locales, switchLocalePath, type Locale } from "@/content/locales";
-import { contactHref, contactLabel } from "@/lib/contact";
+import { contactHref, contactLabel, directContactHref } from "@/lib/contact";
 import s from "./Navigation.module.css";
 
 export function SiteHeader({ locale, common, nav }: { locale: Locale; common: SiteCopy["common"]; nav: SiteCopy["nav"] }) {
@@ -22,13 +23,12 @@ export function SiteHeader({ locale, common, nav }: { locale: Locale; common: Si
   const pages = [
     { label: nav.services, href: localePath(locale, "/services") },
     { label: nav.work, href: localePath(locale, "/work") },
+    { label: interfaceCopy[locale].pricing, href: localePath(locale, "/pricing") },
     { label: nav.blog, href: localePath(locale, "/blog"), language: locale },
     ...(locale === "fa" ? [{ label: interfaceCopy.fa.videos, href: "/videos", language: locale }] : []),
-    { label: interfaceCopy[locale].pricing, href: localePath(locale, "/pricing") },
     { label: nav.about, href: localePath(locale, "/about") },
-    { label: nav.contact, href: contact },
   ];
-  const mobilePages = [{ label: interfaceCopy[locale].home, href: home, language: undefined }, ...pages];
+  const mobilePages = [{ label: interfaceCopy[locale].home, href: home, language: undefined }, ...pages, { label: nav.contact, href: contact, language: undefined }];
   const isCurrent = (href: string) => pathname === href || (href !== home && pathname.startsWith(href + "/"));
   const close = () => dialog.current?.close();
 
@@ -51,16 +51,21 @@ export function SiteHeader({ locale, common, nav }: { locale: Locale; common: Si
   return (
     <header className="site-header">
       <div className="site-header__inner container-shell">
-        <Link href={home} className="brand-mark" aria-label={common.homeAria}><BrandIdentity descriptor /></Link>
+        <Link href={home} className="brand-mark" aria-label={common.homeAria}><BrandIdentity /></Link>
         <nav className="desktop-nav" aria-label={common.mainNavAria}>
           {pages.map(({ label, href, language }) => (
             <Link key={href} href={href} hrefLang={language} aria-current={isCurrent(href) ? "page" : undefined}>{label}</Link>
           ))}
         </nav>
         <div className="header-actions">
-          {alternatives.map(target => <a key={target} className="language-switch" href={switchLocalePath(target, pathname)}
-            hrefLang={target} lang={target} aria-label={languageLabel[target]}>{target === "fa" ? "فا" : target.toUpperCase()}</a>)}
-          <Link href={contactHref(locale)} className="button button--compact header-cta">{contactLabel[locale]}</Link>
+          <div className="language-links" dir="ltr">
+            <Icon name="globe" />
+            {alternatives.map(target => <a key={target} className="language-switch" href={switchLocalePath(target, pathname)}
+              hrefLang={target} lang={target} aria-label={languageLabel[target]}>{target === "fa" ? "فا" : target.toUpperCase()}</a>)}
+          </div>
+          <Link href={contactHref(locale)} className="button button--compact header-cta" aria-current={isCurrent(contact) ? "page" : undefined}>
+            {{fa: "شروع همکاری", en: "Start a project", it: "Parliamone"}[locale]}
+          </Link>
           <button type="button" className="menu-toggle" aria-label={nav.menu} aria-haspopup="dialog"
             aria-expanded={open} aria-controls="mobile-menu"
             onClick={() => { dialog.current?.showModal(); setOpen(true); }}>
@@ -88,11 +93,11 @@ export function SiteHeader({ locale, common, nav }: { locale: Locale; common: Si
             <Link href={localePath(locale, "/faq")} onClick={close}>{nav.faq}</Link>
             {alternatives.map(target => <a key={target} href={switchLocalePath(target, pathname)} hrefLang={target} lang={target} onClick={close}>{languageNames[target]}</a>)}
           </div>
-          <Link href={contactHref(locale)} className={s.callback} onClick={close}>{contactLabel[locale]}<ArrowIcon /></Link>
+          <Link href={directContactHref(locale)} className={s.callback} onClick={close}>{contactLabel[locale]}<ArrowIcon /></Link>
         </div>
       </dialog>
       <noscript><nav className={s.staticLinks} aria-label={common.mobileNavAria}>
-        {pages.map(({ href, label, language }) => <a key={href} href={href} hrefLang={language}>{label}</a>)}
+        {mobilePages.map(({ href, label, language }) => <a key={href} href={href} hrefLang={language}>{label}</a>)}
       </nav></noscript>
     </header>
   );

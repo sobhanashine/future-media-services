@@ -1,3 +1,4 @@
+import { IllustratedBanner } from "@/components/landing/ServiceOverview";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { BlogCard, BlogVisual } from "@/components/pages/BlogCard";
@@ -31,14 +32,13 @@ export function PersianBlogPage() {
           })),
         },
       }}/>
+      <IllustratedBanner locale="fa" title="راهنمای طراحی سایت و اینستاگرام" category="مجلهٔ FMS" subject="journal" id="blog-page-title" />
       <div className={`container-shell ${s.archiveHero}`}>
-        <header className={s.masthead} data-hero-reveal>
-          <p className={s.label}>مجلهٔ FMS</p>
-          <h1 id="blog-page-title">راهنماهایی برای تصمیم‌های بهتر در وب و محتوا.</h1>
-          <p>مقاله‌های فارسی FMS برای وقتی که قبل از اجرا، به یک نگاه روشن‌تر درباره طراحی سایت، معماری وب، SEO و محتوا نیاز دارید.</p>
+        <header className={s.masthead}>
+          <p>از انتخاب نوع سایت و برآورد هزینه تا سئو و برنامه‌ریزی محتوا، راهنمای موردنیازتان را بر اساس موضوع پیدا کنید.</p>
           <a className={s.textAction} href="#blog-archive-title">{formatNumber(posts.length, "fa")} یادداشت منتشرشده<ArrowIcon direction="down" /></a>
         </header>
-        {featuredPost && <article className={s.feature} aria-labelledby="featured-blog-title" data-hero-reveal>
+        {featuredPost && <article className={s.feature} aria-labelledby="featured-blog-title">
           <BlogVisual post={featuredPost} />
           <div className={s.featureText}>
             <div className={s.cardMeta}><span>یادداشت منتخب</span><span>{featuredPost.category}</span></div>
@@ -52,16 +52,16 @@ export function PersianBlogPage() {
         </article>}
       </div>
       <section className={`container-shell ${s.archive}`} aria-labelledby="blog-archive-title">
-        <header className={s.archiveIntro} data-reveal>
-          <p className={s.label}>آرشیو نوشته‌ها</p><h2 id="blog-archive-title">موضوع را انتخاب کنید، بعد عمیق‌تر بخوانید.</h2>
-          <p>هر نوشته با مثال، چک‌لیست و منابع قابل بررسی نوشته شده تا یک قدم واقعی از آن بردارید.</p>
+        <header className={s.archiveIntro}>
+          <p className={s.label}>آرشیو نوشته‌ها</p><h2 id="blog-archive-title">مطالعه بر اساس موضوع</h2>
+          <p>روی موضوع موردنظرتان بزنید تا نوشته‌های همان بخش را ببینید.</p>
         </header>
         <nav className={s.topics} aria-label="موضوع نوشته‌ها">
           {[...groups.keys()].map((category, index) => <a href={`#topic-${index+1}`} key={category}>{category}</a>)}
         </nav>
         {[...groups.entries()].map(([category, items], index) => (
           <section className={s.category} key={category} aria-labelledby={`topic-${index+1}`}>
-            <h2 id={`topic-${index+1}`} data-reveal>{category}</h2>
+            <h2 id={`topic-${index+1}`}>{category}</h2>
             <div className={s.cardGrid}>{items.map(post => <BlogCard post={post} key={post.slug}/>)}</div>
           </section>
         ))}

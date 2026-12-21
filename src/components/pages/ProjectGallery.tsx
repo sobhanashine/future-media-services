@@ -27,7 +27,7 @@ function ProjectCard({ project, locale }: { project: Project; locale: Locale }) 
   const actionLabel = project.available ? text.visit : text.details;
 
   return (
-    <article className="project-card" data-reveal id={`case-${project.slug}`}>
+    <article className="project-card" id={`case-${project.slug}`}>
       <a
         href={project.available ? project.url : detailsHref}
         target={project.available ? "_blank" : undefined}
@@ -76,7 +76,7 @@ export function ProjectGallery({ locale, showAllLink = false }: { locale: Locale
         ))}
       </div>
       {showAllLink ? (
-        <div className="portfolio-footer" data-reveal>
+        <div className="portfolio-footer">
           <Link href={localePath(locale, "/work")} className="text-link">
             {text.all}
             <ArrowIcon />

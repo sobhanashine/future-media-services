@@ -1,19 +1,29 @@
 .document {
   margin: 0;
-  background: #080809;
-  color: #f7f4f5;
-  font-family: var(--font-yekan-bakh, Arial, sans-serif);
+  background: #f3f7f9;
+  color: #242229;
+  font-family: var(--font-ravi), var(--font-studio-latin), Arial, sans-serif;
+}
+
+.document:lang(fa) { word-spacing: .045em; }
+.document:lang(en), .document:lang(it) {
+  font-family: var(--font-studio-latin), var(--font-ravi), Arial, sans-serif;
 }
 
 .state {
+  --ink: #242229;
+  --illustration-pink: #ff91a4;
+  --illustration-red: #ed2346;
+  --illustration-grey: #aacbd2;
+  --paper: #fffdfd;
   box-sizing: border-box;
   min-height: 72svh;
   display: grid;
   align-content: center;
   justify-items: center;
   padding: 48px 24px;
-  background: radial-gradient(ellipse at 50% 110%, #3c0c17, transparent 58%), #080809;
-  color: #f7f4f5;
+  background: #f3f7f9;
+  color: #242229;
   text-align: center;
 }
 
@@ -21,10 +31,17 @@
   min-height: 100svh;
 }
 
+.document .state h1 {
+  font-family: var(--font-morabba), var(--font-studio-latin), var(--font-ravi), Arial, sans-serif;
+  word-spacing: .16em;
+}
+.document .state h1:lang(fa) { word-spacing: .045em; }
+
+.state > svg { width: min(230px, 54vw); height: auto; margin-block-end: 16px; }
 .code {
-  color: #ff758f;
-  font-size: clamp(50px, 11vw, 145px);
-  font-weight: 550;
+  color: #cc193b;
+  font-size: clamp(42px, 6vw, 82px);
+  font-weight: 600;
   line-height: 1.15;
 }
 
@@ -32,13 +49,13 @@
   margin: 20px 0 0;
   font-size: clamp(30px, 4.5vw, 65px);
   line-height: 1.3;
-  font-weight: 550;
+  font-weight: 600;
 }
 
 .state p {
   max-width: 48ch;
   margin: 18px auto 24px;
-  color: #c4bcbf;
+  color: #4c4b47;
   line-height: 1.8;
 }
 
@@ -59,17 +76,17 @@
   background: #171417;
   color: #fff;
   font: inherit;
-  font-weight: 550;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 
 .actions :first-child {
-  background: #d90a2c;
-  border-color: #ec435f;
+  background: #cc193b;
+  border-color: #cc193b;
 }
 
 .actions :focus-visible {
-  outline: 2px solid #ff99ab;
+  outline: 2px solid #cc193b;
   outline-offset: 4px;
 }

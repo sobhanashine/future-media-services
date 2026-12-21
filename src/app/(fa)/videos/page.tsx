@@ -1,3 +1,4 @@
+import { IllustratedBanner } from "@/components/landing/ServiceOverview";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -53,28 +54,28 @@ export default async function Page() {
   const videos = await getVideoLibrary();
 
   return (
-    <div className={`container-shell ${styles.library}`}>
-      <header className={styles.heading}>
-        <div>
-          <h1>{title}</h1>
+    <>
+      <IllustratedBanner locale="fa" subject="video" category="ویدیوها" title={title} />
+      <div className={`container-shell ${styles.library}`}>
+        <header className={styles.heading}>
           <p>{description}</p>
-        </div>
-        <nav className={styles.channels} aria-label="کانال‌های ویدیویی فیوچر مدیا">
-          {videoPlatforms.map((platform) => (
-            <a key={platform} href={videoChannels[platform].url}>
-              کانال {videoChannels[platform].label} <ArrowIcon />
-            </a>
-          ))}
-        </nav>
-      </header>
+          <nav className={styles.channels} aria-label="کانال‌های ویدیویی فیوچر مدیا">
+            {videoPlatforms.map((platform) => (
+              <a key={platform} href={videoChannels[platform].url}>
+                کانال {videoChannels[platform].label} <ArrowIcon />
+              </a>
+            ))}
+          </nav>
+        </header>
 
-      {videos.length > 0 ? (
-        <ul className={styles.grid} aria-label="تازه‌ترین ویدیوها">
-          {videos.map((video) => <li key={video.key}><VideoCard video={video} /></li>)}
-        </ul>
-      ) : (
-        <p className={styles.empty}>فهرست ویدیوها فعلاً در دسترس نیست. ویدیوها را در کانال‌های بالا ببینید.</p>
-      )}
-    </div>
+        {videos.length > 0 ? (
+          <ul className={styles.grid} aria-label="تازه‌ترین ویدیوها">
+            {videos.map((video) => <li key={video.key}><VideoCard video={video} /></li>)}
+          </ul>
+        ) : (
+          <p className={styles.empty}>فهرست ویدیوها فعلاً در دسترس نیست. ویدیوها را در کانال‌های بالا ببینید.</p>
+        )}
+      </div>
+    </>
   );
 }

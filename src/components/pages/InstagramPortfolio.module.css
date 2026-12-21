@@ -1,9 +1,9 @@
 .portfolio {
-  --portfolio-panel: #121113;
-  --portfolio-edge: #343034;
-  --portfolio-text: #f5f2f4;
-  --portfolio-muted: #c5bfc3;
-  --portfolio-accent: #ff8b9c;
+  --portfolio-panel: var(--surface);
+  --portfolio-edge: var(--line);
+  --portfolio-text: var(--ink);
+  --portfolio-muted: var(--copy);
+  --portfolio-accent: var(--studio-red);
   padding-block: clamp(32px, 5vw, 72px);
   border-block-start: 1px solid var(--portfolio-edge);
   color: var(--portfolio-text);
@@ -28,7 +28,7 @@
   font-size: clamp(30px, 3.9vw, 57px);
   font-weight: 580;
   line-height: 1.17;
-  letter-spacing: -.025em;
+  letter-spacing: normal;
   text-wrap: balance;
 }
 
@@ -42,7 +42,7 @@
 
 .header .snapshotNote {
   margin-block-start: 5px;
-  color: #a9a0a6;
+  color: var(--muted);
   font-size: 13px;
 }
 
@@ -58,10 +58,10 @@
   width: fit-content;
   max-width: 100%;
   padding: 5px;
-  border: 1px solid #383337;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #131113;
-  color: #c5bfc3;
+  background: var(--wash);
+  color: var(--copy);
 }
 
 .serviceNav a {
@@ -79,14 +79,14 @@
 }
 
 .serviceNav a[aria-current] {
-  border-color: #78515a;
-  background: #302027;
-  color: #ffb6c3;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: white;
 }
 
 .serviceNav a:not([aria-current]):is(:hover, :focus-visible) {
-  color: #fff;
-  background: #241e22;
+  color: var(--ink);
+  background: var(--surface);
 }
 
 .grid {
@@ -99,7 +99,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 7px;
+  padding: 8px;
   border: 1px solid var(--portfolio-edge);
   border-radius: 18px;
   background: var(--portfolio-panel);
@@ -107,8 +107,8 @@
 }
 
 .card:is(:hover, :focus-within) {
-  border-color: #80515d;
-  background: #181417;
+  border-color: #bcb8b3;
+  background: var(--surface);
 }
 
 /* The real profile capture stays inside a glass screen, with the wider
@@ -119,34 +119,15 @@
   display: grid;
   grid-template-rows: minmax(0, 1fr);
   place-items: center;
-  aspect-ratio: .66;
+  /* Keep the phone readable where the gallery switches to three columns. */
+  aspect-ratio: .63;
   max-height: 570px;
   min-width: 0;
   padding: clamp(20px, 2vw, 27px) 20px;
   overflow: hidden;
   border: 1px solid #ffffff0f;
   border-radius: 12px;
-  background: #231d21;
-}
-
-.coverBackdrop {
-  position: absolute;
-  z-index: -2;
-  inset: -42px;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center 72%;
-  filter: blur(34px) saturate(.95);
-  opacity: .78;
-  pointer-events: none;
-}
-
-.cover::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: radial-gradient(ellipse at 42% 23%, #201a2055, transparent 56%), linear-gradient(145deg, #1a171b75, #151215c5 88%);
-  content: "";
+  background: var(--wash);
 }
 
 .phone {
@@ -161,7 +142,7 @@
   border: 1px solid #a7a4aa;
   border-radius: clamp(24px, 2.5vw, 34px);
   background: linear-gradient(135deg, #8b8b91 0%, #434148 11%, #202025 40%, #6d6970 83%, #aaa6a9 100%);
-  box-shadow: 0 0 0 1px #17151a, 0 17px 30px #000b, 0 35px 48px #0007;
+  box-shadow: 0 0 0 1px #17151a, 0 12px 28px #12111026;
   transform: rotate(var(--phone-tilt));
   transition: transform 260ms ease, box-shadow 260ms ease;
 }
@@ -250,7 +231,7 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card:is(:hover, :focus-within) .phone {
     transform: translateY(-3px) rotate(0deg);
-    box-shadow: 0 0 0 1px #17151a, 0 21px 38px #000c, 0 35px 60px #0008;
+    box-shadow: 0 0 0 1px #17151a, 0 16px 32px #12111026;
   }
   .card:is(:hover, :focus-within) .phoneImage {
     transform: translateY(-22%);
@@ -286,9 +267,9 @@
 
 .identity h3 {
   margin: 8px 0 3px;
-  color: #fff;
+  color: var(--ink);
   font-size: clamp(21px, 2.2vw, 29px);
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -301,7 +282,7 @@
 .handle {
   display: inline-block;
   max-width: 100%;
-  color: #bdb4bb;
+  color: var(--muted);
   font-size: 13px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -339,33 +320,34 @@
   margin-block-start: auto;
   padding-block-start: 6px;
   border-block-start: 1px solid var(--portfolio-edge);
-  color: #f6e8ed;
+  color: var(--ink);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
 }
 
 .visitLink:is(:hover, :focus-visible) {
-  color: #ffb5c2;
+  color: var(--studio-red);
 }
 
 .visitArrow,
 .archiveArrow {
   display: grid;
-  width: 37px;
-  height: 37px;
+  width: 40px;
+  height: 40px;
   flex: none;
   place-items: center;
-  border: 1px solid #53474c;
+  border: 1px solid var(--line);
   border-radius: 50%;
-  color: #fff;
+  color: var(--ink);
   font-size: 19px;
   transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
 
 .visitLink:is(:hover, :focus-visible) .visitArrow {
-  border-color: #d90a2c;
-  background: #b80026;
+  border-color: var(--studio-red);
+  background: var(--studio-red);
+  color: white;
 }
 
 .archive {
@@ -404,7 +386,7 @@
 
 .archiveSummary strong {
   font-size: clamp(17px, 1.7vw, 23px);
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -414,8 +396,8 @@
 }
 
 .archive > summary:is(:hover, :focus-visible) .archiveArrow {
-  border-color: #af6c7d;
-  background: #302027;
+  border-color: #aca99f;
+  background: var(--wash);
 }
 
 .archive[open] .archiveArrow {
@@ -444,7 +426,7 @@
   margin: 0 0 8px;
   color: var(--portfolio-accent);
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.5;
 }
 
@@ -455,7 +437,7 @@
 }
 
 .archiveGroup li + li {
-  border-block-start: 1px solid #2c292d;
+  border-block-start: 1px solid var(--line);
 }
 
 .archiveProfile {
@@ -464,7 +446,7 @@
   gap: 9px;
   min-height: 44px;
   padding-block: 5px;
-  color: #ccc5ca;
+  color: var(--copy);
   font-size: 13px;
   line-height: 1.4;
 }
@@ -475,11 +457,11 @@
 }
 
 .archiveProfile:is(a) {
-  color: #fff;
+  color: var(--ink);
 }
 
 .archiveProfile:is(a):is(:hover, :focus-visible) {
-  color: #ffadbb;
+  color: var(--studio-red);
 }
 
 .archiveProfile > :global(.arrow-icon) {
@@ -496,10 +478,10 @@
   flex: none;
   place-items: center;
   overflow: hidden;
-  border: 1px solid #4d4149;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: #282127;
-  color: #e6c6d0;
+  background: var(--wash);
+  color: var(--copy);
   font-size: 11px;
   font-weight: 600;
 }
@@ -518,7 +500,7 @@
   }
 
   .cover {
-    aspect-ratio: .63;
+    aspect-ratio: .66;
     padding: 18px;
   }
 

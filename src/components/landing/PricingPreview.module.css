@@ -1,0 +1,265 @@
+.section {
+  border-block-start: 1px solid var(--line);
+  padding-block: clamp(40px, 5vw, 72px);
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-block-end: 28px;
+}
+
+.heading h2 {
+  margin-block: 8px;
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+.description {
+  max-width: 68ch;
+  color: var(--copy);
+  font-size: 16px;
+}
+
+.compare {
+  flex: none;
+  min-height: 48px;
+}
+
+.cards {
+  display: grid;
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(20px, 2vw, 28px);
+  background: var(--mist);
+  border-radius: 14px;
+}
+
+.card[data-service="instagram-management"] {
+  background: var(--wash);
+}
+
+.cardHeading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.serviceIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+}
+
+.serviceIcon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.card[data-service="instagram-management"] .serviceIcon {
+  background: var(--studio-red);
+}
+
+.cardHeading h3 {
+  font-size: clamp(20px, 1.8vw, 25px);
+  font-weight: 700;
+}
+
+.cardHeading p {
+  margin-block-start: 2px;
+  color: var(--copy);
+  font-size: 15px;
+}
+
+.deadline {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--studio-red);
+}
+
+.plans {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: 1fr;
+  gap: 1px;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface);
+  padding: 16px;
+}
+
+.planInfo h4 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-block-end: 4px;
+}
+
+.planInfo p {
+  color: var(--copy);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.planInfo p + p {
+  margin-block-start: 2px;
+}
+
+.amount {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.amount strong {
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.amount span, .amount del {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.amount del + strong {
+  color: var(--studio-red);
+}
+
+.cardAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  min-height: 48px;
+  background: var(--ink);
+  color: white;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color .16s var(--ease);
+}
+
+.card[data-yalda-price] .cardAction, .card:hover .cardAction {
+  background: var(--studio-red);
+}
+
+.card[data-yalda-price]:hover .cardAction {
+  background: var(--pressed);
+}
+
+.support {
+  grid-column: 1 / -1;
+  display: grid;
+  align-items: center;
+  gap: 20px;
+  padding: clamp(16px, 2vw, 28px);
+  border-radius: 14px;
+  background: var(--mist);
+}
+.support ul {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 8px;
+  background: var(--line);
+  overflow: hidden;
+}
+.support li {
+  padding: 14px 10px;
+  background: var(--surface);
+  text-align: center;
+  font-size: 13px;
+  color: var(--copy);
+}
+.support h4 { color: var(--ink); margin-block-end: 4px; font-size: 17px; }
+.support strong { font-size: 19px; font-weight: 700; color: var(--ink); }
+.supportTerm {
+  margin-block-start: 9px;
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--line);
+  color: var(--pressed);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.supportTerm span { display: block; font-size: 12px; margin-block-end: 3px; }
+.supportTerm bdi { font-size: 17px; font-weight: 700; white-space: nowrap; }
+.support:hover .cardAction { background: var(--studio-red); }
+@media (min-width: 660px) {
+  .support { grid-template-columns: 1fr auto; }
+  .support ul { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 881px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    row-gap: 16px;
+  }
+  .card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+}
+
+@media (max-width: 880px) {
+  .card { padding: 20px; }
+}
+
+@media (max-width: 640px) {
+  .heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    margin-block-end: 20px;
+  }
+  .compare {
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 15px;
+  }
+  .card { gap: 12px; padding: 16px; }
+  .plans { grid-auto-rows: auto; }
+  .serviceIcon { width: 40px; height: 40px; }
+  .serviceIcon svg { width: 20px; height: 20px; }
+  .plan { gap: 12px; padding: 12px; }
+  .planInfo h4 { font-size: 17px; }
+  .planInfo p { font-size: 14px; }
+}
+
+@media (max-width: 380px) {
+  .card { padding: 12px; }
+  .plan { gap: 8px; padding: 12px 10px; }
+  .support li { padding-inline: 8px; }
+  .supportTerm bdi { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardAction { transition: none; }
+}

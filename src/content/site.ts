@@ -1,3 +1,4 @@
+import { supportService } from "./smart-support";
 import { instagramRates } from "./instagram-rates";
 
 import { italianCopy } from "./site.it";
@@ -20,6 +21,8 @@ export type PricingPlan = {
   audience: string;
   price: string;
   monthlyToman?: number;
+  threeMonthToman?: number;
+  priceOnRequest?: boolean;
   unit: string;
   timeline: string;
   description: string;
@@ -44,7 +47,7 @@ export type Service = {
   title: string;
   label: string;
   summary: string;
-  heroImage: {
+  heroImage?: {
     src: string;
     alt: string;
   };
@@ -174,6 +177,7 @@ export type SiteCopy = {
 const sharedServiceSlugs = [
   "web-development",
   "instagram-management",
+  "smart-support",
 ] as const;
 
 const faInstagramSharedFeatures = [
@@ -228,24 +232,24 @@ export const copy: Record<Locale, SiteCopy> = {
     },
     hero: {
       eyebrow: "فیوچر مدیا سرویسز",
-      title: "طراحی وب‌سایت و محتوا",
-      accent: "از اولین طرح تا راه‌اندازی",
-      body: "برای کسب‌وکارها وب‌سایت شرکتی و فروشگاه آنلاین می‌سازیم و برای اینستاگرامشان پست، استوری و ریلز طراحی و تولید می‌کنیم.",
+      title: "طراحی وب‌سایت و",
+      accent: "مدیریت اینستاگرام",
+      body: "برای کسب‌وکارتان سایت می‌سازیم، محتوای اینستاگرام تولید می‌کنیم و پشتیبانی هوشمند مشتریان را راه می‌اندازیم.",
       primary: "مشاوره تلفنی",
       secondary: "دیدن نمونه‌کارها",
       canvasLabel: "مجسمه‌ی سه‌بعدی بال‌ها؛ نمادی از حرکت، بلندپروازی و حرکت رو به آینده.",
     },
     sections: {
       servicesEyebrow: "آنچه می‌سازیم",
-      servicesTitle: "دو خدمت مشخص، با مسیر و خروجی روشن.",
-      servicesBody: "برای طراحی و توسعه وب‌سایت و مدیریت محتوای اینستاگرام، پلن مشخص و مسیر اجرای روشن دارید.",
+      servicesTitle: "خدمات فیوچر مدیا",
+      servicesBody: "طراحی وب‌سایت، مدیریت و تولید محتوای اینستاگرام و پشتیبانی هوشمند در تمامی پلتفرم‌ها.",
       workEyebrow: "کارهای منتخب",
       workTitle: "کارهایی که فقط دیده نمی‌شوند؛ واقعاً کار می‌کنند.",
       workBody: "پیش‌نمایش تصویری وب‌سایت‌های واقعی؛ برای بازدید از نسخه زنده روی هر کارت بزنید.",
       processEyebrow: "روش همکاری",
-      processTitle: "یک مسیر روشن، از مسئله تا رشد.",
+      processTitle: "از اولین گفت‌وگو تا تحویل پروژه",
       processBody: "هر ایستگاه یک تصمیم مشخص و یک خروجی قابل بررسی دارد؛ بنابراین هیچ مرحله‌ای در ابهام جلو نمی‌رود.",
-      servicesPageIntro: "برای طراحی وب‌سایت شخصی، شرکتی یا فروشگاهی و ادمینی اینستاگرام، جزئیات خدمت، مراحل اجرا و پلن‌ها را مقایسه کنید.",
+      servicesPageIntro: "خدمت موردنظرتان را انتخاب کنید تا نمونه‌کارها، مراحل اجرا و تعرفه‌ها را ببینید.",
       whyEyebrow: "چرا FMS؟",
       whyTitle: "چهار زاویه، یک تیم، یک نتیجه منسجم.",
       whyBody: "استراتژی، طراحی، ساخت و رشد جدا از هم تصمیم نمی‌گیرند. هر چهار لنز از ابتدا روی یک مسئله متمرکزند.",
@@ -258,15 +262,15 @@ export const copy: Record<Locale, SiteCopy> = {
       {
         slug: sharedServiceSlugs[0],
         label: "طراحی + توسعه",
-        title: "طراحی وب‌سایت اختصاصی",
-        summary: "طراحی وب‌سایت شخصی، شرکتی و فروشگاهی با رابط اختصاصی، نسخهٔ واکنش‌گرا و پنل مدیریت محتوا. امکانات و هزینهٔ شروع هر پلن را مقایسه کنید.",
+        title: "طراحی وب‌سایت",
+        summary: "برای معرفی خودتان، شرکت یا فروشگاهتان سایت اختصاصی می‌سازیم. از پنل سایت می‌توانید متن، عکس و محصولات را ویرایش کنید.",
         heroImage: {
           src: "/images/services/web-development-hero.webp",
           alt: "ساختاری ماژولار از لایه‌های شیشه‌ای و فلزی برای نمایش معماری یک وب‌سایت Headless",
         },
         problem: "قالب‌های آماده معمولاً برند را شبیه دیگران نشان می‌دهند و با رشد محتوا یا فروش، خیلی زود به محدودیت می‌رسند.",
         deliverables: ["طراحی UI/UX اختصاصی", "توسعه Next.js", "WordPress Headless", "SEO فنی و کنترل کیفیت"],
-        overview: "وب‌سایت را فقط به‌عنوان چند صفحه تحویل نمی‌دهیم؛ مسیر ورود کاربر، محتوای ضروری و نقطه تماس را کنار هویت بصری برند طراحی می‌کنیم تا نسخه نهایی از روز اول آماده استفاده و رشد باشد.",
+        overview: "مسیر مشتری را از اولین بازدید تا ثبت سفارش یا تماس طراحی می‌کنیم.",
         workflow: [
           { title: "تعریف مسیر", body: "هدف سایت، مخاطب، صفحات ضروری و اولویت‌های محتوا را پیش از طراحی مشخص می‌کنیم." },
           { title: "طراحی و ساخت", body: "رابط اختصاصی را به‌صورت واکنش‌گرا طراحی و با Next.js و WordPress Headless توسعه می‌دهیم." },
@@ -331,15 +335,15 @@ export const copy: Record<Locale, SiteCopy> = {
       {
         slug: sharedServiceSlugs[1],
         label: "محتوا + مدیریت",
-        title: "ادمینی اینستاگرام و مدیریت محتوا",
+        title: "مدیریت و تولید محتوای اینستاگرام",
         summary: "ادمینی پیج کسب‌وکار در سه پلن ماهانه با تقویم محتوا، طراحی پست و استوری، تولید ریلز، انتشار و گزارش عملکرد.",
         heroImage: {
           src: "/images/services/instagram-management-hero.webp",
           alt: "میز برنامه‌ریزی محتوا با دوربین، قاب‌های پست و استوری و مسیر انتشار منظم",
         },
-        problem: "تولید پراکنده و بدون تقویم، زبان بصری و گزارش منظم، زمان می‌گیرد اما الزاماً به رشد پایدار صفحه تبدیل نمی‌شود.",
+        problem: "اگر برای تولید و انتشار منظم محتوا وقت ندارید، مدیریت پیج را به تیم ما بسپارید.",
         deliverables: ["تقویم محتوا، استراتژی هشتگ و زمان‌بندی انتشار", "طراحی پست و استوری، ساخت ریلز و ویدیو و کپشن‌نویسی", "تعامل با صفحات مرتبط و جذب مخاطب هدف", "طراحی و اجرای کمپین و پروموشن اینستاگرام", "قالب اختصاصی، هویت بصری و کاور هایلایت", "امنیت و بازیابی حساب، پشتیبانی فنی و گزارش ماهانه"],
-        overview: "مدیریت محتوا با یک تقویم واقعی شروع می‌شود؛ سپس موضوع، فرمت، طراحی و زمان انتشار را در یک ریتم ثابت جلو می‌بریم تا صفحه هم برای مخاطب قابل‌تشخیص باشد و هم برای تیم شما قابل‌پیگیری.",
+        overview: "پیش از شروع هر ماه، موضوع پست‌ها و زمان انتشارشان را با شما مشخص می‌کنیم.",
         workflow: [
           { title: "شناخت صفحه", body: "در شروع همکاری، صفحه را رایگان بررسی می‌کنیم و دربارهٔ مخاطب، هدف و پلن مناسب صحبت می‌کنیم." },
           { title: "تولید و انتشار", body: "سناریو، طراحی و آماده‌سازی پست، استوری و ریلز مطابق پلن انتخابی پیش می‌رود." },
@@ -348,7 +352,7 @@ export const copy: Record<Locale, SiteCopy> = {
         idealFor: ["کسب‌وکاری که انتشار منظم و هویت بصری یکپارچه می‌خواهد", "تیمی که می‌خواهد تولید محتوا را با یک تقویم مشخص پیش ببرد", "برندی که به گزارش ماهانه و ارتباط روشن نیاز دارد"],
         pricing: {
           eyebrow: "پلن‌های مدیریت اینستاگرام",
-          title: "سه سطح برای مدیریت منظم محتوا.",
+          title: "تعرفهٔ ماهانهٔ ادمینی اینستاگرام",
           body: "پلن برنزی، نقره‌ای یا طلایی را بر اساس تعداد پست و استوری ماهانه انتخاب کنید. هر سه پلن ۱۵ خدمت مشترک دارند. ثبت مکان و انتشار ویدیو در کانال‌های دیگر در پلن طلایی ارائه می‌شود.",
           from: "هزینه ماهانه",
           includes: "حجم محتوای ماهانه",
@@ -402,11 +406,12 @@ export const copy: Record<Locale, SiteCopy> = {
           },
         ],
       },
+      supportService.fa,
     ],
     pricing: {
       eyebrow: "پلن‌های طراحی سایت",
-      title: "یک زیرساخت؛ سه مقیاس برای شروع.",
-      body: "هر سه پلن با طراحی اختصاصی، Next.js و مدیریت محتوا از طریق WordPress Headless ساخته می‌شوند. تفاوت در گستره، قابلیت‌ها و زمان اجراست.",
+      title: "هزینهٔ سایت شخصی، شرکتی و فروشگاهی",
+      body: "هر سه پلن طراحی اختصاصی و پنل ویرایش محتوا دارند. تعداد صفحه‌ها، امکانات و زمان تحویل هر پلن را مقایسه کنید.",
       from: "شروع از",
       includes: "شامل",
       featured: "پیشنهاد FMS",
@@ -414,11 +419,11 @@ export const copy: Record<Locale, SiteCopy> = {
       mobileCarousel: { hint: "برای مقایسه پلن‌ها افقی ورق بزنید" },
     },
     process: [
-      { title: "کشف", body: "کسب‌وکار، مخاطب، مسئله و معیار موفقیت را دقیق می‌کنیم.", output: "خلاصه مسئله" },
-      { title: "جهت‌گیری", body: "معماری محتوا، اولویت‌ها و زبان بصری پروژه شکل می‌گیرد.", output: "نقشه تجربه" },
-      { title: "ساخت", body: "طراحی، توسعه و موشن در چرخه‌های کوتاه و قابل مشاهده جلو می‌روند.", output: "نسخه قابل بررسی" },
-      { title: "اعتبارسنجی", body: "موبایل، دسترسی‌پذیری، سرعت، محتوا و SEO بررسی می‌شوند.", output: "گزارش کیفیت" },
-      { title: "تحویل و رشد", body: "انتشار، آموزش و مسیر بهبود بعدی مستند و قابل پیگیری می‌شود.", output: "انتشار و برنامه رشد" },
+      { title: "شناخت نیاز شما", body: "دربارهٔ مشتری‌هایتان و کاری که می‌خواهید در سایت یا پیج انجام دهند صحبت می‌کنیم.", output: "خلاصه مسئله" },
+      { title: "برنامه‌ریزی", body: "صفحه‌ها، محتوای موردنیاز و سبک طراحی را با هم انتخاب می‌کنیم.", output: "نقشه تجربه" },
+      { title: "طراحی و اجرا", body: "طرح و محتوای اولیه را برایتان می‌فرستیم تا پیش از تکمیل کار آن‌ها را بررسی کنید.", output: "نسخه قابل بررسی" },
+      { title: "بررسی پیش از انتشار", body: "متن و تصاویر را کنترل می‌کنیم. برای سایت، سرعت، سئو و نمایش در موبایل را هم می‌سنجیم.", output: "گزارش کیفیت" },
+      { title: "انتشار و تحویل", body: "بعد از انتشار، نحوهٔ کار با سایت یا گزارش عملکرد پیج را با شما مرور می‌کنیم.", output: "انتشار و برنامه رشد" },
     ],
     reasons: [
       { title: "یک مسیر یکپارچه", body: "استراتژی، ظاهر و اجرا از یک مسئله مشترک شروع می‌شوند؛ نه از سه brief جدا.", tag: "استراتژی" },
@@ -427,8 +432,8 @@ export const copy: Record<Locale, SiteCopy> = {
       { title: "ارتباط روشن", body: "تصمیم‌ها، وضعیت و قدم بعدی در طول مسیر شفاف و قابل پیگیری باقی می‌مانند.", tag: "رشد" },
     ],
     work: {
-      title: "نمونه‌کارهای منتخب از وب‌سایت‌های واقعی.",
-      intro: "هر کارت یک پیش‌نمایش واقعی از وب‌سایت است و شما را مستقیماً به نسخه زنده آن می‌برد.",
+      title: "نمونه‌کارهای فیوچر مدیا",
+      intro: "از بین پروژه‌های طراحی سایت و مدیریت اینستاگرام انتخاب کنید. جزئیات هر پروژه و تصاویر کار را ببینید.",
     },
     social: [
       {
@@ -452,9 +457,9 @@ export const copy: Record<Locale, SiteCopy> = {
     ],
     about: {
       eyebrow: "درباره FMS",
-      title: "برای کسب‌وکارهایی که می‌خواهند یک قدم جلوتر دیده شوند.",
-      intro: "Future Media Services یک مسیر مشترک میان فکر استراتژیک، طراحی، فناوری و محتوای دیجیتال تعریف می‌کند.",
-      statement: "هدف، ساختن سطحی زیبا نیست؛ ساختن تجربه‌ای است که پیام برند را واضح کند، درست کار کند و برای قدم بعدی آماده بماند.",
+      title: "تیم پشت سایت و پیج شما",
+      intro: "ما در فیوچر مدیا سرویسز طراحی سایت، برنامه‌نویسی و تولید محتوای اینستاگرام را در یک تیم پیش می‌بریم.",
+      statement: "کار ما از یک سؤال شروع می‌شود. مشتری وقتی به سایت یا پیج شما می‌رسد، دنبال چه چیزی می‌گردد؟",
       values: [
         { title: "وضوح قبل از سرعت", body: "پیش از تولید، مسئله و اولویت‌ها را روشن می‌کنیم." },
         { title: "جزئیات با دلیل", body: "هر انتخاب بصری یا فنی باید نقشی واقعی داشته باشد." },
@@ -463,10 +468,10 @@ export const copy: Record<Locale, SiteCopy> = {
     },
     contact: {
       eyebrow: "تماس با FMS",
-      title: "دربارهٔ پروژه‌تان صحبت کنیم.",
-      intro: "برای بررسی زمان و هزینهٔ طراحی سایت یا مدیریت اینستاگرام با تیم FMS تماس بگیرید.",
+      title: "دربارهٔ پروژه‌تان صحبت کنیم",
+      intro: "برای انتخاب خدمت و بررسی زمان و هزینهٔ اجرا با تیم فیوچر مدیا تماس بگیرید.",
       briefLabel: "پیش از تماس",
-      estimateNote: "اگر نوع سایت، تعداد زبان‌ها، محتوای آماده و زمان تقریبی مدنظرتان را بدانید، برآورد اولیه دقیق‌تر خواهد بود.",
+      estimateNote: "برای برآورد هزینه، امکانات سایت یا تعداد پست و استوری موردنظرتان را مشخص کنید. برای پشتیبانی هوشمند، تعداد تقریبی پیام‌های ماهانه و اعضای تیم را بگویید.",
       directTitle: "برای تماس چه چیزهایی آماده کنید؟",
       directBody: "نشانی سایت یا پیج فعلی، هدف پروژه و امکانات موردنیاز را در تماس مطرح کنید.",
     },
@@ -522,7 +527,7 @@ export const copy: Record<Locale, SiteCopy> = {
       footerNavAria: "پیمایش پایین صفحه",
       switchToEnglishAria: "Switch to English",
       switchToPersianAria: "تغییر زبان به فارسی",
-      footerLine: "دیزاین اختصاصی وب‌سایت، برای برندهایی که می‌خواهند متفاوت دیده شوند.",
+      footerLine: "طراحی سایت، مدیریت اینستاگرام و پشتیبانی هوشمند مشتریان",
       rights: "تمام حقوق محفوظ است.",
     },
   },
@@ -541,24 +546,24 @@ export const copy: Record<Locale, SiteCopy> = {
     },
     hero: {
       eyebrow: "Future Media Services",
-      title: "Web design & content",
-      accent: "From concept to launch",
-      body: "We design company websites and online stores. We also plan and produce content for Instagram.",
+      title: "Web design &",
+      accent: "Instagram management",
+      body: "We build websites, create and manage Instagram content and set up smart customer support across your channels.",
       primary: "Email our team",
       secondary: "View our work",
       canvasLabel: "A three-dimensional wing sculpture, representing motion, ambition, and forward momentum.",
     },
     sections: {
       servicesEyebrow: "What we build",
-      servicesTitle: "Web design and Instagram content management",
-      servicesBody: "Website design, development and Instagram content management each have a clear plan and delivery path.",
+      servicesTitle: "Our services",
+      servicesBody: "Compare website design, Instagram content management and smart customer support.",
       workEyebrow: "Selected work",
       workTitle: "Work that does more than look the part.",
       workBody: "Visual previews of real websites. Select any card to visit the live experience.",
       processEyebrow: "How we work",
       processTitle: "From our first conversation to launch",
       processBody: "Every stop produces a concrete decision and a reviewable output, so the project never disappears into a black box.",
-      servicesPageIntro: "We design and develop websites, and create and manage Instagram content. Choose a service to explore its details, process and plans.",
+      servicesPageIntro: "Choose a service to see the process, deliverables and plans.",
       whyEyebrow: "Why FMS?",
       whyTitle: "Four lenses. One team. One coherent result.",
       whyBody: "Strategy, design, delivery and growth do not make isolated decisions. All four lenses stay focused on the same problem from day one.",
@@ -715,11 +720,12 @@ export const copy: Record<Locale, SiteCopy> = {
           },
         ],
       },
+      supportService.en,
     ],
     pricing: {
       eyebrow: "Website plans",
       title: "Compare our three website plans",
-      body: "Every plan combines custom design, Next.js and content management through headless WordPress. Scope, capabilities and delivery time change with each tier.",
+      body: "Every plan includes a custom design and a dashboard to edit your content. Compare page counts, features and delivery times.",
       from: "Starting from",
       includes: "Included",
       featured: "FMS recommendation",
@@ -740,7 +746,7 @@ export const copy: Record<Locale, SiteCopy> = {
       { title: "Clear communication", body: "Decisions, status and the next step stay visible and traceable throughout the work.", tag: "Grow" },
     ],
     work: {
-      title: "Websites and digital products we’ve worked on",
+      title: "Our work",
       intro: "Explore the designs, our role and the technology behind each project. The case studies include screenshots and links to the sites or demos.",
     },
     social: [
@@ -776,7 +782,7 @@ export const copy: Record<Locale, SiteCopy> = {
     },
     contact: {
       eyebrow: "Contact FMS",
-      title: "Let’s talk about your project.",
+      title: "Let’s talk about your project",
       intro: "Tell us about your website or Instagram project. Our team will reply by email about the scope, timing and cost.",
       briefLabel: "Before you write",
       estimateNote: "An initial estimate is more precise if you know the site type, languages, available content and preferred timing.",
@@ -835,7 +841,7 @@ export const copy: Record<Locale, SiteCopy> = {
       footerNavAria: "Footer navigation",
       switchToEnglishAria: "Switch to English",
       switchToPersianAria: "تغییر زبان به فارسی",
-      footerLine: "Custom websites and Instagram content for businesses.",
+      footerLine: "Web design, Instagram content and smart customer support.",
       rights: "All rights reserved.",
     },
   },

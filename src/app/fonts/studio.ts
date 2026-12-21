@@ -1,20 +1,33 @@
 import localFont from "next/font/local";
 
-export const yekanBakh = localFont({
-  src: [
-    { path: "./yekan-bakh/YekanBakh-Regular.woff2", weight: "400", style: "normal" },
-    { path: "./yekan-bakh/YekanBakh-Bold.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-yekan-bakh",
+const morabba = localFont({
+  src: "./morabba/MorabbaVF.woff2",
+  weight: "250 900",
+  variable: "--font-morabba",
   display: "swap",
-  preload: true,
-  fallback: ["Arial", "sans-serif"],
+  adjustFontFallback: false,
 });
 
-export const studioLight = localFont({
-  src: "./yekan-bakh/YekanBakh-Light.woff2",
-  weight: "300",
-  variable: "--studio-light",
+const ravi = localFont({
+  src: [
+    { path: "./ravi/Ravi-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./ravi/Ravi-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./ravi/Ravi-SemiBold.woff2", weight: "600", style: "normal" },
+    { path: "./ravi/Ravi-Bold.woff2", weight: "700", style: "normal" },
+    { path: "./ravi/Ravi-ExtraBold.woff2", weight: "800", style: "normal" },
+  ],
+  variable: "--font-ravi",
   display: "swap",
   preload: false,
+  adjustFontFallback: false,
 });
+
+const studioLatin = localFont({
+  src: "./dm-sans/DM-Sans-Latin.woff2",
+  weight: "100 1000",
+  variable: "--font-studio-latin",
+  display: "swap",
+  adjustFontFallback: false,
+});
+
+export const studioFontVariables = `${morabba.variable} ${ravi.variable} ${studioLatin.variable}`;

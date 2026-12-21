@@ -1,3 +1,4 @@
+import { supportService } from "./smart-support";
 import type { SiteCopy } from "./site";
 import { instagramRates } from "./instagram-rates";
 
@@ -11,18 +12,18 @@ export const italianCopy: SiteCopy = {
     faq: "Domande frequenti", start: "Scrivi allo studio", menu: "Apri il menu", close: "Chiudi il menu",
   },
   hero: {
-    eyebrow: "Future Media Services", title: "Siti web e contenuti", accent: "Dall’idea al lancio",
-    body: "Realizziamo siti aziendali e negozi online. Per Instagram progettiamo e produciamo post, storie e reel.",
+    eyebrow: "Future Media Services", title: "Siti web e", accent: "gestione Instagram",
+    body: "Realizziamo siti web, gestiamo i contenuti per Instagram e attiviamo l’assistenza intelligente per i tuoi clienti.",
     primary: "Parla con noi", secondary: "Scopri i progetti",
     canvasLabel: "Una scultura tridimensionale a forma di ali aperte.",
   },
   sections: {
-    servicesEyebrow: "I nostri servizi", servicesTitle: "Siti web e gestione di Instagram",
+    servicesEyebrow: "I nostri servizi", servicesTitle: "I nostri servizi",
     servicesBody: "Scopri cosa comprende ogni servizio, come lavoriamo e quali sono i tempi e i costi.",
     workEyebrow: "Portfolio", workTitle: "Progetti selezionati", workBody: "Guarda i siti e scopri il nostro contributo a ogni progetto.",
     processEyebrow: "Come lavoriamo", processTitle: "Dal primo incontro alla messa online",
     processBody: "Concordiamo obiettivi, contenuti e tempi. Puoi seguire i progressi e provare il sito prima della pubblicazione.",
-    servicesPageIntro: "Progettiamo e sviluppiamo siti web e curiamo i contenuti per Instagram. Scegli il servizio per vedere esempi, attività incluse e tariffe.",
+    servicesPageIntro: "Scegli il servizio per vedere esempi, attività incluse e tariffe.",
     whyEyebrow: "Lo studio", whyTitle: "Un unico gruppo di lavoro", whyBody: "Chi progetta, sviluppa e cura i contenuti lavora sullo stesso obiettivo.",
     socialEyebrow: "Dallo studio", socialTitle: "Dietro le quinte di FMS", finalTitle: "Raccontaci il tuo progetto",
     finalBody: "Scrivici per concordare tempi e costi. Ti risponderemo via email.",
@@ -98,10 +99,11 @@ export const italianCopy: SiteCopy = {
         },
       ],
     },
+    supportService.it,
   ],
   pricing: {
     eyebrow: "Piani per siti web", title: "Confronta i tre piani per il tuo sito",
-    body: "Tutti comprendono design su misura, Next.js e WordPress. Il prezzo varia in base al numero di pagine, alle funzioni e ai tempi di consegna.",
+    body: "Ogni piano include un design su misura e un pannello per aggiornare i contenuti. Confronta il numero di pagine, le funzioni e i tempi di consegna.",
     from: "A partire da", includes: "Cosa comprende", featured: "Consigliato da FMS",
     disclaimer: "I prezzi di partenza sono espressi in toman iraniani. Dominio, hosting, servizi a pagamento e funzioni aggiuntive vengono preventivati separatamente.",
     mobileCarousel: { hint: "Scorri in orizzontale per confrontare i piani" },
@@ -170,6 +172,6 @@ export const italianCopy: SiteCopy = {
     projectPrompt: "Scrivi allo studio", back: "Indietro", notFound: "Pagina non trovata", notFoundBody: "L’indirizzo potrebbe essere cambiato. Puoi proseguire dalla pagina iniziale.",
     home: "Torna alla home", skipToContent: "Vai al contenuto", privacy: "Privacy", homeAria: "Pagina iniziale di FMS", mainNavAria: "Navigazione principale",
     mobileNavAria: "Menu di navigazione", footerNavAria: "Navigazione a piè di pagina", switchToEnglishAria: "Switch to English", switchToPersianAria: "تغییر زبان به فارسی",
-    footerLine: "Siti web su misura e contenuti per Instagram.", rights: "Tutti i diritti riservati.",
+    footerLine: "Siti web, gestione di Instagram e assistenza intelligente.", rights: "Tutti i diritti riservati.",
   },
 };

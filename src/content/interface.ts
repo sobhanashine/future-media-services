@@ -1,9 +1,10 @@
 export const interfaceCopy = {
   fa: {
     pricing: "تعرفه‌ها",
+    monthlyFrom: "ماهانه از",
     home: "خانه",
     videos: "ویدیوها",
-    pricingTitle: "تعرفهٔ طراحی سایت و مدیریت اینستاگرام",
+    pricingTitle: "تعرفهٔ خدمات",
     pricingLabel: "تعرفه‌های FMS",
     how: "روش کار تیم",
     selected: "پروژه‌های منتخب",
@@ -31,9 +32,10 @@ export const interfaceCopy = {
   },
   en: {
     pricing: "Pricing",
+    monthlyFrom: "Monthly from",
     home: "Home",
     videos: "Videos in Persian",
-    pricingTitle: "Website and Instagram pricing",
+    pricingTitle: "Service pricing",
     pricingLabel: "FMS pricing",
     how: "How our team works",
     selected: "Selected projects",
@@ -61,9 +63,10 @@ export const interfaceCopy = {
   },
   it: {
     pricing: "Prezzi",
+    monthlyFrom: "Al mese da",
     home: "Home",
     videos: "Video in persiano",
-    pricingTitle: "Prezzi per siti web e gestione Instagram",
+    pricingTitle: "Prezzi dei servizi",
     pricingLabel: "Tariffe FMS",
     how: "Come lavoriamo",
     selected: "Progetti selezionati",

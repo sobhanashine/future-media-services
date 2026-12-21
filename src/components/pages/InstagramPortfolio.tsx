@@ -49,7 +49,6 @@ function InstagramProjectCard({ project, locale }: { project: InstagramPortfolio
   return (
     <article className={s.card} data-instagram-project={project.handle}>
       <div className={s.cover}>
-        <div className={s.coverBackdrop} style={{ backgroundImage: `url(${project.screenshot.src})` }} aria-hidden="true" />
         <div className={s.phone} data-instagram-phone>
           <div className={s.phoneGlass}>
             <span className={s.phoneCamera} aria-hidden="true" />
