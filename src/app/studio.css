@@ -76,6 +76,8 @@
   height: 32px;
 }
 .site-footer__nav h2 { font-size: 22px; font-weight: 700; margin-block-end: 12px; }
+.site-footer__social a { width: 40px; height: 40px; }
+.site-footer__social svg { width: 20px; height: 20px; }
 .site-footer__nav a { font-size: 14px; color: #edeaed; padding-block: 2px; min-height: 26px; }
 .site-footer__call { gap: 8px; }
 .site-footer__call svg { width: 16px; height: 16px; flex: none; }

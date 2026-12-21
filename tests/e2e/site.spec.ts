@@ -155,6 +155,51 @@ test("each featured project has a working detail link, a live destination and lo
   await expect(page).toHaveURL(/\/en\/work\/simone-food$/);
 });
 
+test("the client marks and footer social logos link to their own websites", async ({ page }) => {
+  await page.goto("/");
+  const brands = page.getByRole("group", { name: "برندهایی که با آن‌ها کار کرده‌ایم" });
+  const destinations = {
+    OFOQ: "https://ofoqbuild.com",
+    ERMETES: "https://www.ermetes.it/",
+    "Simone Food": "https://simonefood.ir",
+    "Nafis Teb": "https://nafis-teb.ir",
+    Karats: "https://karatsdiamond.shop",
+  };
+  await expect(brands.getByRole("link")).toHaveCount(5);
+  for (const [name, href] of Object.entries(destinations)) {
+    const mark = brands.getByRole("link", { name, exact: true });
+    await expect(mark).toHaveAttribute("href", href);
+    await expect(mark).toHaveAttribute("target", "_blank");
+  }
+  const social = page.locator(".site-footer__social");
+  await expect(social.getByRole("link")).toHaveCount(3);
+  for (const href of ["https://www.instagram.com/future.m.services/", "https://www.youtube.com/@FutureMediaServices", "https://www.aparat.com/FutureMediaServices"]) {
+    const link = social.locator(`a[href="${href}"]`);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link.locator("svg path")).toBeVisible();
+  }
+});
+
+test("featured work has a horizontal swipe rail on phones and tablets in each locale", async ({ page }) => {
+  for (const prefix of ["", "/en", "/it"]) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(prefix || "/");
+    const cards = page.locator("#work article[data-project]");
+    const rail = cards.first().locator("..");
+    for (const width of [390, 768]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(rail).toHaveCSS("scroll-snap-type", "x mandatory");
+      expect(await rail.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true);
+      await cards.last().scrollIntoViewIfNeeded();
+      await expect.poll(() => rail.evaluate(element => Math.abs(element.scrollLeft))).toBeGreaterThan(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(rail).toHaveCSS("scroll-snap-type", "none");
+    expect(await rail.evaluate(element => element.scrollWidth)).toBe(await rail.evaluate(element => element.clientWidth));
+  }
+});
+
 test("website service exposes three plans and links to email enquiries", async ({ page }) => {
   await page.goto("/en/services");
   await page.locator(".service-list").getByRole("link", { name: /Website design & development/ }).click();
@@ -263,14 +308,14 @@ test("Instagram portfolio keeps phone mockups large enough across responsive bre
   }
 });
 
-test("the landing shows all ten plan options and links to the current Yalda offer", async ({ page }) => {
+test("the landing shows all nine plan options and links to the current Yalda offer", async ({ page }) => {
   await page.goto("/");
   const offer = page.locator("[data-yalda-offer]");
   const active = isYaldaOfferActive();
   const website = page.locator('#pricing a[data-service="web-development"]');
   const instagram = page.locator('#pricing a[data-service="instagram-management"]');
   const support = page.locator('#pricing a[data-service="smart-support"]');
-  await expect(support.locator("li strong")).toHaveText(["رایگان", "۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
+  await expect(support.locator("li strong")).toHaveText(["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
   await expect(support.locator("[data-three-month-offer] bdi")).toHaveText(["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰"]);
   await expect(support).toHaveAttribute("href", "/services/smart-support#service-pricing-title");
   await expect(website.locator("li strong")).toHaveText(["۴۵", "۸۵", "۱۶۵"]);
@@ -405,7 +450,7 @@ test("the landing offer, portfolio and contact are available without JavaScript"
     await expect(page.locator("#finder-instagram-management article:visible")).toHaveCount(3);
     await expect(page.locator("#finder-instagram-management article:visible").first()).toContainText("در ماه");
     await page.locator('input[name="finder-service"][value="smart-support"]').check();
-    await expect(page.locator("#finder-smart-support article:visible")).toHaveCount(4);
+    await expect(page.locator("#finder-smart-support article:visible")).toHaveCount(3);
     await page.getByRole("navigation", { name: "پیمایش پایین صفحه" }).getByRole("link", { name: "سوالات متداول" }).click();
     await expect(page).toHaveURL(/\/faq$/);
     const answer = page.locator("details").first();
@@ -420,14 +465,14 @@ test("the landing offer, portfolio and contact are available without JavaScript"
 });
 
 for (const locale of ["fa", "en"] as const) {
-  test(`all ten plans show their own deliverables and destinations in ${locale}`, async ({ page }) => {
+  test(`all nine plans show their own deliverables and destinations in ${locale}`, async ({ page }) => {
     const prefix = locale === "en" ? "/en" : "";
     await page.goto(`${prefix}/pricing`);
     const pricing = page.locator("#pricing");
     const active = isYaldaOfferActive();
     const prices = locale === "fa"
-      ? [["۴۵", "۸۵", "۱۶۵"], active ? ["۸٫۶", "۱۳٫۱", "۲۰٫۵"] : ["۱۱٫۹", "۱۶٫۴", "۲۳٫۸"], ["رایگان", "۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]]
-      : [["45M", "85M", "165M"], active ? ["8.6M", "13.1M", "20.5M"] : ["11.9M", "16.4M", "23.8M"], ["Free", "3,000,000", "5,500,000", "Contact for price"]];
+      ? [["۴۵", "۸۵", "۱۶۵"], active ? ["۸٫۶", "۱۳٫۱", "۲۰٫۵"] : ["۱۱٫۹", "۱۶٫۴", "۲۳٫۸"], ["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]]
+      : [["45M", "85M", "165M"], active ? ["8.6M", "13.1M", "20.5M"] : ["11.9M", "16.4M", "23.8M"], ["3,000,000", "5,500,000", "Contact for price"]];
     for (const [index, service] of ["web-development", "instagram-management", "smart-support"].entries()) {
       await pricing.locator(`input[name="finder-service"][value="${service}"]`).check();
       const panel = pricing.locator(`#finder-${service}`);
@@ -474,37 +519,55 @@ test("pricing stays usable at narrow widths and switches by keyboard", async ({ 
       return { left, right, top };
     }));
     expect(dimensions.every(plan => plan.left >= 0 && plan.right <= width)).toBe(true);
-    expect(new Set(dimensions.map(plan => plan.top)).size).toBe(width < 650 ? 4 : width < 1220 ? 2 : 1);
+    expect(new Set(dimensions.map(plan => plan.top)).size).toBe(width < 810 ? 3 : 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   }
 });
 
-test("support service distinguishes trial limits, team sizes and monthly charges", async ({ page }) => {
+test("support service distinguishes reply limits, team sizes and monthly charges", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/services");
   await page.locator('.service-list a[href="/services/smart-support"]').click();
   await expect(page).toHaveURL(/\/services\/smart-support$/);
   await page.locator('a[href="#service-pricing-title"]').click();
   const plans = page.locator('section[aria-labelledby="service-pricing-title"] article');
-  await expect(plans.locator("h3")).toHaveText(["آزمایشی", "پایه", "رشد", "حرفه‌ای"]);
-  await expect(plans.locator("strong bdi")).toHaveText(["رایگان", "۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
+  await expect(plans.locator("h3")).toHaveText(["پایه", "رشد", "حرفه‌ای"]);
+  await expect(plans.locator("strong bdi")).toHaveText(["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
   await expect(plans.locator("[data-three-month-offer] bdi")).toHaveText(["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰"]);
-  await expect(plans.first()).toContainText("۱۰۰ پاسخ در ماه");
-  await expect(plans.nth(1)).toContainText("۵۰۰ پاسخ");
-  await expect(plans.nth(2)).toContainText("۲ همکار");
-  await expect(plans.nth(3)).toContainText("۵ همکار");
-  await expect(plans.nth(3)).toContainText("پیشنهاد ما");
-  await expect(plans.locator('a[href="tel:+989116004866"]')).toHaveCount(4);
+  await expect(plans.first()).toContainText("۵۰۰ پاسخ");
+  await expect(plans.nth(1)).toContainText("۲ همکار");
+  await expect(plans.nth(2)).toContainText("۵ همکار");
+  await expect(plans.nth(2)).toContainText("پیشنهاد ما");
+  await expect(plans.locator('a[href="tel:+989116004866"]')).toHaveCount(3);
   await expect(plans.getByRole("link", { name: /درخواست آزمایش ۳ روزه/ })).toHaveCount(2);
   await expect(plans.last().getByRole("link", { name: /تماس برای استعلام قیمت/ })).toHaveAttribute("href", "tel:+989116004866");
-  await expect(plans.getByRole("link", { name: /درخواست شروع رایگان/ })).toHaveCount(1);
+  await expect(plans.getByRole("link", { name: /درخواست شروع رایگان/ })).toHaveCount(0);
   const service = (await page.locator('script[type="application/ld+json"]').allTextContents())
     .map(text => JSON.parse(text))
     .find(data => data["@type"] === "Service");
   const offers = service.offers as { name: string; priceSpecification: { price: number; referenceQuantity: { value: number } } }[];
   expect(offers.map(offer => [offer.priceSpecification.price, offer.priceSpecification.referenceQuantity.value]))
-    .toEqual([[0, 1], [30_000_000, 1], [78_000_000, 3], [55_000_000, 1], [123_000_000, 3]]);
+    .toEqual([[30_000_000, 1], [78_000_000, 3], [55_000_000, 1], [123_000_000, 3]]);
   expect(offers.map(offer => offer.name)).not.toContain("حرفه‌ای");
+});
+
+test("the support pricing preview uses readable full-width rows on small screens", async ({ page }) => {
+  for (const prefix of ["", "/en", "/it"]) {
+    await page.setViewportSize({ width: 320, height: 840 });
+    await page.goto(prefix || "/");
+    const rows = page.locator('#pricing a[data-service="smart-support"] li');
+    await expect(rows).toHaveCount(3);
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 840 });
+      const bounds = await rows.evaluateAll(items => items.map(element => ({
+        top: (element as HTMLElement).offsetTop,
+        fits: element.scrollWidth <= element.clientWidth + 1,
+      })));
+      expect(bounds.every(row => row.fits)).toBe(true);
+      expect(new Set(bounds.map(row => row.top)).size).toBe(width < 810 ? 3 : 1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+  }
 });
 
 test("reduced motion keeps landing imagery static and the work accessible", async ({ page }) => {
@@ -830,7 +893,7 @@ test("mobile visitors can see the three services and current starting prices", a
   const websites = page.locator('.service-list a[href="/services/web-development"]');
   const instagram = page.locator('.service-list a[href="/services/instagram-management"]');
   const support = page.locator('.service-list a[href="/services/smart-support"]');
-  await expect(support).toContainText("شروع رایگان");
+  await expect(support).toContainText("۳٬۰۰۰٬۰۰۰ تومان");
   await expect(support).toBeInViewport();
   await expect(websites).toBeInViewport();
   await expect(instagram).toBeInViewport();

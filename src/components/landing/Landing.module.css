@@ -132,6 +132,8 @@
 .brandReel { padding-block: 8px 36px; gap: 8%; }
 .brandReel p { font-size: 15px; color: var(--muted); }
 .marks { flex: 1; color: #585752; gap: 28px; }
+.marks a { display: inline-flex; align-items: center; min-height: 44px; transition: opacity .16s var(--ease); }
+.marks a:hover { opacity: .8; }
 .marks img { height: auto; }
 .ofoqMark { filter: grayscale(1); width: 92px; }
 .simoneMark { filter: brightness(.35); width: 104px; }
@@ -198,8 +200,23 @@
   .marks img { width: 76px; }
   .marks span { font-size: 16px; }
 }
+@media (max-width: 959px) {
+  .caseGrid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(88%, 360px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    padding-block: 4px 16px;
+    gap: 14px;
+  }
+  .caseGrid .case { min-width: 0; scroll-snap-align: start; }
+}
 @media (max-width: 809px) {
-  .portfolioHeading, .faq, .contact, .threeGrid, .caseGrid, .about { grid-template-columns: minmax(0, 1fr); }
+  .portfolioHeading, .faq, .contact, .threeGrid, .about { grid-template-columns: minmax(0, 1fr); }
   .stage { aspect-ratio: 1.5; }
   .track { border-radius: 10px; }
   .caption { padding-block-start: 8px; }

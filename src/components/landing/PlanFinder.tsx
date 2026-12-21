@@ -9,9 +9,9 @@ import { Icon, serviceIcons } from "./StudioVisuals";
 import s from "./PlanFinder.module.css";
 
 const words = {
-  fa: { free: "درخواست شروع رایگان", trial: "درخواست آزمایش ۳ روزه", detail: "جزئیات پلن", delivery: "زمان تحویل", monthly: "در ماه" },
-  en: { free: "Request free access", trial: "Request a 3-day trial", detail: "Plan details", delivery: "Delivery", monthly: "per month" },
-  it: { free: "Richiedi accesso gratuito", trial: "Prova gratis per 3 giorni", detail: "Dettagli del piano", delivery: "Consegna", monthly: "al mese" },
+  fa: { trial: "درخواست آزمایش ۳ روزه", detail: "جزئیات پلن", delivery: "زمان تحویل", monthly: "در ماه" },
+  en: { trial: "Request a 3-day trial", detail: "Plan details", delivery: "Delivery", monthly: "per month" },
+  it: { trial: "Prova gratis per 3 giorni", detail: "Dettagli del piano", delivery: "Consegna", monthly: "al mese" },
 };
 
 type PlanCardsProps = {
@@ -36,7 +36,7 @@ export function PlanCards({ locale, slug, plans, rates, heading: Heading = "h2" 
         const free = plan.monthlyToman === 0;
         const project = plan.monthlyToman === undefined && !plan.priceOnRequest;
         const titleId = `plan-${slug}-${index}`;
-        const action = plan.priceOnRequest ? supportOffer.quoteAction : support ? (free ? t.free : t.trial) : contactLabel[locale];
+        const action = plan.priceOnRequest ? supportOffer.quoteAction : support ? t.trial : contactLabel[locale];
         return (
           <article key={plan.name} className={s.plan} data-featured={plan.featured || undefined} aria-labelledby={titleId} data-reveal="plan">
             <div className={s.name}>

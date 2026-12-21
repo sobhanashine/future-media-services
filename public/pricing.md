@@ -109,12 +109,11 @@ https://futuremservices.ir/en/services/instagram-management/#instagram-estimator
 
 | Plan | One-month fee | 3-month offer (total) | Monthly AI replies | Team access |
 | --- | ---: | ---: | ---: | --- |
-| Trial | Free | — | 100 | — |
 | Basic | 3,000,000 toman | 7,800,000 toman | 500 | 1 manager |
 | Growth | 5,500,000 toman | 12,300,000 toman | 2,000 | 1 manager and 2 teammates |
 | Professional | Contact for price | — | 5,000 | 1 manager and 5 teammates |
 
-All plans include unlimited human replies across channels. The free trial includes three days of unlimited smart Instagram DMs. Paid plans use a business knowledge base and include unlimited customers and smart Instagram DMs.
+All plans include unlimited human replies across channels, use a business knowledge base and include unlimited customers and smart Instagram DMs.
 
 [Contact us](https://futuremservices.ir/en/contact#message) to arrange a three-day trial of any paid plan or request a quote for Professional.
 

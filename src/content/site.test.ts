@@ -47,20 +47,19 @@ describe("localised content model", () => {
       const service = findService(locale, "smart-support")!;
       const plans = getServicePricingPlans(service, locale, true)!;
       expect(plans).toEqual(service.plans);
-      expect(plans.map(plan => plan.monthlyToman)).toEqual([0, 3_000_000, 5_500_000, undefined]);
-      expect(plans.map(plan => plan.threeMonthToman)).toEqual([undefined, 7_800_000, 12_300_000, undefined]);
-      expect(plans.map(plan => plan.priceOnRequest)).toEqual([false, false, false, true]);
-      expect(plans[3].unit).toBe("");
-      expect(plans.map(plan => plan.featured)).toEqual([false, false, false, true]);
+      expect(plans.map(plan => plan.monthlyToman)).toEqual([3_000_000, 5_500_000, undefined]);
+      expect(plans.map(plan => plan.threeMonthToman)).toEqual([7_800_000, 12_300_000, undefined]);
+      expect(plans.map(plan => plan.priceOnRequest)).toEqual([false, false, true]);
+      expect(plans[2].unit).toBe("");
+      expect(plans.map(plan => plan.featured)).toEqual([false, false, true]);
     }
     const fa = findService("fa", "smart-support")!.plans!;
-    expect(fa.map(plan => plan.name)).toEqual(["آزمایشی", "پایه", "رشد", "حرفه‌ای"]);
-    expect(fa.map(plan => plan.price)).toEqual(["رایگان", "۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
-    expect(fa.map(plan => plan.features[0].split(" ")[0])).toEqual(["۱۰۰", "۵۰۰", "۲٬۰۰۰", "۵٬۰۰۰"]);
-    expect(fa[0].features[2]).toContain("۳ روز");
-    expect(fa[1].features[3]).toContain("۱ جایگاه");
-    expect(fa[2].features[3]).toContain("۲ همکار");
-    expect(fa[3].features[3]).toContain("۵ همکار");
+    expect(fa.map(plan => plan.name)).toEqual(["پایه", "رشد", "حرفه‌ای"]);
+    expect(fa.map(plan => plan.price)).toEqual(["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
+    expect(fa.map(plan => plan.features[0].split(" ")[0])).toEqual(["۵۰۰", "۲٬۰۰۰", "۵٬۰۰۰"]);
+    expect(fa[0].features[3]).toContain("۱ جایگاه");
+    expect(fa[1].features[3]).toContain("۲ همکار");
+    expect(fa[2].features[3]).toContain("۵ همکار");
   });
 
   it("keeps three website plans aligned across locales", () => {

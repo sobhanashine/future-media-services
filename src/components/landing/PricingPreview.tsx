@@ -63,11 +63,14 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
                 <ul>
                   {plans.map(plan => <li key={plan.name}>
                     <h4>{plan.name}</h4>
-                    <strong><bdi>{plan.price}</bdi></strong> {plan.unit}
+                    <p className={s.supportMonthly}>
+                      <strong><bdi>{plan.price}</bdi></strong>
+                      {plan.unit && <span>{plan.unit}</span>}
+                    </p>
                     {plan.threeMonthToman !== undefined && (
                       <p className={s.supportTerm} data-three-month-offer>
                         <span>{supportOfferCopy[locale].threeMonth}</span>
-                        <bdi>{formatNumber(plan.threeMonthToman, locale, { useGrouping: true })}</bdi> {plan.unit}
+                        <span className={s.supportTotal}><bdi>{formatNumber(plan.threeMonthToman, locale, { useGrouping: true })}</bdi> {plan.unit}</span>
                       </p>
                     )}
                   </li>)}

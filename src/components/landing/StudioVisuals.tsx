@@ -1,10 +1,3 @@
-import Image from "next/image";
-import type { Locale } from "@/content/site";
-import { landingCopy } from "@/content/landing";
-import ofoq from "./art/ofoq-signature.webp";
-import simone from "./art/simone-signature.webp";
-import s from "./Landing.module.css";
-
 const strokes = {
   web: "M3 5h18v14H3z M3 9h18 M7 7h.01 M10 7h.01",
   store: "M4 10v11h16V10 M3 10l2-7h14l2 7 M3 10q2 4 5 0 2 4 4 0 2 4 4 0 3 4 5 0 M9 21v-6h6v6",
@@ -29,24 +22,4 @@ export const serviceIcons = ["web", "layers", "support"] as const;
 
 export function Icon({ name }: { name: StudioIcon }) {
   return <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={strokes[name]} /></svg>;
-}
-
-export function BrandReel({ locale }: { locale: Locale }) {
-  const marks = (
-    <>
-      <Image className={s.ofoqMark} src={ofoq} width={90} height={28} alt="" />
-      <span className={s.ermetes}>ERMETES</span>
-      <Image className={s.simoneMark} src={simone} width={99} height={27} alt="" />
-      <span className={s.nafis}>Nafis Teb</span>
-      <span className={s.karats}>KARATS</span>
-    </>
-  );
-  return (
-    <div className={s.brandReel}>
-      <p>{landingCopy[locale].clients}</p>
-      <div className={s.marks} role="img" aria-label="OFOQ, ERMETES, Simone Food, Nafis Teb, Karats" dir="ltr">
-        {marks}
-      </div>
-    </div>
-  );
 }

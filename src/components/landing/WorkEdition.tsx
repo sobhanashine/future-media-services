@@ -12,7 +12,7 @@ const italianOrder = ["ermetes", "ofoq", "simone-food"] as const;
 export function WorkEdition({ locale }: { locale: Locale }) {
   const t = landingCopy[locale];
   const order = locale === "it" ? italianOrder : defaultOrder;
-  return <div className={s.caseGrid}>
+  return <div className={s.caseGrid} role="group" aria-label={`${t.work[1]} ${t.work[2]}`}>
     {order.map(slug => {
       const project = findProject(slug);
       if (!project?.images) return null;
@@ -30,7 +30,7 @@ export function WorkEdition({ locale }: { locale: Locale }) {
         </div>
         <Link href={url} tabIndex={-1} aria-hidden="true" className={s.caseScreen}>
           <span className={s.screenAddress} dir="ltr">{project.domain}</span>
-          <Image src={project.images.desktop} alt="" width={1440} height={900} sizes="(min-width: 900px) 28vw, 90vw" />
+          <Image src={project.images.desktop} alt="" width={1440} height={900} sizes="(min-width: 960px) 28vw, (min-width: 520px) 360px, 80vw" />
         </Link>
       </article>;
     })}
