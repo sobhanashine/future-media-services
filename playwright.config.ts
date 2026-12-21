@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests/e2e",
   // This suite exercises one Next.js production server across locale switches,
-  // WebGL, and form navigation. Running its single spec in parallel intermittently
+  // the project gallery, and form navigation. Running its single spec in parallel intermittently
   // causes Next client transitions to lose their fallback state.
   fullyParallel: false,
   retries: process.env.CI ? 2 : 0,

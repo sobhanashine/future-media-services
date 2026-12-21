@@ -1,0 +1,206 @@
+.banner { background: var(--mist); }
+.bannerInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: clamp(180px, 17.25vw, 244px);
+}
+.intro { width: 61%; padding-block: 20px 30px; }
+.path, .workflow header p {
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--studio-red);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.path:lang(fa), .workflow header p:lang(fa) { font-size: 15px; letter-spacing: normal; }
+.path { display: flex; align-items: center; gap: .6em; }
+.path a { display: inline-flex; align-items: center; min-height: 38px; }
+.path a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.path:dir(rtl) svg { transform: scaleX(-1); }
+.intro h1, .workflow h2 {
+  font-size: clamp(34px, 3.65vw, 52px);
+  font-weight: 700;
+  line-height: 1.09;
+}
+.intro h1:lang(fa), .workflow h2:lang(fa) { line-height: 1.25; }
+.illustration { width: 36.85%; align-self: flex-end; }
+.illustration svg, .drawing svg { width: 100%; height: auto; display: block; }
+.banner[data-subject="puzzle"] .illustration:dir(rtl), .drawing:dir(rtl) { transform: scaleX(-1); }
+
+.banner[data-subject="team"] .illustration { align-self: center; padding-block: 14px; }
+.banner:not([data-subject="puzzle"],[data-subject="message"],[data-subject="faq"]) .illustration { align-self: center; }
+@media (min-width: 760px) {
+  .banner:not([data-subject="puzzle"],[data-subject="team"]) .illustration { width: 33%; }
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.66vw, 24px);
+  margin-block-start: clamp(36px, 4.166vw, 60px);
+}
+.card {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  border-radius: 12px;
+  background: var(--wash);
+  color: var(--ink);
+  --disc: var(--illustration-pink);
+  --desc: var(--copy);
+}
+.card > a {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-items: start;
+  border-radius: inherit;
+  padding: clamp(18px, 2vw, 28px);
+}
+.grid:not(:has(.card:focus-within)) .card:nth-child(2), .card:focus-within {
+  background: var(--studio-red);
+  color: white;
+  --disc: var(--ink);
+  --desc: white;
+}
+.disc {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 4.17vw, 58px);
+  aspect-ratio: 1;
+  background: var(--disc);
+  color: white;
+  border-radius: 50%;
+  margin-block-end: clamp(20px, 2.08vw, 29px);
+}
+.disc svg { width: 52%; height: 52%; }
+.card h2 {
+  font-size: clamp(21px, 1.84vw, 26px);
+  font-weight: 700;
+  line-height: 1.17;
+  text-wrap: balance;
+}
+.card h2:lang(fa) { font-size: clamp(23px, 2.08vw, 29px); line-height: 1.45; }
+.card p { font-size: clamp(15px, 1.17vw, 17px); line-height: 1.6; margin-block: 9px 18px; color: var(--desc); }
+.action { display: flex; flex-direction: column; align-items: start; gap: 15px; font-size: 15px; font-weight: 600; }
+.action bdi { white-space: nowrap; }
+.read {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 20px;
+  min-height: 44px;
+  min-width: 130px;
+  background: var(--ink);
+  color: white;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 15px;
+}
+@media (hover: hover) {
+  .grid:has(.card:hover):not(:has(.card:focus-within)) .card:nth-child(2):not(:hover) {
+    background: var(--wash);
+    color: var(--ink);
+    --disc: var(--illustration-pink);
+    --desc: var(--copy);
+  }
+  .card:hover { background: var(--studio-red); color: white; --disc: var(--ink); --desc: white; }
+  .card:hover .read { background: #101015; }
+}
+.workflow {
+  --row-gap: clamp(30px, 3.05vw, 44px);
+  position: relative;
+  padding-block: clamp(80px, 10.42vw, 148px) clamp(48px, 5vw, 72px);
+}
+.workflow header { width: 46%; }
+.workflow header:lang(fa) h2 { font-size: clamp(34px, 3.43vw, 48px); }
+.workflow h2 { margin-block-start: 10px; }
+.drawing { position: absolute; inset-inline-end: 0; inset-block-start: min(5vw, 70px); width: 52%; }
+.workflow ol {
+  margin-block-start: clamp(36px, 4.16vw, 60px);
+  display: grid;
+  grid-template-columns: 45.5% 45.5%;
+  justify-content: space-between;
+  row-gap: var(--row-gap);
+}
+.workflow li {
+  position: relative;
+  display: flex;
+  align-items: start;
+  min-height: clamp(76px, 6.3vw, 90px);
+  gap: 20px;
+  grid-column: 1;
+}
+.workflow li:nth-child(4) { grid-area: 2 / 2; }
+.workflow li:nth-child(5) { grid-area: 3 / 2; }
+.workflow li > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  width: 36px;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--illustration-pink);
+  color: var(--studio-red);
+  font-weight: 600;
+  font-size: 14px;
+}
+.workflow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 17px;
+  inset-block: 36px calc(-1 * var(--row-gap));
+  border-inline-start: 1px dashed var(--illustration-grey);
+}
+.workflow h3 { font-size: clamp(18px, 1.48vw, 21px); font-weight: 700; margin-block: 2px 6px; }
+.workflow li p { font-size: clamp(15px, 1.33vw, 18px); line-height: 1.52; color: var(--copy); }
+.workflow li p:lang(fa) { line-height: 1.58; }
+@media (min-width: 760px) {
+  .workflow li:nth-child(3)::after { display: none; }
+}
+@media (max-width: 929px) {
+  .workflow li { gap: 14px; }
+}
+@media (max-width: 809px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-block-start: 24px; }
+  .card, .card > a { grid-row: auto; grid-template-rows: auto; }
+  .card > a { grid-template-columns: auto 1fr; align-items: center; column-gap: 13px; padding: clamp(16px, 4vw, 24px); }
+  .disc { width: 42px; margin: 0; }
+  .card h2, .card h2:lang(fa) { font-size: clamp(21px, 5.7vw, 25px); }
+  .card p, .action { grid-column: 1/-1; }
+  .card p { margin-block: 12px 16px; }
+  .action { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .read { font-size: 14px; padding-inline: 14px; min-width: 0; }
+}
+@media (max-width: 759px) {
+  .bannerInner { min-height: 156px; }
+  .intro h1, .workflow h2, .workflow header:lang(fa) h2 { font-size: clamp(25px, 4.3vw, 32px); }
+  .path { font-size: 11px; letter-spacing: .06em; }
+  .path:lang(fa) { font-size: 14px; }
+  .workflow { padding-block-start: 56px; --row-gap: 22px; }
+  .workflow header { min-height: 27vw; display: flex; flex-direction: column; justify-content: center; }
+  .drawing { inset-block-start: 56px; }
+  .workflow ol { display: flex; flex-direction: column; }
+  .workflow li { min-height: 0; }
+}
+@media (max-width: 560px) {
+  .bannerInner { min-height: 144px; }
+  .intro { padding-block: 15px 24px; width: 56%; }
+  .intro h1, .workflow h2 { font-size: clamp(23px, 6.5vw, 32px); }
+  .intro h1:lang(fa) { font-size: clamp(22px, 6.4vw, 32px); line-height: 1.4; }
+  .path svg { flex: none; }
+  .path { line-height: 1.35; gap: .4em; font-size: 10px; }
+  .path:lang(fa) { font-size: 12px; }
+  .path a { min-height: 44px; }
+  .illustration { width: 43%; }
+  .action { font-size: 14px; }
+  .workflow h2, .workflow header:lang(fa) h2 { font-size: clamp(20px, 5.05vw, 27px); }
+  .workflow header p:lang(fa) { font-size: 13px; }
+  .workflow header p { font-size: 10px; }
+}
+@media (max-width: 389px) {
+  .action { flex-direction: column; align-items: stretch; }
+}

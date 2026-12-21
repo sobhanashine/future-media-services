@@ -1,5 +1,5 @@
 .library {
-  padding-block: clamp(42px, 6vw, 82px) clamp(68px, 9vw, 114px);
+  padding-block: clamp(28px, 3.2vw, 46px) clamp(68px, 9vw, 114px);
 }
 
 .heading {
@@ -11,15 +11,6 @@
   margin-block-end: clamp(24px, 4vw, 42px);
   padding-block-end: clamp(16px, 2.6vw, 28px);
   border-block-end: 1px solid var(--line);
-}
-
-.heading h1 {
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(2rem, 4.2vw, 4.4rem);
-  font-weight: 650;
-  line-height: 1.35;
-  text-wrap: balance;
 }
 
 .heading p {
@@ -40,13 +31,13 @@
   min-height: 44px;
   align-items: center;
   gap: 6px;
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: .92rem;
   font-weight: 550;
 }
 
 .channels a:hover, .actions a:hover {
-  color: #fff;
+  color: var(--studio-red);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -66,9 +57,9 @@
   min-width: 0;
   grid-template-rows: auto 1fr;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--paper-soft);
+  border: 0;
+  border-radius: 10px;
+  background: var(--wash);
 }
 
 .cover {
@@ -123,22 +114,22 @@
   margin: 0;
   color: var(--ink);
   font-size: clamp(1.18rem, 2vw, 1.55rem);
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.55;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
 
 .actions .primary {
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
   padding-inline: 12px;
-  background: #f7f4f5;
-  color: #161214;
+  background: var(--ink);
+  color: white;
 }
 
 .actions .primary:hover {
-  background: #ffd2db;
-  color: #161214;
+  background: var(--studio-red);
+  color: white;
 }
 
 .empty {

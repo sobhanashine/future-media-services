@@ -11,10 +11,10 @@ export function notFoundResponse(locale: InternationalLocale, method: string) {
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
     <title>${t.title} | Future Media Services</title>
     <style>
-      *{box-sizing:border-box}body{margin:0;background:#0b0a0c;color:#fafafa;font:1rem/1.6 system-ui,sans-serif}
+      *{box-sizing:border-box}body{margin:0;background:#fcfbf8;color:#1b1b19;font:1rem/1.6 system-ui,sans-serif}
       main{min-height:100svh;max-width:40rem;margin:auto;padding:2rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-      small{color:#ff8599}h1{font-size:clamp(2rem,7vw,4rem);line-height:1.1;margin:.5rem 0}p{color:#cec7cb}
-      nav{display:flex;flex-wrap:wrap;gap:1.25rem}a{color:#fff;padding:.6rem 0;text-underline-offset:.3em}
+      small{color:#cc1934}h1{font-size:clamp(2rem,7vw,4rem);line-height:1.1;margin:.5rem 0}p{color:#4c4b47}
+      nav{display:flex;flex-wrap:wrap;gap:1.25rem}a{color:#cc1934;padding:.6rem 0;text-underline-offset:.3em}
     </style></head><body><main><small>Future Media Services · 404</small>
     <h1>${t.title}</h1><p>${t.detail}</p><nav><a href="/${locale}">${t.home}</a><a href="/${locale}/work">${t.work}</a></nav>
     </main></body></html>`;

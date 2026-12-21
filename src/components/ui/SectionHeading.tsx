@@ -8,7 +8,7 @@ export function SectionHeading({
   body?: string;
 }) {
   return (
-    <header className="section-heading" data-reveal>
+    <header className="section-heading">
       <p className="eyebrow">{eyebrow}</p>
       <div>
         <h2>{title}</h2>

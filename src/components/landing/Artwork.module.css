@@ -6,10 +6,10 @@
   container-type: inline-size;
 }
 .siteStudy {
-  background: radial-gradient(ellipse at 25% 0%, #3d5c70, #142c3b 75%);
+  background: #c9d5de;
 }
 .siteStudy[data-brand="simone-food"] {
-  background: linear-gradient(140deg, #f3dd9b, #d6a323 72%);
+  background: #e7d8af;
 }
 .desktop {
   position: absolute;
@@ -48,7 +48,7 @@
 .profile img.profileMark { position: absolute; top: 11%; left: 7%; width: 10%; height: auto; }
 .profile img.profilePrint { position: absolute; right: -10%; top: 13%; width: 55%; height: 100%; border: 1.1cqw solid #fff9e8; transform: rotate(11deg); box-shadow: 0 2cqw 3cqw #45361740; }
 .schedule { padding: 6% 6% 7%; background: #dedcd5; color: #2a2626; }
-.planHeading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 4%; border-bottom: 1px solid #87817c; font-size: clamp(12px, 4.6cqw, 23px); font-weight: 650; }
+.planHeading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 4%; border-bottom: 1px solid #87817c; font-size: clamp(12px, 4.6cqw, 23px); font-weight: 600; }
 .planHeading em { font: 750 5.2cqw/1 var(--font-app); color: #d90a2c; letter-spacing: -.07em; }
 .week { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); height: 67%; }
 .week > span { display: flex; flex-direction: column; justify-content: space-between; padding: 8% 6%; border-inline-end: 1px solid #b8b3ab; }
@@ -56,7 +56,7 @@
 .week small { font-size: 3.2cqw; }
 .week b { display: block; border-top: 2px solid #ca1c3b; padding-block-start: 1cqw; font-size: 3.5cqw; line-height: 1.45; }
 .week > span:nth-child(even) b { border-color: #383535; }
-.prints { background: linear-gradient(140deg, #5f594b, #a69a7f 60%, #625c50); }
+.prints { background: #e1d7c6; }
 .prints > span { position: absolute; top: 13%; left: 3%; width: 38%; aspect-ratio: .8; border: 1px solid #ffffff36; box-shadow: 0 1cqw 4cqw #0006; transform: rotate(-10deg); }
 .prints > span:nth-child(2) { z-index: 1; top: 5%; left: 32%; transform: rotate(2deg); }
 .prints > span:nth-child(3) { top: 18%; left: 62%; transform: rotate(12deg); }

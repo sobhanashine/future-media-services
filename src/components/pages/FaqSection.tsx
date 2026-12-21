@@ -8,9 +8,9 @@ export function FaqSection({ locale, limit }: { locale: Locale; limit?: number }
   const items = limit ? faq.items.slice(0, limit) : faq.items;
   return (
     <section className={s.questions} aria-labelledby="faq-title">
-      <h2 id="faq-title" data-reveal>{faq.title}</h2>
+      <h2 id="faq-title">{faq.title}</h2>
       {items.map((item, index) => (
-        <details key={item.question} open={index === 0} data-reveal>
+        <details key={item.question} open={index === 0}>
           <summary>{item.question}<i aria-hidden="true"/></summary><p>{item.answer}</p>
         </details>
       ))}

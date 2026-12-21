@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { persianBlogPosts, type BlogPost } from "@/content/blog";
 import { formatNumber, localePath } from "@/content/site";
-import { contactHref } from "@/lib/contact";
+import { phoneHref } from "@/lib/contact";
 import { articleDate, BlogVisual } from "./BlogCard";
 import s from "./StudioJournal.module.css";
 
@@ -11,7 +11,7 @@ export function PersianBlogPostPage({ post }: { post: BlogPost }) {
   return (
     <article className={s.journal}>
       <header className={`container-shell ${s.articleHero}`}>
-        <div className={s.articleHead} data-hero-reveal>
+        <div className={s.articleHead}>
           <Link className={s.back} href="/blog"><ArrowIcon direction="left" />بازگشت به بلاگ</Link>
           <p className={s.label}>{post.category}</p>
           <h1>{post.title}</h1><p className={s.excerpt}>{post.excerpt}</p>
@@ -21,7 +21,7 @@ export function PersianBlogPostPage({ post }: { post: BlogPost }) {
             <span>{formatNumber(post.readingTime,"fa")} دقیقه مطالعه</span>
           </div>
         </div>
-        <div className={s.articleCover} data-fms-reveal="media"><BlogVisual post={post}/></div>
+        <div className={s.articleCover}><BlogVisual post={post}/></div>
       </header>
       <div className={`container-shell ${s.readingLayout}`}>
         <nav className={s.outline} aria-label="فهرست این نوشته">
@@ -35,7 +35,7 @@ export function PersianBlogPostPage({ post }: { post: BlogPost }) {
         <div className={s.prose}>
           {post.sections.map((section,index) => (
             <section id={`section-${index+1}`} key={section.heading}>
-              <h2 data-reveal>{section.heading}</h2>
+              <h2>{section.heading}</h2>
               {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
               {section.links?.map(link => <p key={link.href}><Link href={link.href}>{link.label}</Link></p>)}
               {section.bullets && <ul>{section.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>}
@@ -48,22 +48,22 @@ export function PersianBlogPostPage({ post }: { post: BlogPost }) {
             </section>
           ))}
           <section className={s.articleFaq} id="article-faq">
-            <h2 data-reveal>پرسش‌های متداول</h2>
+            <h2>پرسش‌های متداول</h2>
             {post.faq.map(item => <details key={item.question}><summary>{item.question}<i aria-hidden="true"/></summary><p>{item.answer}</p></details>)}
           </section>
           <section className={s.sources} aria-labelledby="blog-sources-title">
-            <h2 id="blog-sources-title" data-reveal>منابع و مطالعه بیشتر</h2>
+            <h2 id="blog-sources-title">منابع و مطالعه بیشتر</h2>
             <ul>{post.sources.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noreferrer">{source.label}<ArrowIcon /></a></li>)}</ul>
           </section>
         </div>
         <aside className={s.readNext}>
-          <div className={s.nextCard} data-reveal>
+          <div className={s.nextCard}>
             <p className={s.label}>قدم بعدی</p>
             <h2>می‌خواهید این موضوع را برای پروژه خودتان بررسی کنید؟</h2>
             <p>در یک تماس کوتاه، هدف سایت، محتوای موجود و مسیر مناسب اجرا را مشخص می‌کنیم.</p>
-            <Link className="button" href={contactHref("fa")}>مشاوره تلفنی<ArrowIcon /></Link>
+            <Link className="button" href={phoneHref}>مشاوره تلفنی<ArrowIcon /></Link>
           </div>
-          <div className={s.moreReads} data-reveal>
+          <div className={s.moreReads}>
             {post.relatedServicePath && <Link className={s.cardLink} href={localePath("fa", post.relatedServicePath)}>مشاهده خدمت مرتبط<ArrowIcon /></Link>}
             {relatedPosts.length > 0 && <>
               <h2>مقاله‌های مرتبط</h2>

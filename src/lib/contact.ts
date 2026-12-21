@@ -1,11 +1,14 @@
 import { localePath, type Locale } from "../content/locales";
 
 export const phoneHref = "tel:+989116004866";
-export const phoneDisplay = "0911 600 4866";
 export const contactLabel = { fa: "تماس تلفنی", en: "Email us", it: "Scrivici" } as const;
 
 export function contactHref(locale: Locale) {
   return localePath(locale, locale === "fa" ? "/contact#phone" : "/contact#message");
+}
+
+export function directContactHref(locale: Locale) {
+  return locale === "fa" ? phoneHref : contactHref(locale);
 }
 
 export type ContactStatus = "sent" | "invalid" | "busy" | "unavailable";

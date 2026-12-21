@@ -13,7 +13,7 @@ import ofoqModel from "./art/ofoq-engineering.webp";
 import booking from "./art/ermetes-booking.webp";
 import art from "./Artwork.module.css";
 
-const cardSize = "(min-width: 1000px) 27vw, (min-width: 680px) 42vw, 84vw";
+const cardSize = "(min-width: 810px) 40vw, 80vw";
 const weeklyPlan = {
   fa: [["شنبه", "ریلز آموزشی"], ["دوشنبه", "پست ورقه‌ای"], ["چهارشنبه", "ریلز آموزشی"], ["جمعه", "نمونه‌کار"]],
   it: [["Sabato", "Reel didattico"], ["Lunedì", "Carosello"], ["Mercoledì", "Reel di design"], ["Venerdì", "Un progetto"]],
@@ -22,7 +22,7 @@ const weeklyPlan = {
 
 function CampaignPrints() {
   return <span className={art.prints} aria-hidden="true">{[smile, poster, chess].map(image =>
-    <span key={image.src}><Image src={image} alt="" fill sizes="(min-width: 1000px) 10vw, 28vw"/></span>
+    <span key={image.src}><Image src={image} alt="" fill sizes="(min-width: 810px) 21vw, 35vw"/></span>
   )}</span>;
 }
 
@@ -31,7 +31,7 @@ export function FmsServiceArt({ index, locale }: { index: number; locale: Locale
     const slug = index === 0 ? "ofoq" : "simone-food";
     return <span className={art.siteStudy} data-brand={slug} aria-hidden="true">
       <span className={art.desktop}><Image src={`/projects/${slug}-desktop.webp`} width={1440} height={900} sizes={cardSize} alt="" /></span>
-      <span className={art.phone}><Image src={`/projects/${slug}-mobile.webp`} width={390} height={844} sizes="(min-width: 1000px) 6vw, 20vw" alt=""/></span>
+      <span className={art.phone}><Image src={`/projects/${slug}-mobile.webp`} width={390} height={844} sizes="(min-width: 810px) 12vw, 24vw" alt=""/></span>
     </span>;
   }
   if (index === 2) return <span className={art.profile} aria-hidden="true" dir="ltr">

@@ -12,6 +12,13 @@ export function ContactForm({ locale, showRedirectStatus = false }: { locale: In
   const [status, setStatus] = useState<ContactStatus | "sending" | null>(null);
   const [invalid, setInvalid] = useState<"email" | "message" | null>(null);
   const submitting = useRef(false);
+  const fieldErrors = locale === "it" ? {
+    email: "Inserisci un indirizzo email completo, incluso il dominio.",
+    message: "Descrivi brevemente il tuo progetto.",
+  } : {
+    email: "Enter a complete email address, including the domain.",
+    message: "Tell us a little about your project.",
+  };
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -62,7 +69,7 @@ export function ContactForm({ locale, showRedirectStatus = false }: { locale: In
       maxLength={maxMessageLength} readOnly={status === "sending"} aria-invalid={invalid === "message" || undefined} aria-describedby="message-status" />
     <p className={s.consent}>{t.consent} <Link href={localePath(locale, "/privacy")}>{t.privacy}</Link></p>
     <button type="submit" disabled={status === "sending"}>{status === "sending" ? t.sending : t.submit}</button>
-    <p id="message-status" className={s.status} role="status" data-state={status}>{status && status !== "sending" ? t[status] : ""}</p>
+    <p id="message-status" className={s.status} role="status" data-state={status}>{invalid ? fieldErrors[invalid] : status && status !== "sending" ? t[status] : ""}</p>
     {showRedirectStatus && (["sent", "invalid", "busy", "unavailable"] as const).map(key => (
       <p key={key} id={"message-" + key} className={s.redirect} data-state={key}>{t[key]}</p>
     ))}

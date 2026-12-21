@@ -84,7 +84,7 @@ export const organizationJsonLd = {
   "@id": `${siteUrl}/#organization`,
   name: "Future Media Services",
   url: siteUrl,
-  description: "Future Media Services designs and develops custom websites and manages Instagram content for brands and businesses.",
+  description: "Future Media Services designs and develops custom websites, manages Instagram content and provides smart customer support for brands and businesses.",
   sameAs: [
     "https://www.instagram.com/future.m.services/",
     videoChannels.youtube.url,

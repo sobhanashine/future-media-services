@@ -1,7 +1,7 @@
 import Image from "next/image";
-import brandMark from "@/app/brand-mark.webp";
+import brandMark from "@/components/landing/art/studio-symbol.webp";
 
-export function BrandIdentity({ descriptor = false }: { descriptor?: boolean }) {
+export function BrandIdentity() {
   return (
     <>
       <span className="brand-symbol" aria-hidden="true">
@@ -13,7 +13,6 @@ export function BrandIdentity({ descriptor = false }: { descriptor?: boolean }) 
         />
       </span>
       <span className="brand-wordmark">FMS</span>
-      {descriptor && <small>Future Media Services</small>}
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { IllustratedBanner } from "@/components/landing/ServiceOverview";
 import Link from "next/link";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
@@ -54,12 +55,13 @@ export function InternationalJournal({ locale }: { locale: InternationalLocale }
         "@type": "ListItem", position: index + 1, url: new URL(url(slug), siteUrl).href, name: guideEditions[slug][locale].title,
       })) },
     }} />
+    <IllustratedBanner locale={locale} title={t.title} category={t.label} subject="journal" />
     <div className={`container-shell ${s.archiveHero}`}>
-      <header className={s.masthead} data-hero-reveal>
-        <p className={s.label}>{t.label}</p><h1>{t.title}</h1><p>{t.intro}</p>
+      <header className={s.masthead}>
+        <p>{t.intro}</p>
         <a className={s.textAction} href="#guides">{t.all}<ArrowIcon direction="down" /></a>
       </header>
-      <article className={s.feature} data-hero-reveal>
+      <article className={s.feature}>
         {post && <BlogVisual post={post} />}
         <div className={s.featureText}><p className={s.label}>{t.featured}</p>
           <h2><Link href={url(featured)}>{featureCopy.title}</Link></h2><p>{featureCopy.intro}</p>
@@ -69,10 +71,10 @@ export function InternationalJournal({ locale }: { locale: InternationalLocale }
     </div>
     <section id="guides" className={`container-shell ${s.archive}`} aria-label={t.all}>
       {t.categories.map((category, index) => <section key={category} className={s.category}>
-        <h2 data-reveal>{category}</h2>
+        <h2>{category}</h2>
         <div className={s.cardGrid}>{guideSlugs.filter(slug => slug !== featured && serviceIndex(slug) === index).map(slug => {
           const guide = guideEditions[slug][locale];
-          return <article key={slug} className={s.card} data-reveal>
+          return <article key={slug} className={s.card}>
             <h3><Link href={url(slug)}>{guide.title}</Link></h3><p>{guide.intro}</p>
             <Link className={s.cardLink} href={url(slug)} aria-label={t.read + " — " + guide.title}>{t.read}<ArrowIcon /></Link>
           </article>;
@@ -97,12 +99,12 @@ export function InternationalGuidePage({ locale, slug }: { locale: International
       author: { "@id": siteUrl + "/#organization" }, publisher: { "@id": siteUrl + "/#organization" },
     }} />
     <header className={`container-shell ${s.articleHero}`}>
-      <div className={s.articleHead} data-hero-reveal>
+      <div className={s.articleHead}>
         <Link className={s.back} href={localePath(locale, "/blog")}><ArrowIcon direction="left" />{t.back}</Link>
         <p className={s.label}>{t.categories[category]}</p><h1>{title}</h1><p className={s.excerpt}>{intro}</p>
         <div className={s.byline}>Future Media Services</div>
       </div>
-      {post && <div className={s.articleCover} data-fms-reveal="media"><BlogVisual post={post} /></div>}
+      {post && <div className={s.articleCover}><BlogVisual post={post} /></div>}
     </header>
     <div className={`container-shell ${s.readingLayout}`}>
       <nav className={s.outline} aria-label={t.contents}><details><summary>{t.contents}<i aria-hidden="true" /></summary>
@@ -116,7 +118,7 @@ export function InternationalGuidePage({ locale, slug }: { locale: International
         </section>
       </div>
       <aside className={s.readNext}>
-        <div className={s.nextCard} data-reveal><p className={s.label}>{t.next}</p><h2>{t.discuss}</h2>
+        <div className={s.nextCard}><p className={s.label}>{t.next}</p><h2>{t.discuss}</h2>
           <Link className="button" href={contactHref(locale)}>{contactLabel[locale]}<ArrowIcon /></Link>
         </div>
         <div className={s.moreReads}>

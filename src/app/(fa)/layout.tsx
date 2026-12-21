@@ -1,6 +1,6 @@
 import "../globals.css";
 import "../studio.css";
-import { studioLight, yekanBakh } from "../fonts/studio";
+import { studioFontVariables } from "../fonts/studio";
 import { SiteFrame } from "@/components/layout/SiteFrame";
 import { persianSeoMetadata } from "@/content/seo";
 import { createMetadata } from "@/lib/metadata";
@@ -13,7 +13,7 @@ export const metadata = createMetadata(
 
 export default function PersianRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fa" dir="rtl" className={`${yekanBakh.variable} ${studioLight.variable}`}>
+    <html lang="fa" dir="rtl" className={studioFontVariables}>
       <body className="font-fa studio-site"><SiteFrame locale="fa">{children}</SiteFrame></body>
     </html>
   );

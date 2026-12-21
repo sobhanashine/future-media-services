@@ -13,7 +13,7 @@ export function ServiceLink({
   children: React.ReactNode;
 }) {
   return (
-    <Link href={localePath(locale, `/services/${service.slug}`)} className={className} data-reveal>
+    <Link href={localePath(locale, `/services/${service.slug}`)} className={className}>
       {children}
     </Link>
   );

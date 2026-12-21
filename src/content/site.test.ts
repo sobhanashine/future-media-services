@@ -18,7 +18,7 @@ describe("localised content model", () => {
       const italian = findService("it", slug)!;
       expect(italian.plans?.map(plan => [plan.monthlyToman, plan.featured, plan.features.length]))
         .toEqual(original.plans?.map(plan => [plan.monthlyToman, plan.featured, plan.features.length]));
-      expect(italian.heroImage.src).toBe(original.heroImage.src);
+      expect(italian.heroImage?.src).toBe(original.heroImage?.src);
       expect(italian.workflow).toHaveLength(original.workflow.length);
       expect(italian.sharedPlanFeatures?.length).toBe(original.sharedPlanFeatures?.length);
     }
@@ -30,16 +30,37 @@ describe("localised content model", () => {
     }
   });
 
-  it("keeps service hero assets aligned with localized descriptions", () => {
-    for (const slug of serviceSlugs) {
+  it("keeps service photos aligned with localized descriptions", () => {
+    for (const slug of ["web-development", "instagram-management"]) {
       const faService = findService("fa", slug);
       const enService = findService("en", slug);
 
-      expect(faService?.heroImage.src).toBe(enService?.heroImage.src);
-      expect(faService?.heroImage.src).toMatch(/^\/images\/services\/.+\.webp$/);
-      expect(faService?.heroImage.alt).toBeTruthy();
-      expect(enService?.heroImage.alt).toBeTruthy();
+      expect(faService?.heroImage?.src).toBe(enService?.heroImage?.src);
+      expect(faService?.heroImage?.src).toMatch(/^\/images\/services\/.+\.webp$/);
+      expect(faService?.heroImage?.alt).toBeTruthy();
+      expect(enService?.heroImage?.alt).toBeTruthy();
     }
+  });
+
+  it("keeps support quotas and monthly prices independent of Instagram promotions", () => {
+    for (const locale of locales) {
+      const service = findService(locale, "smart-support")!;
+      const plans = getServicePricingPlans(service, locale, true)!;
+      expect(plans).toEqual(service.plans);
+      expect(plans.map(plan => plan.monthlyToman)).toEqual([0, 3_000_000, 5_500_000, undefined]);
+      expect(plans.map(plan => plan.threeMonthToman)).toEqual([undefined, 7_800_000, 12_300_000, undefined]);
+      expect(plans.map(plan => plan.priceOnRequest)).toEqual([false, false, false, true]);
+      expect(plans[3].unit).toBe("");
+      expect(plans.map(plan => plan.featured)).toEqual([false, false, false, true]);
+    }
+    const fa = findService("fa", "smart-support")!.plans!;
+    expect(fa.map(plan => plan.name)).toEqual(["آزمایشی", "پایه", "رشد", "حرفه‌ای"]);
+    expect(fa.map(plan => plan.price)).toEqual(["رایگان", "۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
+    expect(fa.map(plan => plan.features[0].split(" ")[0])).toEqual(["۱۰۰", "۵۰۰", "۲٬۰۰۰", "۵٬۰۰۰"]);
+    expect(fa[0].features[2]).toContain("۳ روز");
+    expect(fa[1].features[3]).toContain("۱ جایگاه");
+    expect(fa[2].features[3]).toContain("۲ همکار");
+    expect(fa[3].features[3]).toContain("۵ همکار");
   });
 
   it("keeps three website plans aligned across locales", () => {

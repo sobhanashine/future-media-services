@@ -1,9 +1,10 @@
+import { IllustratedBanner, Workflow } from "@/components/landing/ServiceOverview";
 import { interfaceCopy } from "@/content/interface";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { copy, localePath, type Locale } from "@/content/site";
-import { contactHref, contactLabel } from "@/lib/contact";
+import { directContactHref, contactLabel } from "@/lib/contact";
 import symbol from "@/components/landing/art/studio-symbol.webp";
 import webPhoto from "@/components/landing/art/studio-reel.webp";
 import campaign from "@/components/landing/art/simone-chess.webp";
@@ -13,14 +14,13 @@ export function AboutPage({ locale }: { locale: Locale }) {
   const { about, nav } = copy[locale];
   return (
     <div className={s.page}>
+      <IllustratedBanner locale={locale} subject="team" title={about.title} category={about.eyebrow} />
       <header className={`container-shell ${s.aboutHeader}`}>
-        <div className={s.lead} data-hero-reveal>
-          <p className={s.label}>{about.eyebrow}</p>
-          <h1>{about.title}</h1>
+        <div className={s.lead}>
           <p className={s.dek}>{about.intro}</p>
-          <Link className="button" href={contactHref(locale)}>{contactLabel[locale]}<ArrowIcon /></Link>
+          <Link className="button" href={directContactHref(locale)}>{contactLabel[locale]}<ArrowIcon /></Link>
         </div>
-        <figure className={s.studioPrint} data-hero-reveal>
+        <figure className={s.studioPrint}>
           <div className={s.studioBoard} aria-hidden="true">
             <div className={s.identitySheet} dir="ltr"><Image src={symbol} alt="" sizes="120px" /><b>Future Media<br/>Services.</b></div>
             <div className={s.webSheet}><Image src={webPhoto} alt="" fill sizes="(min-width: 850px) 23vw, 46vw" /></div>
@@ -32,16 +32,13 @@ export function AboutPage({ locale }: { locale: Locale }) {
           </figcaption>
         </figure>
       </header>
-      <section className={`container-shell ${s.statement}`} data-reveal>
+      <section className={`container-shell ${s.statement}`}>
         <blockquote>{about.statement}</blockquote>
       </section>
-      <section className={`container-shell ${s.callGuide}`} id="process" data-reveal>
-        <div><p className={s.label}>{copy[locale].sections.processEyebrow}</p><h2>{copy[locale].sections.processTitle}</h2></div>
-        <div><ol className={s.processList}>{copy[locale].process.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol></div>
-      </section>
+      <Workflow locale={locale} />
       <section className={`container-shell ${s.values}`}>
         {about.values.map(value => (
-          <article key={value.title} data-reveal><h2>{value.title}</h2><p>{value.body}</p></article>
+          <article key={value.title}><h2>{value.title}</h2><p>{value.body}</p></article>
         ))}
       </section>
     </div>

@@ -1,6 +1,6 @@
 # Future Media Services
 
-> Future Media Services (FMS) is a digital agency that designs and develops custom websites and manages Instagram content for brands and businesses. Its website is available in Persian, English and Italian at https://futuremservices.ir.
+> Future Media Services (FMS) is a digital agency that designs and develops custom websites, manages Instagram content and provides smart customer support across platforms. Its website is available in Persian, English and Italian at https://futuremservices.ir.
 
 ## Official pages
 
@@ -13,7 +13,7 @@
 - [Italian plans and pricing](https://futuremservices.ir/it/pricing)
 - [Italian portfolio](https://futuremservices.ir/it/work)
 - [Italian email contact](https://futuremservices.ir/it/contact)
-- [Persian services](https://futuremservices.ir/services): Website design/development and Instagram content management
+- [Persian services](https://futuremservices.ir/services): Website design/development, Instagram content management and smart support
 - [Persian blog](https://futuremservices.ir/blog): Persian guides about website design, SEO and content
 - [Persian blog: a monthly Instagram management report sample for comparing proposals](https://futuremservices.ir/blog/instagram-management-monthly-report)
 - [Persian blog: planning and testing online store shipping rules](https://futuremservices.ir/blog/online-store-shipping-rules-checklist)
@@ -43,7 +43,7 @@
 - [Persian blog: Next.js technical SEO pre-launch checklist](https://futuremservices.ir/blog/nextjs-technical-seo-pre-launch-checklist)
 - [Persian blog: corporate website handover checklist](https://futuremservices.ir/blog/corporate-website-handover-checklist)
 - [Persian blog: Instagram content calendar guide](https://futuremservices.ir/blog/instagram-content-calendar-guide)
-- [English services](https://futuremservices.ir/en/services): Website design/development and Instagram content management
+- [English services](https://futuremservices.ir/en/services): Website design/development, Instagram content management and smart support
 - [Persian work](https://futuremservices.ir/work): Verified portfolio records and live project links
 - [English work](https://futuremservices.ir/en/work): Verified portfolio records and live project links
 - [FAQs](https://futuremservices.ir/faq): Persian project, timing, payment and service answers
@@ -69,11 +69,20 @@ FMS provides content calendars, post and story design, reel production, page vis
 - [ادمینی اینستاگرام و مدیریت محتوا](https://futuremservices.ir/services/instagram-management): Monthly content planning, production, publishing and reporting.
 - [Instagram service details in English](https://futuremservices.ir/en/services/instagram-management)
 
+### Smart customer support across platforms
+
+FMS sets up AI-assisted customer support using a business knowledge base. Team members can follow up on conversations, including Instagram messages and comments.
+
+- [پشتیبانی هوشمند در تمامی پلتفرم‌ها](https://futuremservices.ir/services/smart-support)
+- [Smart support in English](https://futuremservices.ir/en/services/smart-support)
+- [Assistenza intelligente in italiano](https://futuremservices.ir/it/services/smart-support)
+
 ## Pricing summary
 
 - Website: Personal 45 million toman starting scope, Corporate 85 million toman starting scope, Commerce 165 million toman starting scope.
 - Instagram management: Bronze 11.9 million, Silver 16.4 million and Gold 23.8 million toman per month. The plans include 8, 12 and 16 posts and 30–52, 60–80 and 120 stories respectively. Separate commissions include a 7.5-million-toman three-month audience campaign, posts/reels from 800,000 toman, and photo or motion stories. See the official pricing sheets and Instagram service calculator for individual and monthly unit rates.
 - 2026 Yalda Night promotional period: 18–22 December, inclusive, Iran time. 3.3 million toman off each Instagram management plan (Bronze 8.6 million, Silver 13.1 million, Gold 20.5 million toman). See the service page for the currently applicable pricing.
+- Smart support plans include a free trial with 100 monthly AI replies, Basic at 3 million toman for one month or 7.8 million toman in total for three months (500 AI replies per month), and Growth at 5.5 million toman for one month or 12.3 million toman in total for three months (2,000 AI replies per month). Professional includes 5,000 AI replies per month and requires contacting FMS for pricing. Paid plans include unlimited smart Instagram DMs, with one, three or six team seats respectively. All plans include unlimited human replies. See the [smart support plans](https://futuremservices.ir/services/smart-support#service-pricing-title) for trial conditions and team access.
 - Installment payment is available for website plans by arrangement by email.
 - Domain, hosting, paid services and out-of-scope features are estimated separately.
 
