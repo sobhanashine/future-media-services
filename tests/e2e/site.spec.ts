@@ -189,7 +189,7 @@ test("featured work has a horizontal swipe rail on phones and tablets in each lo
     await page.goto(prefix || "/");
     const cards = page.locator("#work article[data-project]");
     const rail = cards.first().locator("..");
-    for (const width of [390, 768]) {
+    for (const width of [320, 390, 768, 1120]) {
       await page.setViewportSize({ width, height: 844 });
       await expect(rail).toHaveCSS("scroll-snap-type", "x mandatory");
       expect(await rail.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true);
@@ -197,10 +197,53 @@ test("featured work has a horizontal swipe rail on phones and tablets in each lo
       await expect.poll(() => rail.evaluate(element => Math.abs(element.scrollLeft))).toBeGreaterThan(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     }
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await expect(rail).toHaveCSS("scroll-snap-type", "none");
-    expect(await rail.evaluate(element => element.scrollWidth)).toBe(await rail.evaluate(element => element.clientWidth));
+    for (const width of [1121, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(rail).toHaveCSS("scroll-snap-type", "none");
+      expect(await rail.evaluate(element => element.scrollWidth)).toBe(await rail.evaluate(element => element.clientWidth));
+    }
   }
+});
+
+test("featured websites use real laptop and mobile screenshots with interruptible motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  for (const prefix of ["", "/en", "/it"]) {
+    await page.goto(prefix || "/");
+    const cards = page.locator("#work article[data-project]");
+    await expect(cards).toHaveCount(3);
+    for (const slug of ["ofoq", "simone-food", "ermetes"]) {
+      const card = page.locator(`#work article[data-project="${slug}"]`);
+      await card.scrollIntoViewIfNeeded();
+      for (const device of ["desktop", "mobile"]) {
+        const image = card.locator(`[data-work-device="${device}"] img`);
+        await expect(image).toBeVisible();
+        await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+        expect(decodeURIComponent(await image.getAttribute("src") ?? "")).toContain(`/projects/${slug}-${device}.webp`);
+      }
+    }
+    const first = cards.first();
+    await first.scrollIntoViewIfNeeded();
+    await page.mouse.move(0, 0);
+    const laptop = first.locator('[data-work-device="desktop"]');
+    const phone = first.locator('[data-work-device="mobile"]');
+    const restingLaptop = await laptop.evaluate(element => getComputedStyle(element).transform);
+    const restingPhone = await phone.evaluate(element => getComputedStyle(element).transform);
+    await first.hover();
+    await expect.poll(() => laptop.evaluate(element => getComputedStyle(element).transform)).not.toBe(restingLaptop);
+    await expect.poll(() => phone.evaluate(element => getComputedStyle(element).transform)).not.toBe(restingPhone);
+    await page.mouse.move(0, 0);
+    await expect.poll(() => laptop.evaluate(element => getComputedStyle(element).transform)).toBe(restingLaptop);
+    await expect.poll(() => phone.evaluate(element => getComputedStyle(element).transform)).toBe(restingPhone);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const card = page.locator("#work article[data-project]").first();
+  await card.scrollIntoViewIfNeeded();
+  const device = card.locator('[data-work-device="mobile"]');
+  const restingTransform = await device.evaluate(element => getComputedStyle(element).transform);
+  await card.hover();
+  await expect(device).toHaveCSS("transform", restingTransform);
+  expect(await card.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
 });
 
 test("website service exposes three plans and links to email enquiries", async ({ page }) => {
