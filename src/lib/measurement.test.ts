@@ -38,6 +38,11 @@ describe("FMS consent and acquisition", () => {
     choose("allow");
     watchPage()?.();
     const leave = watchPage();
+    expect(data().slice(0, 4).map(row => row[0])).toEqual(["consent", "set", "js", "config"]);
+    expect(data()[1][1]).toMatchObject({
+      send_page_view: false, page_location: "https://futuremservices.ir/pricing",
+      page_referrer: "https://www.google.com/", allow_google_signals: false,
+    });
     expect(data().find(row => row[0] === "config")).toEqual(["config", measurementId, expect.objectContaining({
       send_page_view: false, campaign_source: "google", campaign_medium: "cpc", page_location: "https://futuremservices.ir/pricing", page_referrer: "https://www.google.com/",
     })]);

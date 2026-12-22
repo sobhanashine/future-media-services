@@ -148,11 +148,15 @@ export function watchPage() {
     lastReferrer = referrer();
     tag("consent", loaded ? "update" : "default", { ...adsOff, analytics_storage: "granted" });
     if (!loaded) {
-      tag("js", new Date());
-      tag("config", measurementId, {
+      // The web stream can start on the js command, before config is processed.
+      // Set privacy and page defaults first, then send just the explicit page view.
+      const defaults = {
         send_page_view: false, page_location: page, page_referrer: lastReferrer, ...campaign(),
         allow_google_signals: false, allow_ad_personalization_signals: false,
-      });
+      };
+      tag("set", { ...defaults });
+      tag("js", new Date());
+      tag("config", measurementId, defaults);
       const script = document.createElement("script");
       script.async = true;
       script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
@@ -164,6 +168,7 @@ export function watchPage() {
   if (page !== currentPage) {
     if (currentPage) lastReferrer = currentPage;
     currentPage = page;
+    tag("set", { page_location: currentPage, page_referrer: lastReferrer });
     emit("page_view", document.querySelector("[data-service]") ?? undefined);
   }
   document.addEventListener("click", onClick, true);
