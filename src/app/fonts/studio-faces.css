@@ -1,0 +1,47 @@
+@font-face {
+  font-family: "Ravi";
+  src: url("/fonts/studio/Ravi-Regular.439e39ea1a.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ravi";
+  src: url("/fonts/studio/Ravi-Medium.8d70fd3282.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ravi";
+  src: url("/fonts/studio/Ravi-SemiBold.ec270817c2.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ravi";
+  src: url("/fonts/studio/Ravi-Bold.3a2d21c233.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ravi";
+  src: url("/fonts/studio/Ravi-ExtraBold.f0d3913d9e.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/studio/DM-Sans-Latin.9fea608a94.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  --font-ravi: "Ravi";
+  --font-studio-latin: "DM Sans";
+}

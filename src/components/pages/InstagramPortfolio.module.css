@@ -215,6 +215,7 @@
   inset: 21px 0 13px;
   overflow: hidden;
 }
+.phoneScreen picture { display: block; }
 
 .phoneImage {
   display: block;

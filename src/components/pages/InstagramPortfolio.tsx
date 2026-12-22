@@ -10,9 +10,11 @@ import {
   type InstagramProfile,
 } from "@/content/instagram-portfolio";
 import { formatNumber, localePath, type Locale } from "@/content/site";
+import previewVariants from "@/content/instagram-preview-variants.json";
 import s from "./InstagramPortfolio.module.css";
 
 export const instagramPortfolioAnchor = "instagram-portfolio";
+const responsivePreviews: Record<string, { src: string; width: number }[]> = previewVariants;
 
 export function PortfolioServiceNav({ locale, current }: {
   locale: Locale;
@@ -46,6 +48,8 @@ function ProfileAvatar({ profile, size }: { profile: InstagramProfile; size: num
 function InstagramProjectCard({ project, locale }: { project: InstagramPortfolioProject; locale: Locale }) {
   const text = instagramPortfolioCopy[locale];
   const name = project.name[locale];
+  const variants = responsivePreviews[project.screenshot.src];
+  const srcSet = variants && [...variants, project.screenshot].map(({ src, width }) => `${src} ${width}w`).join(", ");
 
   return (
     <article className={s.card} data-instagram-project={project.handle} data-reveal="card">
@@ -54,12 +58,17 @@ function InstagramProjectCard({ project, locale }: { project: InstagramPortfolio
           <div className={s.phoneGlass}>
             <span className={s.phoneCamera} aria-hidden="true" />
             <div className={s.phoneScreen}>
-              <Image
-                {...project.screenshot}
-                alt={`${text.previewProfile} ${name}`}
-                className={s.phoneImage}
-                unoptimized
-              />
+              <picture>
+                {srcSet && <source type="image/webp" srcSet={srcSet} sizes="(max-width: 400px) 200px, 240px" />}
+                <Image
+                  {...project.screenshot}
+                  alt={`${text.previewProfile} ${name}`}
+                  className={s.phoneImage}
+                  loading="lazy"
+                  fetchPriority="low"
+                  unoptimized
+                />
+              </picture>
             </div>
             <span className={s.homeIndicator} aria-hidden="true" />
           </div>

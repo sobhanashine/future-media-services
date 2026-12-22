@@ -130,7 +130,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
                     alt={service.heroImage.alt}
                     fill
                     sizes="(max-width: 809px) 90vw, (min-width: 1440px) 640px, 46vw"
-                    loading="eager"
+                    loading="lazy"
                   />
                 </figure>
               </div>}

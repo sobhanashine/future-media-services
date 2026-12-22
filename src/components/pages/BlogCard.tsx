@@ -28,7 +28,7 @@ export function articleDate(value: string) {
 
 export function BlogVisual({ post }: { post: BlogPost }) {
   const cover = articleCovers[post.slug] ?? categoryCovers[post.category] ?? studioReel;
-  return <div className={s.cover} data-screen={typeof cover === "string"} aria-hidden="true"><Image src={cover} fill sizes="(min-width: 900px) 44vw, 92vw" loading="eager" alt="" /></div>;
+  return <div className={s.cover} data-screen={typeof cover === "string"} aria-hidden="true"><Image src={cover} fill sizes="(min-width: 900px) 44vw, 92vw" loading="eager" fetchPriority="high" alt="" /></div>;
 }
 
 export function BlogCard({ post }: { post: BlogPost }) {
@@ -36,9 +36,9 @@ export function BlogCard({ post }: { post: BlogPost }) {
   return (
     <article className={s.card} data-reveal="card">
       <div className={s.cardMeta}><time dateTime={post.publishedAt}>{articleDate(post.publishedAt)}</time><span>{formatNumber(post.readingTime, "fa")} دقیقه مطالعه</span></div>
-      <h3><Link href={url}>{post.title}</Link></h3>
+      <h3><Link href={url} prefetch={false}>{post.title}</Link></h3>
       <p>{post.excerpt}</p>
-      <Link className={s.cardLink} href={url} aria-label={`مطالعه مقاله — ${post.title}`}>مطالعه مقاله<ArrowIcon /></Link>
+      <Link className={s.cardLink} href={url} prefetch={false} aria-label={`مطالعه مقاله — ${post.title}`}>مطالعه مقاله<ArrowIcon /></Link>
     </article>
   );
 }

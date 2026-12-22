@@ -52,6 +52,7 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
             return (
               <Link key={service.slug} data-service={service.slug} className={s.support} data-reveal="card"
                 aria-labelledby="support-preview-title support-preview-action"
+                prefetch={false}
                 href={localePath(locale, "/services/smart-support#service-pricing-title")}>
                 <div className={s.cardHeading}>
                   <span className={s.serviceIcon}><Icon name="support" /></span>
@@ -94,6 +95,7 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
               className={s.card} data-reveal="card"
               data-service={service.slug}
               data-yalda-price={discounted || undefined}
+              prefetch={false}
               href={localePath(locale, `/services/${service.slug}#service-pricing-title`)}
               aria-labelledby={`${titleId} ${actionId}`}
             >

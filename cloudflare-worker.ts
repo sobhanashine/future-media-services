@@ -1,6 +1,7 @@
 import { notFoundResponse } from "./src/lib/not-found-response";
 import type { Locale } from "./src/content/locales";
 import { cloudContact, clearExpiredReceipts, type CallbackBindings } from "./worker/callback";
+import { fetchCachedPublicPage } from "./worker/public-page-cache";
 
 interface AssetsBinding {
   fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
@@ -8,6 +9,7 @@ interface AssetsBinding {
 
 interface CloudflareEnv extends CallbackBindings {
   ASSETS: AssetsBinding;
+  CF_VERSION_METADATA?: { id: string };
 }
 
 interface WorkerExecutionContext {
@@ -190,7 +192,13 @@ const cloudflareWorker = {
     const response = getCanonicalRedirectResponse(request)
       ?? await getStaticAssetResponse(request, env)
       ?? await getPrerenderedResponse(request, env)
-      ?? await runOpenNext(request, env, ctx);
+      ?? await fetchCachedPublicPage(
+        request,
+        env.CF_VERSION_METADATA?.id,
+        (globalThis.caches as (CacheStorage & { default?: Cache }) | undefined)?.default,
+        task => ctx.waitUntil(task),
+        () => runOpenNext(request, env, ctx),
+      );
     const { locale } = getPrerenderRoute(path);
     if (response.status === 404 && locale !== "fa" && !isRscRequest(request) &&
         !path.includes(".") && (request.method === "GET" || request.method === "HEAD")) {

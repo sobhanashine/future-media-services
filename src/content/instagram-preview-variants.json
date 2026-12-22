@@ -1,0 +1,62 @@
+{
+  "/images/instagram-portfolio/ekrami_yadaki-profile.webp": [
+    {
+      "src": "/images/instagram-portfolio/variants/ekrami_yadaki-profile-480.9514c1034b.webp",
+      "width": 480
+    },
+    {
+      "src": "/images/instagram-portfolio/variants/ekrami_yadaki-profile-640.9c2cce61a0.webp",
+      "width": 640
+    }
+  ],
+  "/images/instagram-portfolio/noora.skinhouse-profile.webp": [
+    {
+      "src": "/images/instagram-portfolio/variants/noora.skinhouse-profile-480.0c25b61e15.webp",
+      "width": 480
+    },
+    {
+      "src": "/images/instagram-portfolio/variants/noora.skinhouse-profile-640.8c93f4ff3e.webp",
+      "width": 640
+    }
+  ],
+  "/images/instagram-portfolio/pettopofficial-profile.webp": [
+    {
+      "src": "/images/instagram-portfolio/variants/pettopofficial-profile-480.6482e632f4.webp",
+      "width": 480
+    },
+    {
+      "src": "/images/instagram-portfolio/variants/pettopofficial-profile-640.b16fb9ea2f.webp",
+      "width": 640
+    }
+  ],
+  "/images/instagram-portfolio/pooyanwood-profile.webp": [
+    {
+      "src": "/images/instagram-portfolio/variants/pooyanwood-profile-480.542a6b0d2d.webp",
+      "width": 480
+    },
+    {
+      "src": "/images/instagram-portfolio/variants/pooyanwood-profile-640.893ca42e96.webp",
+      "width": 640
+    }
+  ],
+  "/images/instagram-portfolio/thermowood.sirjan-profile.webp": [
+    {
+      "src": "/images/instagram-portfolio/variants/thermowood.sirjan-profile-480.6feb4eddbb.webp",
+      "width": 480
+    },
+    {
+      "src": "/images/instagram-portfolio/variants/thermowood.sirjan-profile-640.b2a9f1f57e.webp",
+      "width": 640
+    }
+  ],
+  "/images/instagram-portfolio/wood_pelact-profile.webp": [
+    {
+      "src": "/images/instagram-portfolio/variants/wood_pelact-profile-480.2c44c114a1.webp",
+      "width": 480
+    },
+    {
+      "src": "/images/instagram-portfolio/variants/wood_pelact-profile-640.e0cbe6f3cf.webp",
+      "width": 640
+    }
+  ]
+}
