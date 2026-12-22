@@ -624,6 +624,7 @@ test("support service distinguishes reply limits, team sizes and monthly charges
   await expect(page).toHaveURL(/\/services\/smart-support$/);
   await page.locator('a[href="#service-pricing-title"]').click();
   const plans = page.locator('section[aria-labelledby="service-pricing-title"] article');
+  await expect(page.locator('section[aria-labelledby="service-pricing-title"] .pricing-disclaimer')).toHaveCount(0);
   await expect(plans.locator("h3")).toHaveText(["پایه", "رشد", "حرفه‌ای"]);
   await expect(plans.locator("strong bdi")).toHaveText(["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
   await expect(plans.locator("[data-three-month-offer] bdi")).toHaveText(["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰"]);

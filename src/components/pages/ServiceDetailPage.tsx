@@ -104,7 +104,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
               <p>{pricingCopy.body}</p>
             </header>
             <PlanCards locale={locale} slug={service.slug} plans={plans} rates={pricingCopy} heading="h3" />
-            <p className="pricing-disclaimer">{pricingCopy.disclaimer}</p>
+            {pricingCopy.disclaimer && <p className="pricing-disclaimer">{pricingCopy.disclaimer}</p>}
           </section>
         )}
         {!smart && !isInstagramService && <section className={s.scopeNav} aria-label={interfaceCopy[locale].category}>
@@ -202,18 +202,20 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
                 </ul>
               </div>
             )}
-            <p className="pricing-disclaimer">
-              {pricingCopy.disclaimer}
-              {responseScopeGuide && (
-                <>
-                  {" "}برای مشخص کردن ساعت پوشش و مسیر ارجاع پیام‌ها،{" "}
-                  <Link className="text-link" href={`/blog/${responseScopeGuide.slug}`}>
-                    راهنمای تعیین دامنهٔ پاسخ‌گویی دایرکت و کامنت
-                  </Link>{" "}
-                  را بخوانید.
-                </>
-              )}
-            </p>
+            {(pricingCopy.disclaimer || responseScopeGuide) && (
+              <p className="pricing-disclaimer">
+                {pricingCopy.disclaimer}
+                {responseScopeGuide && (
+                  <>
+                    {" "}برای مشخص کردن ساعت پوشش و مسیر ارجاع پیام‌ها،{" "}
+                    <Link className="text-link" href={`/blog/${responseScopeGuide.slug}`}>
+                      راهنمای تعیین دامنهٔ پاسخ‌گویی دایرکت و کامنت
+                    </Link>{" "}
+                    را بخوانید.
+                  </>
+                )}
+              </p>
+            )}
             {locale === "fa" && service.slug === "web-development" && (
               <Link className="text-link" href="/pricing#website-budget">طراحی وب‌سایت با بودجهٔ محدود</Link>
             )}

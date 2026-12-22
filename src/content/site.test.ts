@@ -45,6 +45,7 @@ describe("localised content model", () => {
   it("keeps support quotas and monthly prices independent of Instagram promotions", () => {
     for (const locale of locales) {
       const service = findService(locale, "smart-support")!;
+      expect(service.pricing?.disclaimer).toBeUndefined();
       const plans = getServicePricingPlans(service, locale, true)!;
       expect(plans).toEqual(service.plans);
       expect(plans.map(plan => plan.monthlyToman)).toEqual([3_000_000, 5_500_000, undefined]);
