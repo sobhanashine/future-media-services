@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { localePath, type InternationalLocale } from "@/content/locales";
+import { acceptedForm } from "@/lib/measurement";
 import { contactCopy, type ContactStatus } from "@/lib/contact";
 import { contactEmailAddress, contactMessage, maxEmailLength, maxMessageLength } from "@/lib/contact-fields.mjs";
 import s from "./ContactForm.module.css";
@@ -42,6 +43,7 @@ export function ContactForm({ locale, showRedirectStatus = false }: { locale: In
       });
       const result = await response.json();
       if (response.ok && result.status === "sent") {
+        acceptedForm();
         form.reset();
         setStatus("sent");
       } else {

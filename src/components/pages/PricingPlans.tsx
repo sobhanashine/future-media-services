@@ -18,8 +18,8 @@ export function PricingPlans({
 }) {
   const text = labels ?? copy[locale].pricing;
   const carousel = text.mobileCarousel;
-  const cards = plans.map((plan) => (
-    <article className="pricing-plan" data-featured={plan.featured || undefined} key={plan.name} data-reveal="plan">
+  const cards = plans.map((plan, index) => (
+    <article className="pricing-plan" data-featured={plan.featured || undefined} key={plan.name} data-reveal="plan" data-plan={index + 1}>
       <header>
         {plan.featured && <small className="plan-recommendation">{text.featured}</small>}
         <h3>{plan.name}</h3>

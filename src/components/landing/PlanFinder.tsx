@@ -36,7 +36,7 @@ export function PlanCards({ locale, slug, plans, rates, heading: Heading = "h2" 
         const titleId = `plan-${slug}-${index}`;
         const action = plan.priceOnRequest ? supportOffer.quoteAction : contactLabel[locale];
         return (
-          <article key={plan.name} className={s.plan} data-featured={plan.featured || undefined} aria-labelledby={titleId} data-reveal="plan">
+          <article key={plan.name} className={s.plan} data-featured={plan.featured || undefined} aria-labelledby={titleId} data-reveal="plan" data-plan={index + 1}>
             <div className={s.name}>
               <Heading id={titleId}>{plan.name}</Heading>
               {plan.featured && <span>{rates.featured}</span>}

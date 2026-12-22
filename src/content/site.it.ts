@@ -166,6 +166,7 @@ export const italianCopy: SiteCopy = {
       { title: "Dati ricevuti", body: "La casella di posta di FMS riceve il tuo indirizzo email, il testo del messaggio, la lingua del modulo e l’orario di invio. Per chiederne la cancellazione puoi rispondere alla nostra email o usare il modulo." },
       { title: "Prevenzione degli invii duplicati", body: "Per limitare gli invii ripetuti, le ricevute contengono identificatori crittografici della richiesta e della rete. Scadono dopo 24 ore e vengono eliminate alla pulizia successiva." },
       { title: "Link esterni", body: "Instagram è un servizio indipendente. Quando apri il suo sito si applica la relativa informativa sulla privacy." },
+      { title: "Statistiche facoltative", body: "Con il tuo consenso, Google Analytics usa i cookie per misurare la provenienza delle visite, le pagine e i piani visualizzati, i clic sui contatti e gli invii riusciti. Questi eventi non includono numeri di telefono, email o testo del messaggio. Salviamo la scelta nel browser. Puoi revocarla da Preferenze statistiche a piè di pagina e continuare a usare il sito." },
     ],
   },
   faq: {
