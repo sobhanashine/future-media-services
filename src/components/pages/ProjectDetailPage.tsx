@@ -166,6 +166,12 @@ export function ProjectDetailPage({ project, locale }: { project: Project; local
                 </li>
               ))}
             </ul>
+            {locale === "fa" && project.slug === "paytakhte-ketab" && (
+              <p>
+                برای برآورد هزینهٔ فروشگاهی مشابه، یک دسته از محصولاتتان را مثال بزنید. خریدار کتاب ممکن است با پایه و ناشر جست‌وجو کند. مشتری شما به چه فیلترهایی نیاز دارد؟ مشخص کنید خرید مهمان و پیگیری سفارش هم باید در نسخهٔ اول آماده باشند یا می‌توان آن‌ها را بعداً اضافه کرد.{" "}
+                <Link className="text-link" href="/services/web-development/online-store">مراحل سفارش طراحی فروشگاه آنلاین</Link>
+              </p>
+            )}
             <div className={s.projectActions}>
               <Link href={contactHref(locale)} className="button">
                 {text.enquiry}

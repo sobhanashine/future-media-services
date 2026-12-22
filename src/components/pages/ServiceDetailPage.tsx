@@ -102,6 +102,9 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
             <header className="pricing-section__intro" data-reveal>
               <h2 id="service-pricing-title">{pricingCopy.title}</h2>
               <p>{pricingCopy.body}</p>
+              {locale === "fa" && (
+                <p>برای انتخاب پلن، تعداد پیام‌های ماه گذشته و تعداد اعضای تیم پاسخ‌گویی را مشخص کنید. اگر برای انتشار پست و استوری هم تیم می‌خواهید، <Link className="text-link" href="/services/instagram-management#service-pricing-title">پلن‌های ادمینی اینستاگرام</Link> را جداگانه ببینید.</p>
+              )}
             </header>
             <PlanCards locale={locale} slug={service.slug} plans={plans} rates={pricingCopy} heading="h3" />
             {pricingCopy.disclaimer && <p className="pricing-disclaimer">{pricingCopy.disclaimer}</p>}
@@ -212,12 +215,16 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
                       راهنمای تعیین دامنهٔ پاسخ‌گویی دایرکت و کامنت
                     </Link>{" "}
                     را بخوانید.
+                    {" "}اگر سؤال‌های تکراری دربارهٔ قیمت یا ارسال دارید، <Link className="text-link" href="/services/smart-support">پاسخ‌گویی هوشمند به دایرکت و کامنت</Link> خدمت جداگانه‌ای است.
                   </>
                 )}
               </p>
             )}
             {locale === "fa" && service.slug === "web-development" && (
-              <Link className="text-link" href="/pricing#website-budget">طراحی وب‌سایت با بودجهٔ محدود</Link>
+              <p className="pricing-disclaimer">
+                برای استعلام قیمت طراحی سایت، نوع سایت، صفحات ضروری و یک نمونهٔ مشابه را مشخص کنید. اگر قرار است فروش آنلاین را بعداً اضافه کنید، هزینهٔ شروع را جداگانه بپرسید.{" "}
+                <Link className="text-link" href="/pricing#website-budget">طراحی وب‌سایت با بودجهٔ محدود</Link>
+              </p>
             )}
           </section>
         )}

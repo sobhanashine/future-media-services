@@ -1,0 +1,45 @@
+.settings {
+  color: #edeaed;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  font: inherit;
+  font-size: 14px;
+  min-height: 32px;
+  text-align: start;
+  cursor: pointer;
+}
+.settings:hover { text-decoration: underline; }
+.panel {
+  position: fixed;
+  inset-inline-end: 14px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 110;
+  width: min(390px, calc(100vw - 28px));
+  padding: 16px 18px;
+  border: 1px solid #dcd7d4;
+  border-radius: 20px;
+  color: #242229;
+  background: #fffdfa;
+  box-shadow: 0 6px 26px #241e2924;
+  text-align: start;
+  max-height: 46vh;
+  overflow: auto;
+}
+.panel p { font: inherit; margin: 0; color: #242229; font-size: 14px; line-height: 1.65; }
+.panel p a:any-link, .panel p a:any-link:hover { color: #392f61; text-decoration: underline; text-underline-offset: 3px; }
+.panel div { display: flex; gap: 10px; margin-block-start: 10px; }
+.panel button {
+  flex: 1;
+  background: #f3efeb;
+  border: 1px solid #c9c3c0;
+  border-radius: 12px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  color: #242229;
+  cursor: pointer;
+}
+.panel button:hover, .panel button:focus-visible { background: #e8e2dc; }
+@media print { .panel, .settings { display: none; } }

@@ -498,6 +498,7 @@ export const copy: Record<Locale, SiteCopy> = {
         { title: "اطلاعاتی که از فرم دریافت می‌کنیم", body: "در نسخه‌های انگلیسی و ایتالیایی، آدرس ایمیل، متن پیام، زبان فرم و زمان ارسال به صندوق ایمیل FMS می‌رسد. برای درخواست حذف پیام می‌توانید به پاسخ ما ایمیل بزنید یا از همان فرم استفاده کنید." },
         { title: "جلوگیری از ارسال تکراری", body: "برای تشخیص پیام‌های تکراری، رسیدی شامل شناسه‌های رمزنگاری‌شدهٔ درخواست و شبکه ثبت می‌شود. رسید پس از ۲۴ ساعت منقضی و در پاک‌سازی بعدی حذف می‌شود." },
         { title: "لینک‌های بیرونی", body: "لینک اینستاگرام یک سرویس مستقل است و استفاده از آن تابع سیاست حریم خصوصی همان سرویس است." },
+        { title: "آمار اختیاری بازدید", body: "با موافقت شما، Google Analytics از کوکی‌ها برای سنجش منبع ورود، بازدید صفحات و پلن‌ها، کلیک روی تماس و ارسال موفق فرم استفاده می‌کند. شماره، ایمیل و متن پیام را به‌عنوان دادهٔ آماری ارسال نمی‌کنیم. انتخابتان در همین مرورگر ذخیره می‌شود. از «تنظیمات آمار بازدید» در پایین سایت می‌توانید انصراف دهید. استفاده از سایت بدون این کوکی‌ها هم ممکن است." },
       ],
     },
     faq: {
@@ -823,6 +824,7 @@ export const copy: Record<Locale, SiteCopy> = {
         { title: "What we receive", body: "Your email address, message, form language and submission time go to the FMS inbox. To ask us to delete your enquiry, reply to our email or use the contact form." },
         { title: "Preventing duplicate messages", body: "To prevent duplicate submissions, delivery receipts contain keyed identifiers for the enquiry and network. Receipts expire after 24 hours and are removed during the next cleanup." },
         { title: "External links", body: "Instagram is an independent service, and its own privacy policy applies when you visit it." },
+        { title: "Optional analytics", body: "With your permission, Google Analytics uses cookies to measure referral sources, pages and plans viewed, contact clicks and successful form submissions. We exclude phone numbers, emails and message content from these events. Your choice is saved in this browser. You can withdraw it under Analytics settings in the footer and still use the site." },
       ],
     },
     faq: {

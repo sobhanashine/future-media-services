@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandIdentity } from "@/components/layout/BrandIdentity";
+import { AnalyticsControls } from "./AnalyticsControls";
 import { BackToTopLink } from "./BackToTopLink";
 import { Icon } from "@/components/landing/StudioVisuals";
 import { interfaceCopy } from "@/content/interface";
@@ -67,6 +68,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             )}
             <Link href={localePath(locale, "/contact")} prefetch={false}>{nav.contact}</Link>
             <Link href={localePath(locale, "/privacy")} prefetch={false}>{common.privacy}</Link>
+            <AnalyticsControls locale={locale} />
           </section>
         </nav>
       </div>
