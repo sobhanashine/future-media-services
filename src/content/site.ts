@@ -38,7 +38,7 @@ export type PricingCopy = {
   from: string;
   includes: string;
   featured: string;
-  disclaimer: string;
+  disclaimer?: string;
   mobileCarousel?: { hint: string };
 };
 

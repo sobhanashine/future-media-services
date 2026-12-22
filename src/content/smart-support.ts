@@ -4,7 +4,7 @@ import { numberLocales, type Locale } from "./locales";
 const tiers: { replies: number; monthlyToman?: number; threeMonthToman?: number }[] = [
   { monthlyToman: 3_000_000, threeMonthToman: 7_800_000, replies: 500 },
   { monthlyToman: 5_500_000, threeMonthToman: 12_300_000, replies: 2_000 },
-  { replies: 5_000 },
+  { monthlyToman: 8_250_000, threeMonthToman: 18_450_000, replies: 5_000 },
 ];
 
 export const supportOfferCopy = {
@@ -119,7 +119,6 @@ export const supportService: Record<Locale, Service> = {
       eyebrow: "پشتیبانی هوشمند", title: "تعرفه‌های پشتیبانی هوشمند",
       body: "تعرفه‌های ماهانه و آفرهای سه‌ماهه را بر اساس تعداد پاسخ‌های هوش مصنوعی و دسترسی اعضای تیم مقایسه کنید. پاسخ‌گویی انسانی در همهٔ پلن‌ها نامحدود است.",
       from: "ماهانه", includes: "امکانات پلن", featured: "پیشنهاد ما",
-      disclaimer: "در پلن‌های پولی، دستیار با اطلاعات کسب‌وکار، محصولات، خدمات و سؤال‌های متداول شما آموزش می‌بیند. هر پلن پولی را می‌توانید ۳ روز رایگان امتحان کنید.",
     },
     plans: supportPlans("fa"),
   },
@@ -150,7 +149,6 @@ export const supportService: Record<Locale, Service> = {
       eyebrow: "Smart support", title: "Smart support plans",
       body: "Compare monthly plans and three-month offers by AI reply allowances and team seats. All plans include unlimited human replies.",
       from: "Monthly", includes: "Included", featured: "Recommended",
-      disclaimer: "On paid plans, the assistant learns from your business information, products, services and FAQs. Try any paid plan free for 3 days.",
     },
     plans: supportPlans("en"),
   },
@@ -181,7 +179,6 @@ export const supportService: Record<Locale, Service> = {
       eyebrow: "Assistenza intelligente", title: "Piani di assistenza intelligente",
       body: "Confronta i piani mensili e le offerte trimestrali in base alle risposte IA e agli accessi per il team. Tutti i piani includono risposte umane illimitate.",
       from: "Al mese", includes: "Servizi inclusi", featured: "Consigliato",
-      disclaimer: "Nei piani a pagamento l’assistente impara dai dati aziendali, dai prodotti, dai servizi e dalle domande frequenti. Puoi provare ogni piano a pagamento gratis per 3 giorni.",
     },
     plans: supportPlans("it"),
   },

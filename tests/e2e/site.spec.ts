@@ -408,8 +408,8 @@ test("the landing shows all nine plan options and links to the current Yalda off
   const website = page.locator('#pricing a[data-service="web-development"]');
   const instagram = page.locator('#pricing a[data-service="instagram-management"]');
   const support = page.locator('#pricing a[data-service="smart-support"]');
-  await expect(support.locator("li strong")).toHaveText(["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
-  await expect(support.locator("[data-three-month-offer] bdi")).toHaveText(["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰"]);
+  await expect(support.locator("li strong")).toHaveText(["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "۸٬۲۵۰٬۰۰۰"]);
+  await expect(support.locator("[data-three-month-offer] bdi")).toHaveText(["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰", "۱۸٬۴۵۰٬۰۰۰"]);
   await expect(support).toHaveAttribute("href", "/services/smart-support#service-pricing-title");
   await expect(website.locator("li strong")).toHaveText(["۴۵", "۸۵", "۱۶۵"]);
   await expect(instagram.locator("li strong")).toHaveText(active ? ["۸٫۶", "۱۳٫۱", "۲۰٫۵"] : ["۱۱٫۹", "۱۶٫۴", "۲۳٫۸"]);
@@ -564,8 +564,8 @@ for (const locale of ["fa", "en"] as const) {
     const pricing = page.locator("#pricing");
     const active = isYaldaOfferActive();
     const prices = locale === "fa"
-      ? [["۴۵", "۸۵", "۱۶۵"], active ? ["۸٫۶", "۱۳٫۱", "۲۰٫۵"] : ["۱۱٫۹", "۱۶٫۴", "۲۳٫۸"], ["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]]
-      : [["45M", "85M", "165M"], active ? ["8.6M", "13.1M", "20.5M"] : ["11.9M", "16.4M", "23.8M"], ["3,000,000", "5,500,000", "Contact for price"]];
+      ? [["۴۵", "۸۵", "۱۶۵"], active ? ["۸٫۶", "۱۳٫۱", "۲۰٫۵"] : ["۱۱٫۹", "۱۶٫۴", "۲۳٫۸"], ["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "۸٬۲۵۰٬۰۰۰"]]
+      : [["45M", "85M", "165M"], active ? ["8.6M", "13.1M", "20.5M"] : ["11.9M", "16.4M", "23.8M"], ["3,000,000", "5,500,000", "8,250,000"]];
     for (const [index, service] of ["web-development", "instagram-management", "smart-support"].entries()) {
       await pricing.locator(`input[name="finder-service"][value="${service}"]`).check();
       const panel = pricing.locator(`#finder-${service}`);
@@ -573,9 +573,8 @@ for (const locale of ["fa", "en"] as const) {
       await expect(pricing.getByRole("article")).toHaveCount(prices[index].length);
       await expect(articles.locator("strong bdi")).toHaveText(prices[index]);
       if (service === "smart-support") {
-        await expect(articles.locator("[data-three-month-offer] bdi")).toHaveText(locale === "fa" ? ["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰"] : ["7,800,000", "12,300,000"]);
-        await expect(articles.last().locator("[data-price-on-request]")).toBeVisible();
-        await expect(articles.last().locator("[data-three-month-offer]")).toHaveCount(0);
+        await expect(articles.locator("[data-three-month-offer] bdi")).toHaveText(locale === "fa" ? ["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰", "۱۸٬۴۵۰٬۰۰۰"] : ["7,800,000", "12,300,000", "18,450,000"]);
+        await expect(articles.locator("[data-price-on-request]")).toHaveCount(0);
       }
       for (let tier = 0; tier < prices[index].length; tier++) {
         const article = articles.nth(tier);
@@ -624,32 +623,33 @@ test("support service distinguishes reply limits, team sizes and monthly charges
   await expect(page).toHaveURL(/\/services\/smart-support$/);
   await page.locator('a[href="#service-pricing-title"]').click();
   const plans = page.locator('section[aria-labelledby="service-pricing-title"] article');
+  await expect(page.locator('section[aria-labelledby="service-pricing-title"] .pricing-disclaimer')).toHaveCount(0);
   await expect(plans.locator("h3")).toHaveText(["پایه", "رشد", "حرفه‌ای"]);
-  await expect(plans.locator("strong bdi")).toHaveText(["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "نیازمند تماس"]);
-  await expect(plans.locator("[data-three-month-offer] bdi")).toHaveText(["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰"]);
+  await expect(plans.locator("strong bdi")).toHaveText(["۳٬۰۰۰٬۰۰۰", "۵٬۵۰۰٬۰۰۰", "۸٬۲۵۰٬۰۰۰"]);
+  await expect(plans.locator("[data-three-month-offer] bdi")).toHaveText(["۷٬۸۰۰٬۰۰۰", "۱۲٬۳۰۰٬۰۰۰", "۱۸٬۴۵۰٬۰۰۰"]);
   await expect(plans.first()).toContainText("۵۰۰ پاسخ");
   await expect(plans.nth(1)).toContainText("۲ همکار");
   await expect(plans.nth(2)).toContainText("۵ همکار");
   await expect(plans.nth(2)).toContainText("پیشنهاد ما");
   await expect(plans.locator('a[href="tel:+989116004866"]')).toHaveCount(3);
-  await expect(plans.getByRole("link", { name: /درخواست آزمایش ۳ روزه/ })).toHaveCount(2);
-  await expect(plans.last().getByRole("link", { name: /تماس برای استعلام قیمت/ })).toHaveAttribute("href", "tel:+989116004866");
+  await expect(plans.getByRole("link", { name: /درخواست آزمایش ۳ روزه/ })).toHaveCount(3);
   await expect(plans.getByRole("link", { name: /درخواست شروع رایگان/ })).toHaveCount(0);
   const service = (await page.locator('script[type="application/ld+json"]').allTextContents())
     .map(text => JSON.parse(text))
     .find(data => data["@type"] === "Service");
   const offers = service.offers as { name: string; priceSpecification: { price: number; referenceQuantity: { value: number } } }[];
   expect(offers.map(offer => [offer.priceSpecification.price, offer.priceSpecification.referenceQuantity.value]))
-    .toEqual([[30_000_000, 1], [78_000_000, 3], [55_000_000, 1], [123_000_000, 3]]);
-  expect(offers.map(offer => offer.name)).not.toContain("حرفه‌ای");
+    .toEqual([[30_000_000, 1], [78_000_000, 3], [55_000_000, 1], [123_000_000, 3], [82_500_000, 1], [184_500_000, 3]]);
+  expect(offers.map(offer => offer.name)).toContain("حرفه‌ای");
 });
 
 test("the support pricing preview uses readable full-width rows on small screens", async ({ page }) => {
-  for (const prefix of ["", "/en", "/it"]) {
+  for (const [prefix, monthlyUnit] of [["", "تومان در ماه"], ["/en", "toman per month"], ["/it", "toman al mese"]]) {
     await page.setViewportSize({ width: 320, height: 840 });
     await page.goto(prefix || "/");
     const rows = page.locator('#pricing a[data-service="smart-support"] li');
     await expect(rows).toHaveCount(3);
+    await expect(rows.locator('p[class*="supportMonthly"] > span')).toHaveText([monthlyUnit, monthlyUnit, monthlyUnit]);
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 840 });
       const bounds = await rows.evaluateAll(items => items.map(element => ({

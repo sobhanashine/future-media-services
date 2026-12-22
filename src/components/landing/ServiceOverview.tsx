@@ -57,7 +57,7 @@ export function ServiceOverview({ locale, offerActive }: { locale: Locale; offer
         const titleId = `service-card-${service.slug}`;
         return (
           <article className={s.card} key={service.slug} data-reveal="card">
-            <Link href={localePath(locale, "/services/" + service.slug)} aria-labelledby={titleId}>
+            <Link href={localePath(locale, "/services/" + service.slug)} prefetch={false} aria-labelledby={titleId}>
               <span className={s.disc}><Icon name={serviceIcons[index]} /></span>
               <h2 id={titleId}>{service.title}</h2>
               <p>{landing.serviceCards[index]}</p>

@@ -15,6 +15,7 @@
     "upload": "npm run build && opennextjs-cloudflare upload --keep-vars",
     "lint": "eslint .",
     "assets:portfolio": "node scripts/generate-portfolio-mockups.mjs",
+    "assets:instagram-previews": "node scripts/generate-instagram-previews.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

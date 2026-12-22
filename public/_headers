@@ -8,3 +8,9 @@
 
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+
+/fonts/studio/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/instagram-portfolio/variants/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -42,10 +42,10 @@ export function PersianBlogPage() {
           <BlogVisual post={featuredPost} />
           <div className={s.featureText}>
             <div className={s.cardMeta}><span>یادداشت منتخب</span><span>{featuredPost.category}</span></div>
-            <h2 id="featured-blog-title"><Link href={localePath("fa", `/blog/${featuredPost.slug}`)}>{featuredPost.title}</Link></h2>
+            <h2 id="featured-blog-title"><Link href={localePath("fa", `/blog/${featuredPost.slug}`)} prefetch={false}>{featuredPost.title}</Link></h2>
             <p>{featuredPost.excerpt}</p>
             <div className={s.featureFoot}>
-              <Link className={s.cardLink} href={localePath("fa", `/blog/${featuredPost.slug}`)}>شروع مطالعه<ArrowIcon/></Link>
+              <Link className={s.cardLink} href={localePath("fa", `/blog/${featuredPost.slug}`)} prefetch={false}>شروع مطالعه<ArrowIcon/></Link>
               <span>{formatNumber(featuredPost.readingTime, "fa")} دقیقه مطالعه</span>
             </div>
           </div>

@@ -112,7 +112,7 @@ export function PlanFinder({ locale, offerActive }: { locale: Locale; offerActiv
               <summary>{service.sharedPlanTitle}</summary>
               <ul className={s.features}>{service.sharedPlanFeatures.map(feature => <li key={feature}><Icon name="check" />{feature}</li>)}</ul>
             </details>}
-            <p className={s.disclaimer}>{rates.disclaimer}</p>
+            {rates.disclaimer && <p className={s.disclaimer}>{rates.disclaimer}</p>}
             <div className={s.links}>
               <Link href={localePath(locale, `/services/${service.slug}#service-pricing-title`)}>
                 {instagram && locale === "fa" ? "تعرفه و پلن‌های ماهانهٔ ادمینی اینستاگرام" : service.title}

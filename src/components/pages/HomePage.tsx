@@ -91,7 +91,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <div className={s.threeGrid}>{journalGuides.map(({ slug, icon }) => {
         const post = findPersianBlogPost(slug);
         if (!post) return null;
-        return <Link key={slug} href={localePath(locale, "/blog/" + slug)} className={s.story} data-reveal="card">
+        return <Link key={slug} href={localePath(locale, "/blog/" + slug)} className={s.story} data-reveal="card" prefetch={false}>
           <div className={s.cardTop}><Icon name={icon} />{locale === "fa" && <small>{formatNumber(post.readingTime, locale)} {t.readingTime}</small>}</div>
           <h3>{locale === "fa" ? post.title : guideEditions[slug][locale].title}</h3>
           <span>{t.read}<ArrowIcon /></span>
