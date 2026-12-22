@@ -92,7 +92,7 @@ The initial Instagram account review is free.
 
 All plans include unlimited human replies across channels, use a business knowledge base and include unlimited customers and smart Instagram DMs.
 
-[Contact us](https://futuremservices.ir/en/contact#message) to arrange a three-day trial of any plan.
+[Contact us](https://futuremservices.ir/en/contact#message) to choose a plan and get started.
 
 ## Contact
 

@@ -632,7 +632,8 @@ test("support service distinguishes reply limits, team sizes and monthly charges
   await expect(plans.nth(2)).toContainText("۵ همکار");
   await expect(plans.nth(2)).toContainText("پیشنهاد ما");
   await expect(plans.locator('a[href="tel:+989116004866"]')).toHaveCount(3);
-  await expect(plans.getByRole("link", { name: /درخواست آزمایش ۳ روزه/ })).toHaveCount(3);
+  await expect(plans.getByRole("link", { name: /تماس تلفنی/ })).toHaveCount(3);
+  await expect(plans.getByRole("link", { name: /درخواست آزمایش/ })).toHaveCount(0);
   await expect(plans.getByRole("link", { name: /درخواست شروع رایگان/ })).toHaveCount(0);
   const service = (await page.locator('script[type="application/ld+json"]').allTextContents())
     .map(text => JSON.parse(text))
