@@ -15,7 +15,7 @@ export function YaldaOffer({ locale, href }: { locale: Locale; href: string }) {
           <time dateTime={yaldaOffer.validThrough}>{t.deadline}</time>
         </div>
         <span className={s.discount}>
-          <strong>{formatNumber(yaldaOffer.discountToman, locale, { useGrouping: true })}</strong>
+          <strong className="price-number">{formatNumber(yaldaOffer.discountToman, locale, { useGrouping: true })}</strong>
           <span>{t.discountUnit}</span>
         </span>
         <span>{t.description}</span>

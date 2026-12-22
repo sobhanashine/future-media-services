@@ -43,14 +43,14 @@ export function PlanCards({ locale, slug, plans, rates, heading: Heading = "h2" 
               {plan.featured && <span>{rates.featured}</span>}
             </div>
             <div className={s.price}>
-              {plan.regularPrice && <del aria-label={`${offer.regularPrice} ${plan.regularPrice} ${plan.unit}`}><bdi>{plan.regularPrice}</bdi> {plan.unit}</del>}
+              {plan.regularPrice && <del aria-label={`${offer.regularPrice} ${plan.regularPrice} ${plan.unit}`}><bdi className="price-number">{plan.regularPrice}</bdi> {plan.unit}</del>}
               {project && <span>{rates.from}</span>}
-              <strong data-price-on-request={plan.priceOnRequest || undefined}><bdi>{plan.price}</bdi></strong>
+              <strong data-price-on-request={plan.priceOnRequest || undefined}><bdi className={free || plan.priceOnRequest ? undefined : "price-number"}>{plan.price}</bdi></strong>
               {!free && !plan.priceOnRequest && <span>{plan.unit}{!project && ` ${t.monthly}`}</span>}
               {plan.threeMonthToman !== undefined && (
                 <div className={s.termOffer} data-three-month-offer>
                   <span>{supportOffer.threeMonth}</span>
-                  <p><bdi>{formatNumber(plan.threeMonthToman, locale, { useGrouping: true })}</bdi> {plan.unit}</p>
+                  <p><bdi className="price-number">{formatNumber(plan.threeMonthToman, locale, { useGrouping: true })}</bdi> {plan.unit}</p>
                 </div>
               )}
             </div>
@@ -103,7 +103,7 @@ export function PlanFinder({ locale, offerActive }: { locale: Locale; offerActiv
           <section aria-label={service.title} key={service.slug} id={`finder-${service.slug}`} className={s.servicePanel} data-service={service.slug}>
             {plans.some(plan => plan.regularPrice) && (
               <p className={s.yaldaNotice}>
-                <strong>{offer.title} · {formatNumber(yaldaOffer.discountToman, locale, { useGrouping: true })} {offer.discountUnit}</strong>
+                <strong>{offer.title} · <bdi className="price-number">{formatNumber(yaldaOffer.discountToman, locale, { useGrouping: true })}</bdi> {offer.discountUnit}</strong>
                 <time dateTime={yaldaOffer.validThrough}>{offer.deadline}</time>
               </p>
             )}

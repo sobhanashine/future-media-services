@@ -62,7 +62,7 @@ export function ServiceOverview({ locale, offerActive }: { locale: Locale; offer
               <h2 id={titleId}>{service.title}</h2>
               <p>{landing.serviceCards[index]}</p>
               <div className={s.action}>
-                {first && <span>{first.monthlyToman === 0 ? t.free : <>{prefix} <bdi>{first.price} {first.unit}</bdi></>}</span>}
+                {first && <span>{first.monthlyToman === 0 ? t.free : <>{prefix} <bdi><span className={first.priceOnRequest ? undefined : "price-number"}>{first.price}</span> {first.unit}</bdi></>}</span>}
                 <span className={s.read}>{t.more}</span>
               </div>
             </Link>

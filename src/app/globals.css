@@ -71,6 +71,7 @@ h3 { font-size: var(--h3); }
 }
 p { text-wrap: pretty; overflow-wrap: anywhere; }
 strong, b { font-weight: 600; }
+.price-number { font-family: var(--font-heading); }
 :where(main, footer, header) :where(div, section, article, aside, figure, fieldset, nav) { min-width: 0; }
 .arrow-icon { display: inline-grid; place-items: center; flex: none; font-size: 20px; line-height: 1; }
 .arrow-icon:dir(rtl) { transform: scaleX(-1); }
