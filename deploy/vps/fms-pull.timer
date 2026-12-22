@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for GitHub-verified FMS releases
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=2min
+Unit=fms-pull.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=Receive GitHub-verified FMS VPS release
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=fms-deploy
+Group=fms-deploy
+WorkingDirectory=/srv/fms/deploy
+ExecStart=/usr/local/sbin/fms-pull-deploy
+TimeoutStartSec=12min
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
