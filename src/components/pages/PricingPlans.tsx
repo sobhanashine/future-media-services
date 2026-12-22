@@ -29,11 +29,11 @@ export function PricingPlans({
         {plan.regularPrice && (
           <div className="pricing-plan__regular-price">
             <span>{yaldaOfferCopy[locale].regularPrice}</span>
-            <del><bdi className="price-number">{plan.regularPrice}</bdi> {plan.unit}</del>
+            <del>{plan.regularPrice} {plan.unit}</del>
           </div>
         )}
         <small>{plan.regularPrice ? yaldaOfferCopy[locale].monthlyPrice : text.from}</small>
-        <strong className="price-number">{plan.price}</strong>
+        <strong>{plan.price}</strong>
         <span>{plan.unit}</span>
       </div>
       <p className="pricing-plan__description">{plan.description}</p>

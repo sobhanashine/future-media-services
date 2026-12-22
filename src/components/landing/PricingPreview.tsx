@@ -64,13 +64,13 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
                   {plans.map(plan => <li key={plan.name}>
                     <h4>{plan.name}</h4>
                     <p className={s.supportMonthly}>
-                      <strong><bdi className={plan.priceOnRequest ? undefined : "price-number"}>{plan.price}</bdi></strong>
+                      <strong><bdi>{plan.price}</bdi></strong>
                       {plan.unit && <span>{plan.unit} {labels.monthly}</span>}
                     </p>
                     {plan.threeMonthToman !== undefined && (
                       <p className={s.supportTerm} data-three-month-offer>
                         <span>{supportOfferCopy[locale].threeMonth}</span>
-                        <span className={s.supportTotal}><bdi className="price-number">{formatNumber(plan.threeMonthToman, locale, { useGrouping: true })}</bdi> {plan.unit}</span>
+                        <span className={s.supportTotal}><bdi>{formatNumber(plan.threeMonthToman, locale, { useGrouping: true })}</bdi> {plan.unit}</span>
                       </p>
                     )}
                   </li>)}
@@ -121,9 +121,9 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
                     </div>
                     <div className={s.amount}>
                       {plan.regularPrice && (
-                        <del aria-label={`${offer.regularPrice} ${plan.regularPrice} ${plan.unit}`}><bdi className="price-number">{plan.regularPrice}</bdi></del>
+                        <del aria-label={`${offer.regularPrice} ${plan.regularPrice} ${plan.unit}`}><bdi>{plan.regularPrice}</bdi></del>
                       )}
-                      <strong><bdi className="price-number">{plan.price}</bdi></strong>
+                      <strong><bdi>{plan.price}</bdi></strong>
                       <span>{plan.unit}</span>
                     </div>
                   </li>

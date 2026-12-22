@@ -184,7 +184,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
             </header>
             {offerActive && (
               <p className={s.yaldaNotice}>
-                <strong>{yaldaOfferCopy[locale].title} · <bdi className="price-number">{formatNumber(yaldaOffer.discountToman, locale, { useGrouping: true })}</bdi> {yaldaOfferCopy[locale].discountUnit}</strong>
+                <strong>{yaldaOfferCopy[locale].title} · {formatNumber(yaldaOffer.discountToman, locale, { useGrouping: true })} {yaldaOfferCopy[locale].discountUnit}</strong>
                 <time dateTime={yaldaOffer.validThrough}>{yaldaOfferCopy[locale].deadline}</time>
               </p>
             )}
