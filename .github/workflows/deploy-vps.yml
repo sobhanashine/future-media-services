@@ -51,34 +51,58 @@ jobs:
           compression-level: 0
           retention-days: 7
 
-  deploy:
+  publish:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: verify
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: fms-vps-${{ github.sha }}
           path: ${{ runner.temp }}
-      - name: Deploy and verify on ParsVDS
+      - name: Publish verified release for ParsVDS
         env:
-          VPS_HOST: ${{ vars.FMS_VPS_HOST }}
-          VPS_PORT: ${{ vars.FMS_VPS_PORT }}
-          VPS_KEY: ${{ secrets.FMS_VPS_SSH_PRIVATE_KEY }}
-          VPS_KNOWN_HOSTS: ${{ secrets.FMS_VPS_KNOWN_HOSTS }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          umask 077
-          test -n "$VPS_HOST" && test -n "$VPS_PORT" && test -n "$VPS_KEY" && test -n "$VPS_KNOWN_HOSTS"
-          ssh_dir=$(mktemp -d)
-          trap 'rm -rf "$ssh_dir"' EXIT
-          printf '%s\n' "$VPS_KEY" > "$ssh_dir/key"
-          printf '%s\n' "$VPS_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          tag=fms-vps-deploy
           archive="$RUNNER_TEMP/fms-release.tar.gz"
           checksum=$(sha256sum "$archive" | cut -d ' ' -f 1)
-          ssh -T -p "$VPS_PORT" -i "$ssh_dir/key" \
-            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
-            -o UserKnownHostsFile="$ssh_dir/known_hosts" -o ConnectTimeout=20 \
-            -o ConnectionAttempts=3 -o ServerAliveInterval=20 -o ServerAliveCountMax=6 \
-            "fms-deploy@$VPS_HOST" "deploy $GITHUB_SHA $checksum" < "$archive"
+          manifest="$RUNNER_TEMP/manifest.json"
+          jq -n --arg revision "$GITHUB_SHA" --arg sha256 "$checksum" \
+            '{revision: $revision, sha256: $sha256}' > "$manifest"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title 'FMS VPS deployment channel' --notes 'Standalone production packages verified by GitHub Actions.' \
+              --prerelease --latest=false
+          fi
+          # Publish the manifest last. The VPS checks the archive digest before activation.
+          gh release upload "$tag" "$archive" --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "$tag" "$manifest" --clobber --repo "$GITHUB_REPOSITORY"
+
+  verify-live:
+    if: github.ref == 'refs/heads/main' && vars.FMS_VPS_VERIFY_ORIGIN == 'true'
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Wait for activated VPS revision
+        env:
+          VPS_HOST: ${{ vars.FMS_VPS_HOST }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..36}; do
+            live=$(curl --fail --silent --connect-timeout 5 --max-time 10 \
+              --resolve "futuremservices.ir:443:$VPS_HOST" \
+              https://futuremservices.ir/__fms_revision || true)
+            if [ "$live" = "$GITHUB_SHA" ]; then
+              echo "Verified live revision $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "The VPS revision could not be verified from this runner." >&2
+          exit 1
