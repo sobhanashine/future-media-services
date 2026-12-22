@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandIdentity } from "@/components/layout/BrandIdentity";
+import { BackToTopLink } from "./BackToTopLink";
 import { Icon } from "@/components/landing/StudioVisuals";
 import { interfaceCopy } from "@/content/interface";
 import { copy, localePath, type Locale } from "@/content/site";
@@ -70,11 +71,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </nav>
       </div>
       <div className="site-footer__bottom container-shell">
-        <a href="#site-top" aria-label={{ fa: "بازگشت به بالای صفحه", en: "Back to top", it: "Torna in alto" }[locale]}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <path d="M12 21V3m-7 7 7-7 7 7" />
-          </svg>
-        </a>
+        <BackToTopLink label={{ fa: "بازگشت به بالای صفحه", en: "Back to top", it: "Torna in alto" }[locale]} />
         <span><bdi dir="ltr">© {new Date().getFullYear()} Future Media Services.</bdi> {common.rights}</span>
       </div>
     </footer>

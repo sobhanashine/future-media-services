@@ -60,6 +60,7 @@ button, summary { cursor: pointer; }
   transform: translateY(-160%);
 }
 .skip-link:focus { transform: none; }
+#site-top:focus { outline: none; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 700; line-height: 1.18; word-spacing: .16em; text-wrap: balance; overflow-wrap: anywhere; }
 h1 { font-size: var(--h1); }
 h2 { font-size: var(--h2); }
@@ -148,6 +149,9 @@ details:not([open]) > summary > i::after { transform: rotate(90deg); }
   .button, button:enabled { transition: color .16s var(--ease), background-color .16s var(--ease), border-color .16s var(--ease), transform .12s var(--ease); }
   .button:active { transform: translateY(1px) scale(.98); }
   button:enabled:active { transform: translateY(1px); }
+}
+@media (scripting: none) and (prefers-reduced-motion: no-preference) {
+  html:has(#site-top:target) { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

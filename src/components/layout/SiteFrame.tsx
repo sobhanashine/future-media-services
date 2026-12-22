@@ -9,7 +9,7 @@ export function SiteFrame({ children, locale }: { children: React.ReactNode; loc
   return (
     <>
       <JsonLd data={siteJsonLd(locale)} />
-      <div id="site-top" />
+      <div id="site-top" tabIndex={-1} />
       <a className="skip-link" href="#main-content">
         {copy[locale].common.skipToContent}
       </a>
