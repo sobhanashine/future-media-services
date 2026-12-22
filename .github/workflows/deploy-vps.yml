@@ -1,0 +1,84 @@
+name: FMS VPS CI/CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fms-vps-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SITE_URL: https://futuremservices.ir
+      NEXT_TELEMETRY_DISABLED: "1"
+      FMS_BUILD_TARGET: vps
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npx --no-install next typegen && npm run typecheck
+      - run: npm run build:next
+      - name: Package Linux production release
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          test -f .next/standalone/server.js
+          cp -a .next/static .next/standalone/.next/static
+          cp -a public .next/standalone/public
+          printf '%s\n' "$GITHUB_SHA" > .next/standalone/REVISION
+          tar -C .next/standalone -czf "$RUNNER_TEMP/fms-release.tar.gz" .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: fms-vps-${{ github.sha }}
+          path: ${{ runner.temp }}/fms-release.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: fms-vps-${{ github.sha }}
+          path: ${{ runner.temp }}
+      - name: Deploy and verify on ParsVDS
+        env:
+          VPS_HOST: ${{ vars.FMS_VPS_HOST }}
+          VPS_PORT: ${{ vars.FMS_VPS_PORT }}
+          VPS_KEY: ${{ secrets.FMS_VPS_SSH_PRIVATE_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.FMS_VPS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$VPS_HOST" && test -n "$VPS_PORT" && test -n "$VPS_KEY" && test -n "$VPS_KNOWN_HOSTS"
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf "$ssh_dir"' EXIT
+          printf '%s\n' "$VPS_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          archive="$RUNNER_TEMP/fms-release.tar.gz"
+          checksum=$(sha256sum "$archive" | cut -d ' ' -f 1)
+          ssh -T -p "$VPS_PORT" -i "$ssh_dir/key" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$ssh_dir/known_hosts" -o ConnectTimeout=20 \
+            -o ConnectionAttempts=3 -o ServerAliveInterval=20 -o ServerAliveCountMax=6 \
+            "fms-deploy@$VPS_HOST" "deploy $GITHUB_SHA $checksum" < "$archive"

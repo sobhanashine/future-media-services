@@ -1,6 +1,6 @@
 import { notFoundResponse } from "./src/lib/not-found-response";
 import type { Locale } from "./src/content/locales";
-import { cloudContact, clearExpiredReceipts, type CallbackBindings } from "./worker/callback";
+import { cloudContact, clearExpiredReceipts, vpsContact, type CallbackBindings } from "./worker/callback";
 import { fetchCachedPublicPage } from "./worker/public-page-cache";
 
 interface AssetsBinding {
@@ -184,7 +184,12 @@ const cloudflareWorker = {
     env: CloudflareEnv,
     ctx: WorkerExecutionContext,
   ): Promise<Response> {
-    const path = new URL(request.url).pathname;
+    const url = new URL(request.url);
+    const path = url.pathname;
+    if (path === "/api/vps-contact") return protectResponse(await vpsContact(request, env), request);
+    if (url.hostname === "contact-api.futuremservices.ir") {
+      return protectResponse(new Response(null, { status: 404, headers: { "X-Robots-Tag": "noindex" } }), request);
+    }
     if (/^\/api\/(?:contact|callback)\/?$/.test(path)) return protectResponse(await cloudContact(request, env), request);
     if (path.startsWith(PRERENDER_ASSET_PREFIX + "/")) {
       return protectResponse(new Response(null, { status: 404, headers: { "X-Robots-Tag": "noindex" } }), request);

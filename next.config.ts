@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: process.env.FMS_BUILD_TARGET === "vps" ? "standalone" : undefined,
   allowedDevOrigins: ["127.0.0.1"],
   async redirects() {
     return ["", "/en", "/it"].map(prefix => ({

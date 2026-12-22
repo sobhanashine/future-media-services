@@ -1,7 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { cloudContact, clearExpiredReceipts } from "../worker/callback";
+import { cloudContact, clearExpiredReceipts, vpsContact } from "../worker/callback";
 
 let db;
 beforeEach(() => {
@@ -102,4 +102,26 @@ it("fails closed on edge limits and ambiguous email delivery, and expires old re
   vi.spyOn(Date, "now").mockReturnValue(Date.now() + 86_400_001);
   await clearExpiredReceipts(env);
   expect(db.prepare("SELECT COUNT(*) AS n FROM callback_receipts").get()?.n).toBe(0);
+});
+
+it("authenticates the VPS relay, preserves origin checks and limits the forwarded client", async () => {
+  const { env, send, post } = setup();
+  env.FMS_VPS_CONTACT_TOKEN = "a".repeat(64);
+  const relay = (token, origin = "https://futuremservices.ir") => vpsContact(new Request(
+    "https://contact-api.futuremservices.ir/api/vps-contact", {
+      method: "POST",
+      headers: { Accept: "application/json", Origin: origin, "X-FMS-Relay-Token": token,
+        "X-FMS-Client-IP": "192.0.2.7", "CF-Connecting-IP": "198.51.100.1" },
+      body: new URLSearchParams({ email: "customer@example.test", message: "A VPS enquiry", locale: "en" }),
+    }), env);
+
+  expect((await relay("b".repeat(64))).status).toBe(403);
+  expect((await relay(env.FMS_VPS_CONTACT_TOKEN, "https://other.example")).status).toBe(403);
+  expect(send).not.toHaveBeenCalled();
+  expect((await relay(env.FMS_VPS_CONTACT_TOKEN)).status).toBe(200);
+  expect((await relay(env.FMS_VPS_CONTACT_TOKEN)).status).toBe(200);
+  expect(send).toHaveBeenCalledTimes(1);
+  await post("A second enquiry");
+  const [relayLimit, , publicLimit] = env.CALLBACK_LIMIT.limit.mock.calls.map(([options]) => options.key);
+  expect(relayLimit).toBe(publicLimit);
 });

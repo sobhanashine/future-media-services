@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { contactNotification } from "../scripts/callback-email.mjs";
 import { handleContact, type Enquiry } from "../src/lib/contact-request";
 import type { ContactStatus } from "../src/lib/contact";
@@ -13,6 +14,7 @@ export interface CallbackBindings {
   CALLBACK_EMAIL: { send(message: { to: string; from: { email: string; name: string }; subject: string; html: string; text: string; replyTo: string }): Promise<unknown> };
   FMS_CALLBACK_HASH_KEY: string;
   FMS_CALLBACK_RECIPIENT: string;
+  FMS_VPS_CONTACT_TOKEN?: string;
 }
 
 const minute = 60_000;
@@ -81,14 +83,29 @@ async function deliver(env: CallbackBindings, key: CryptoKey, clientKey: string,
   return "sent";
 }
 
-export function cloudContact(request: Request, env: CallbackBindings) {
+export function cloudContact(request: Request, env: CallbackBindings, ip = request.headers.get("CF-Connecting-IP")) {
   let key: CryptoKey;
   let clientKey: string;
   return handleContact(request, enquiry => deliver(env, key, clientKey, enquiry), async () => {
-    const ip = request.headers.get("CF-Connecting-IP");
     if (!ip || !env.FMS_CALLBACK_HASH_KEY || env.FMS_CALLBACK_HASH_KEY.length < 32) throw new Error("Missing callback configuration");
     key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.FMS_CALLBACK_HASH_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
     clientKey = await digest(key, "network:" + clientNetwork(ip));
     return (await env.CALLBACK_LIMIT.limit({ key: clientKey })).success;
   });
+}
+
+export function vpsContact(request: Request, env: CallbackBindings) {
+  const expected = env.FMS_VPS_CONTACT_TOKEN ?? "";
+  const token = request.headers.get("X-FMS-Relay-Token") ?? "";
+  const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
+  const validToken = /^[a-f0-9]{64}$/;
+  if (!validToken.test(expected) || !validToken.test(token) ||
+      !timingSafeEqual(Buffer.from(expected), Buffer.from(token))) {
+    return new Response(null, { status: 403, headers });
+  }
+  // Only the authenticated VPS may supply the client address. Match the original
+  // public origin so existing CSRF checks and duplicate receipts are preserved.
+  const ip = request.headers.get("X-FMS-Client-IP");
+  if (!ip || !/^[0-9a-f:.]{1,45}$/i.test(ip)) return new Response(null, { status: 400, headers });
+  return cloudContact(new Request("https://futuremservices.ir/api/contact", request), env, ip);
 }

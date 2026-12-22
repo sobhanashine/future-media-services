@@ -1,0 +1,28 @@
+[Unit]
+Description=Future Media Services Next.js
+After=network.target
+
+[Service]
+Type=simple
+User=fms
+Group=fms
+WorkingDirectory=/srv/fms/state/current
+ExecStart=/opt/fms-node/bin/node server.js
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3000
+Environment=NEXT_TELEMETRY_DISABLED=1
+Environment=NEXT_PUBLIC_SITE_URL=https://futuremservices.ir
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=15s
+UMask=0027
+CacheDirectory=fms
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target
