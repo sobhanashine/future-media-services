@@ -4,7 +4,7 @@ import { numberLocales, type Locale } from "./locales";
 const tiers: { replies: number; monthlyToman?: number; threeMonthToman?: number }[] = [
   { monthlyToman: 3_000_000, threeMonthToman: 7_800_000, replies: 500 },
   { monthlyToman: 5_500_000, threeMonthToman: 12_300_000, replies: 2_000 },
-  { replies: 5_000 },
+  { monthlyToman: 8_250_000, threeMonthToman: 18_450_000, replies: 5_000 },
 ];
 
 export const supportOfferCopy = {
