@@ -277,6 +277,8 @@
   .plan { gap: 8px; padding: 12px 10px; }
   .support { padding: 12px; gap: 14px; }
   .support li { padding-inline: 10px; }
+  .support:dir(ltr) li { grid-template-columns: minmax(0, 1fr); }
+  .support:dir(ltr) .supportMonthly { justify-content: flex-start; }
 }
 
 @media (prefers-reduced-motion: reduce) {

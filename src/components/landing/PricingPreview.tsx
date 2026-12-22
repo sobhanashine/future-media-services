@@ -11,17 +11,17 @@ const previewCopy = {
   fa: {
     web: "طراحی وب‌سایت", instagram: "ادمینی اینستاگرام", projectPrice: "قیمت شروع پروژه",
     description: "هزینهٔ طراحی سایت و تعرفه‌های ماهانهٔ اینستاگرام و پشتیبانی هوشمند را مقایسه کنید.",
-    details: "مشاهدهٔ جزئیات پلن‌ها",
+    details: "مشاهدهٔ جزئیات پلن‌ها", monthly: "در ماه",
   },
   en: {
     web: "Website design", instagram: "Instagram management", projectPrice: "Starting project prices",
     description: "Compare website project prices and monthly Instagram and support fees in Iranian toman.",
-    details: "View plan details",
+    details: "View plan details", monthly: "per month",
   },
   it: {
     web: "Progettazione siti web", instagram: "Gestione Instagram", projectPrice: "Prezzi di partenza",
     description: "Confronta i costi per il sito e i canoni per Instagram e assistenza AI in toman iraniani.",
-    details: "Scopri i piani",
+    details: "Scopri i piani", monthly: "al mese",
   },
 };
 
@@ -65,7 +65,7 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
                     <h4>{plan.name}</h4>
                     <p className={s.supportMonthly}>
                       <strong><bdi>{plan.price}</bdi></strong>
-                      {plan.unit && <span>{plan.unit}</span>}
+                      {plan.unit && <span>{plan.unit} {labels.monthly}</span>}
                     </p>
                     {plan.threeMonthToman !== undefined && (
                       <p className={s.supportTerm} data-three-month-offer>

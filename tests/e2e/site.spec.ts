@@ -646,11 +646,12 @@ test("support service distinguishes reply limits, team sizes and monthly charges
 });
 
 test("the support pricing preview uses readable full-width rows on small screens", async ({ page }) => {
-  for (const prefix of ["", "/en", "/it"]) {
+  for (const [prefix, monthlyUnit] of [["", "تومان در ماه"], ["/en", "toman per month"], ["/it", "toman al mese"]]) {
     await page.setViewportSize({ width: 320, height: 840 });
     await page.goto(prefix || "/");
     const rows = page.locator('#pricing a[data-service="smart-support"] li');
     await expect(rows).toHaveCount(3);
+    await expect(rows.locator('p[class*="supportMonthly"] > span')).toHaveText([monthlyUnit, monthlyUnit]);
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 840 });
       const bounds = await rows.evaluateAll(items => items.map(element => ({
