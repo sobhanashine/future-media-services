@@ -9,29 +9,25 @@ import { JsonLd } from "@/components/layout/JsonLd";
 import { PlanCards } from "@/components/landing/PlanFinder";
 import { PricingPlans } from "@/components/pages/PricingPlans";
 import { InstagramPortfolio, instagramPortfolioAnchor } from "@/components/pages/InstagramPortfolio";
-import { YaldaOffer } from "@/components/pages/YaldaOffer";
 import { guideEditions } from "@/content/guide-editions";
 import { hasGuideEdition } from "@/content/guide-slugs";
 import { landingCopy } from "@/content/landing";
 import { instagramPortfolioCopy } from "@/content/instagram-portfolio";
 import { findPersianBlogPost, relatedBlogPosts } from "@/content/blog";
-import { copy, formatIndex, formatNumber, localePath, type Locale, type Service } from "@/content/site";
-import { getServicePricingPlans, yaldaOffer, yaldaOfferCopy } from "@/content/yalda-offer";
-import { isYaldaOfferActiveForRequest } from "@/lib/yalda-offer";
+import { copy, formatIndex, localePath, type Locale, type Service } from "@/content/site";
 import { ServiceSpecialtyLinks } from "./ServiceSpecialtyLinks";
 import { siteUrl } from "@/lib/metadata";
 import s from "./ServicePortfolio.module.css";
 
-export async function ServiceDetailPage({ locale, service }: { locale: Locale; service: Service }) {
+export function ServiceDetailPage({ locale, service }: { locale: Locale; service: Service }) {
   const content = copy[locale];
   const pricingCopy = service.pricing ?? content.pricing;
   const serviceUrl = new URL(localePath(locale, `/services/${service.slug}`), siteUrl).toString();
   const smart = service.slug === "smart-support";
   const isInstagramService = service.slug === "instagram-management";
   const isPersianInstagramService = locale === "fa" && isInstagramService;
-  const offerActive = isInstagramService && await isYaldaOfferActiveForRequest();
-  const plans = getServicePricingPlans(service, locale, offerActive);
-  const serviceOffers = plans?.flatMap(({ name, monthlyToman, threeMonthToman, regularPrice }) => {
+  const { plans } = service;
+  const serviceOffers = plans?.flatMap(({ name, monthlyToman, threeMonthToman }) => {
     if (monthlyToman === undefined) return [];
     const terms = [{ name, amount: monthlyToman, months: 1 }];
     if (threeMonthToman !== undefined) {
@@ -41,7 +37,6 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
       "@type": "Offer",
       name: term.name,
       url: serviceUrl + "#service-pricing-title",
-      priceValidUntil: term.months === 1 && regularPrice ? yaldaOffer.validThrough : undefined,
       priceSpecification: {
         "@type": "UnitPriceSpecification",
         priceCurrency: "IRR",
@@ -81,7 +76,7 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
             <p className="eyebrow" data-enter="label">{service.label}</p>
             <h1 data-enter="title">{service.title}</h1>
             <p className={s.heroSummary} data-enter="body">{service.summary}</p>
-            {offerActive ? <YaldaOffer locale={locale} href="#service-pricing-title" /> : plans && (
+            {plans && (
               <a href="#service-pricing-title" className="button">
                 {landingCopy[locale].comparePlans}<ArrowIcon direction="down" />
               </a>
@@ -185,12 +180,6 @@ export async function ServiceDetailPage({ locale, service }: { locale: Locale; s
                 )}
               </p>
             </header>
-            {offerActive && (
-              <p className={s.yaldaNotice}>
-                <strong>{yaldaOfferCopy[locale].title} · {formatNumber(yaldaOffer.discountToman, locale, { useGrouping: true })} {yaldaOfferCopy[locale].discountUnit}</strong>
-                <time dateTime={yaldaOffer.validThrough}>{yaldaOfferCopy[locale].deadline}</time>
-              </p>
-            )}
             <PricingPlans locale={locale} plans={plans} labelledBy="service-pricing-title" labels={pricingCopy} />
             {service.sharedPlanFeatures && service.sharedPlanTitle && (
               <div className="shared-plan-features">

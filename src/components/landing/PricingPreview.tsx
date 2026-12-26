@@ -2,7 +2,6 @@ import Link from "next/link";
 import { landingCopy } from "@/content/landing";
 import { copy, formatNumber, localePath, type Locale } from "@/content/site";
 import { supportOfferCopy } from "@/content/smart-support";
-import { getServicePricingPlans, yaldaOffer, yaldaOfferCopy } from "@/content/yalda-offer";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { Icon } from "./StudioVisuals";
 import s from "./PricingPreview.module.css";
@@ -25,11 +24,10 @@ const previewCopy = {
   },
 };
 
-export function PricingPreview({ locale, offerActive }: { locale: Locale; offerActive: boolean }) {
+export function PricingPreview({ locale }: { locale: Locale }) {
   const content = copy[locale];
   const t = landingCopy[locale];
   const labels = previewCopy[locale];
-  const offer = yaldaOfferCopy[locale];
 
   return (
     <section id="pricing" className={`container-shell ${s.section}`} aria-labelledby="pricing-title">
@@ -46,7 +44,7 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
 
       <div className={s.cards}>
         {content.services.map(service => {
-          const plans = getServicePricingPlans(service, locale, offerActive);
+          const { plans } = service;
           if (!plans?.length) return null;
           if (service.slug === "smart-support") {
             return (
@@ -84,8 +82,7 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
             );
           }
           const instagram = service.slug === "instagram-management";
-          const discounted = plans.some(plan => plan.regularPrice);
-          const billing = instagram ? (discounted ? offer.monthlyPrice : service.pricing?.from) : labels.projectPrice;
+          const billing = instagram ? service.pricing?.from : labels.projectPrice;
           const titleId = `preview-${service.slug}-title`;
           const actionId = `preview-${service.slug}-action`;
 
@@ -94,7 +91,6 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
               key={service.slug}
               className={s.card} data-reveal="card"
               data-service={service.slug}
-              data-yalda-price={discounted || undefined}
               prefetch={false}
               href={localePath(locale, `/services/${service.slug}#service-pricing-title`)}
               aria-labelledby={`${titleId} ${actionId}`}
@@ -104,7 +100,6 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
                 <div>
                   <h3 id={titleId}>{instagram ? labels.instagram : labels.web}</h3>
                   <p>{billing}</p>
-                  {discounted && <time className={s.deadline} dateTime={yaldaOffer.validThrough}>{offer.deadline}</time>}
                 </div>
               </div>
               <ul className={s.plans}>
@@ -122,9 +117,6 @@ export function PricingPreview({ locale, offerActive }: { locale: Locale; offerA
                       )}
                     </div>
                     <div className={s.amount}>
-                      {plan.regularPrice && (
-                        <del aria-label={`${offer.regularPrice} ${plan.regularPrice} ${plan.unit}`}><bdi>{plan.regularPrice}</bdi></del>
-                      )}
                       <strong><bdi>{plan.price}</bdi></strong>
                       <span>{plan.unit}</span>
                     </div>

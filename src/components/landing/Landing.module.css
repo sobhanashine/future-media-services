@@ -1,4 +1,4 @@
-.landing :where(button, a:not([data-yalda-offer]), .cardTop) svg { width: 20px; height: 20px; flex: none; }
+.landing :where(button, a, .cardTop) svg { width: 20px; height: 20px; flex: none; }
 
 .welcome { background: var(--mist); }
 .welcomeInner {

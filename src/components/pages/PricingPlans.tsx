@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { PlanRail } from "./PlanRail";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { copy, type Locale, type PricingCopy } from "@/content/site";
-import { yaldaOfferCopy, type DisplayPricingPlan } from "@/content/yalda-offer";
+import { copy, type Locale, type PricingCopy, type PricingPlan } from "@/content/site";
 import { directContactHref, contactLabel } from "@/lib/contact";
 
 export function PricingPlans({
@@ -12,7 +11,7 @@ export function PricingPlans({
   labels,
 }: {
   locale: Locale;
-  plans: DisplayPricingPlan[];
+  plans: PricingPlan[];
   labelledBy?: string;
   labels?: PricingCopy;
 }) {
@@ -25,14 +24,8 @@ export function PricingPlans({
         <h3>{plan.name}</h3>
         <p>{plan.audience}</p>
       </header>
-      <div className="pricing-plan__price" data-yalda-price={plan.regularPrice ? true : undefined}>
-        {plan.regularPrice && (
-          <div className="pricing-plan__regular-price">
-            <span>{yaldaOfferCopy[locale].regularPrice}</span>
-            <del>{plan.regularPrice} {plan.unit}</del>
-          </div>
-        )}
-        <small>{plan.regularPrice ? yaldaOfferCopy[locale].monthlyPrice : text.from}</small>
+      <div className="pricing-plan__price">
+        <small>{text.from}</small>
         <strong>{plan.price}</strong>
         <span>{plan.unit}</span>
       </div>

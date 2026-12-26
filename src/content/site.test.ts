@@ -3,7 +3,6 @@ import { copy, findService, localePath, serviceSlugs } from "./site";
 import { locales, switchLocalePath } from "./locales";
 import { readFileSync } from "node:fs";
 import { instagramRates } from "./instagram-rates";
-import { getServicePricingPlans, isYaldaOfferActive } from "./yalda-offer";
 
 describe("localised content model", () => {
   it("keeps service routes aligned across locales", () => {
@@ -42,12 +41,11 @@ describe("localised content model", () => {
     }
   });
 
-  it("keeps support quotas and monthly prices independent of Instagram promotions", () => {
+  it("keeps support quotas and monthly and three-month prices aligned across locales", () => {
     for (const locale of locales) {
       const service = findService(locale, "smart-support")!;
       expect(service.pricing?.disclaimer).toBeUndefined();
-      const plans = getServicePricingPlans(service, locale, true)!;
-      expect(plans).toEqual(service.plans);
+      const plans = service.plans!;
       expect(plans.map(plan => plan.monthlyToman)).toEqual([3_000_000, 5_500_000, 8_250_000]);
       expect(plans.map(plan => plan.threeMonthToman)).toEqual([7_800_000, 12_300_000, 18_450_000]);
       expect(plans.map(plan => plan.priceOnRequest)).toEqual([false, false, false]);
@@ -98,22 +96,9 @@ describe("localised content model", () => {
     }
   });
 
-  it("applies the Yalda discount only during the published campaign window", () => {
-    expect(isYaldaOfferActive(Date.parse("2026-12-17T23:59:59+03:30"))).toBe(false);
-    expect(isYaldaOfferActive(Date.parse("2026-12-18T00:00:00+03:30"))).toBe(true);
-    expect(isYaldaOfferActive(Date.parse("2026-12-22T23:59:59+03:30"))).toBe(true);
-    expect(isYaldaOfferActive(Date.parse("2026-12-23T00:00:00+03:30"))).toBe(false);
-
-    const expectedPrices = { fa: ["۸٫۶", "۱۳٫۱", "۲۰٫۵"], en: ["8.6M", "13.1M", "20.5M"], it: ["8,6 mln", "13,1 mln", "20,5 mln"] };
-    for (const locale of locales) {
-      const instagram = findService(locale, "instagram-management")!;
-      const website = findService(locale, "web-development")!;
-      const promotionalPlans = getServicePricingPlans(instagram, locale, true);
-      expect(promotionalPlans?.map(plan => plan.monthlyToman)).toEqual([8_600_000, 13_100_000, 20_500_000]);
-      expect(promotionalPlans?.map(plan => plan.price)).toEqual(expectedPrices[locale]);
-      expect(promotionalPlans?.map(plan => plan.regularPrice)).toEqual(instagram.plans?.map(plan => plan.price));
-      expect(getServicePricingPlans(instagram, locale, false)).toEqual(instagram.plans);
-      expect(getServicePricingPlans(website, locale, true)).toEqual(website.plans);
+  it("keeps expired offers out of the public pricing documents", () => {
+    for (const file of ["public/llms.txt", "public/pricing-fa.md", "public/pricing.md"]) {
+      expect(readFileSync(file, "utf8")).not.toMatch(/یلدا|Yalda/i);
     }
   });
 
