@@ -184,6 +184,7 @@ const sharedServiceSlugs = [
 ] as const;
 
 const faInstagramSharedFeatures = [
+  "تولید ویدیو با هوش مصنوعی",
   "پایش Insights و کار روی افزایش بازدید",
   "تنظیم بیو متناسب با پیج",
   "طراحی گرافیکی هایلایت‌ها",
@@ -202,6 +203,7 @@ const faInstagramSharedFeatures = [
 ];
 
 const enInstagramSharedFeatures = [
+  "AI video production",
   "Instagram Insights and audience reach reviews",
   "Profile-specific bio setup",
   "Highlight cover design",
@@ -343,7 +345,7 @@ export const copy: Record<Locale, SiteCopy> = {
         slug: sharedServiceSlugs[1],
         label: "محتوا + مدیریت",
         title: "مدیریت و تولید محتوای اینستاگرام",
-        summary: "ادمینی پیج کسب‌وکار در سه پلن ماهانه با تقویم محتوا، طراحی پست و استوری، تولید ریلز، انتشار و گزارش عملکرد.",
+        summary: "ادمینی پیج کسب‌وکار شما را از برنامه‌ریزی و انتشار پست، استوری و ریلز تا گزارش ماهانه بر عهده می‌گیریم. هر سه پلن شامل تولید ویدیو با هوش مصنوعی برای معرفی محصول یا خدماتتان هستند.",
         heroImage: {
           src: "/images/services/instagram-management-hero.webp",
           alt: "میز برنامه‌ریزی محتوا با دوربین، قاب‌های پست و استوری و مسیر انتشار منظم",
@@ -364,7 +366,7 @@ export const copy: Record<Locale, SiteCopy> = {
         pricing: {
           eyebrow: "پلن‌های مدیریت اینستاگرام",
           title: "تعرفهٔ ماهانهٔ ادمینی اینستاگرام",
-          body: "پلن برنزی، نقره‌ای یا طلایی را بر اساس تعداد پست و استوری ماهانه انتخاب کنید. هر سه پلن ۱۵ خدمت مشترک دارند. ثبت مکان و انتشار ویدیو در کانال‌های دیگر در پلن طلایی ارائه می‌شود.",
+          body: "پلن برنزی، نقره‌ای یا طلایی را بر اساس تعداد پست و استوری ماهانه انتخاب کنید. تولید ویدیو با هوش مصنوعی یکی از ۱۶ خدمت مشترک هر سه پلن است. ثبت مکان و انتشار ویدیو در کانال‌های دیگر در پلن طلایی ارائه می‌شود.",
           from: "هزینه ماهانه",
           includes: "حجم محتوای ماهانه",
           featured: "پیشنهادی",
@@ -514,7 +516,7 @@ export const copy: Record<Locale, SiteCopy> = {
         { question: "طراحی سایت چقدر زمان می‌برد؟", answer: "بسته به گستره پروژه، زمان اجرای پلن‌های وب‌سایت از حدود ۲ تا ۱۲ هفته متغیر است. زمان‌بندی دقیق پس از مشخص‌شدن محتوا و امکانات پروژه تعیین می‌شود." },
         { question: "آیا برای تمام پلن‌های طراحی سایت امکان پرداخت قسطی وجود دارد؟", answer: "بله. برای هر سه پلن طراحی سایت امکان پرداخت قسطی وجود دارد. برای هماهنگی شرایط پرداخت تماس بگیرید." },
         { question: "بعد از تحویل سایت، خودمان می‌توانیم محتوا را تغییر دهیم؟", answer: "بله. برای سایت‌های Headless WordPress، پنل مدیریت محتوا و آموزش استفاده از آن در محدوده هر پلن ارائه می‌شود." },
-        { question: "مدیریت اینستاگرام شامل چه چیزهایی است؟", answer: "تقویم محتوایی، طراحی پست و استوری، ساخت ریلز، هویت بصری صفحه و گزارش ماهانه؛ حجم انتشار بر اساس پلن انتخابی شما تعیین می‌شود." },
+        { question: "مدیریت اینستاگرام شامل چه چیزهایی است؟", answer: "هر سه پلن شامل تقویم محتوا، طراحی پست و استوری، ساخت ریلز، تولید ویدیو با هوش مصنوعی، طراحی هویت بصری پیج و گزارش ماهانه هستند. تعداد پست و استوری به پلن انتخابی شما بستگی دارد." },
         { question: "هزینه نهایی چه زمانی مشخص می‌شود؟", answer: "قیمت‌های سایت نقطه شروع هستند. پس از مشخص‌شدن محدوده، محتوا و امکانات لازم، برآورد نهایی را اعلام می‌کنیم." },
       ],
     },
@@ -669,7 +671,7 @@ export const copy: Record<Locale, SiteCopy> = {
         slug: sharedServiceSlugs[1],
         label: "Content + management",
         title: "Instagram content management",
-        summary: "We plan your publishing calendar, design posts and stories, and produce reels. Choose from three monthly plans.",
+        summary: "We plan and publish your posts, stories and reels, then report on performance each month. All three plans include AI video production to showcase your products or services.",
         heroImage: {
           src: "/images/services/instagram-management-hero.webp",
           alt: "A content planning desk with a camera, post and story frames, and an organized publishing route",
@@ -690,7 +692,7 @@ export const copy: Record<Locale, SiteCopy> = {
         pricing: {
           eyebrow: "Instagram management plans",
           title: "Three levels for consistent content management.",
-          body: "Choose Bronze, Silver or Gold by monthly publishing volume. All three include 15 shared services. Gold adds map listings and distribution to an additional video channel.",
+          body: "Choose Bronze, Silver or Gold by monthly publishing volume. AI video production is one of 16 services included in all three plans. Gold adds map listings and distribution to an additional video channel.",
           from: "Monthly fee",
           includes: "Monthly content volume",
           featured: "Recommended",
@@ -840,7 +842,7 @@ export const copy: Record<Locale, SiteCopy> = {
         { question: "How long does a website take?", answer: "Website plans typically take about 2 to 12 weeks, depending on scope. The final schedule is set once content and required capabilities are clear." },
         { question: "Can I pay for my website in instalments?", answer: "Yes. All three website plans offer instalments. We agree the payment schedule with you before work starts." },
         { question: "Can we update the website content after handover?", answer: "Yes. Headless WordPress websites include a content-management panel and training within the scope of each plan." },
-        { question: "What does Instagram management include?", answer: "A content calendar, post and story design, reel production, page visual identity and monthly reporting. Publishing volume is based on the selected plan." },
+        { question: "What does Instagram management include?", answer: "All three plans cover a content calendar, post and story design, reels, AI video production, visual identity and monthly reporting. The number of posts and stories depends on your plan." },
         { question: "When is the final cost confirmed?", answer: "Website prices are starting points. Once we agree on the scope, content and features, we email you a final estimate." },
       ],
     },

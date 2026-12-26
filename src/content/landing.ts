@@ -18,7 +18,7 @@ export const landingCopy = {
     servicesLink: "مشاهده همه خدمات",
     serviceCards: [
       "سایت شخصی، شرکتی یا فروشگاهی را با پنل مدیریت و آموزش ویرایش محتوا تحویل می‌گیرید.",
-      "برای پیج شما پست، استوری و ریلز می‌سازیم و هر ماه گزارش عملکرد می‌دهیم.",
+      "طراحی پست و استوری، ساخت ریلز و تولید ویدیو با هوش مصنوعی در هر سه پلن ماهانه.",
       "دستیار هوشمند به سؤال‌های مشتریان پاسخ می‌دهد و تیم شما گفتگوها را در همهٔ کانال‌ها پیگیری می‌کند.",
     ],
     websiteWorkTitle: "پروژه‌های طراحی وب‌سایت",
@@ -75,7 +75,7 @@ export const landingCopy = {
     servicesBody: "Explore what we deliver, how we work and what each service costs.", servicesLink: "Explore services",
     serviceCards: [
       "Get a personal site, company website or online store with an editor your team can use.",
-      "Plan and publish posts, stories and reels with a monthly report on your audience.",
+      "All three monthly plans cover posts, stories, reels and AI video production.",
       "Let AI answer customer questions and your team follow up across all channels.",
     ],
     websiteWorkTitle: "Website projects",
@@ -132,7 +132,7 @@ export const landingCopy = {
     servicesBody: "Scopri cosa comprende ogni servizio, come lavoriamo e quanto costa.", servicesLink: "Tutti i servizi",
     serviceCards: [
       "Sito personale, aziendale o negozio online con un pannello per aggiornare i contenuti.",
-      "Piano mensile, post, storie e reel, con un resoconto dei risultati del profilo.",
+      "Post, storie, reel e video creati con l’intelligenza artificiale in tutti e tre i piani mensili.",
       "L’assistente risponde ai clienti e il tuo team prosegue le conversazioni su tutti i canali.",
     ],
     websiteWorkTitle: "Progetti di design web",

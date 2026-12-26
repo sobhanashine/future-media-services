@@ -76,8 +76,16 @@ describe("localised content model", () => {
 
     expect(faService?.plans).toHaveLength(3);
     expect(enService?.plans).toHaveLength(3);
-    expect(faService?.sharedPlanFeatures).toHaveLength(15);
-    expect(enService?.sharedPlanFeatures).toHaveLength(15);
+    const videoFeature = {
+      fa: "تولید ویدیو با هوش مصنوعی",
+      en: "AI video production",
+      it: "Produzione di video con l’intelligenza artificiale",
+    };
+    for (const locale of locales) {
+      const features = findService(locale, "instagram-management")?.sharedPlanFeatures;
+      expect(features).toHaveLength(16);
+      expect(features).toContain(videoFeature[locale]);
+    }
     expect(faService?.plans?.map((plan) => plan.featured)).toEqual(enService?.plans?.map((plan) => plan.featured));
     expect(faService?.plans?.map(plan => plan.name)).toEqual(["برنزی", "نقره‌ای", "طلایی"]);
     expect(enService?.plans?.map(plan => plan.name)).toEqual(["Bronze", "Silver", "Gold"]);
@@ -90,6 +98,7 @@ describe("localised content model", () => {
     for (const locale of ["en", "fa"] as const) {
       const sheet = readFileSync(locale === "fa" ? "public/pricing-fa.md" : "public/pricing.md", "utf8");
       expect(sheet).not.toContain("#instagram-estimator");
+      expect(sheet).toContain(`- ${videoFeature[locale]}\n`);
       for (const amount of Object.values(instagramRates.packages)) {
         expect(sheet).toContain(amount.toLocaleString(locale === "fa" ? "fa-IR" : "en-US"));
       }
