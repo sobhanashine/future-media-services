@@ -5,6 +5,7 @@ import { landingCopy } from "@/content/landing";
 import { copy, localePath, type Locale } from "@/content/site";
 import { contactLabel } from "@/lib/contact";
 import { Icon } from "./StudioVisuals";
+import { PlanFinderSwitch } from "./PlanFinderSwitch";
 import s from "./PlanFinder.module.css";
 
 export function PlanFinder({ locale }: { locale: Locale }) {
@@ -13,7 +14,7 @@ export function PlanFinder({ locale }: { locale: Locale }) {
 
   return (
     <div className={s.finder} data-fms-reveal="panel">
-      <fieldset className={s.serviceSwitch}>
+      <PlanFinderSwitch>
         <legend className={s.visuallyHidden}>{t.service}</legend>
         {services.map((service, index) => (
           <label key={service.slug}>
@@ -22,7 +23,7 @@ export function PlanFinder({ locale }: { locale: Locale }) {
             {t.labels[index]}
           </label>
         ))}
-      </fieldset>
+      </PlanFinderSwitch>
 
       {services.map((service) => {
         const rates = service.pricing ?? pricing;
