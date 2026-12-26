@@ -251,8 +251,8 @@ export const persianBlogPosts: BlogPost[] = [
             href: "/services/instagram-management#service-pricing-title"
           },
           {
-            label: "تعرفه‌های فیوچر مدیا",
-            href: "/pricing"
+            label: "مقایسهٔ پلن‌های ادمینی در صفحهٔ تعرفه‌ها",
+            href: "/pricing#finder-instagram-management"
           },
           {
             label: "تماس برای استعلام مدیریت پیج",

@@ -31,7 +31,7 @@
 
 ## مدیریت محتوای اینستاگرام
 
-صفحهٔ خدمت: https://futuremservices.ir/services/instagram-management/
+[تعرفه و پلن‌های ماهانهٔ ادمینی اینستاگرام](https://futuremservices.ir/services/instagram-management#service-pricing-title)
 
 پلن برنزی، نقره‌ای یا طلایی را بر اساس تعداد پست و استوری ماهانه انتخاب کنید. هر سه پلن ۱۵ خدمت مشترک دارند. ثبت مکان و انتشار ویدیو در کانال‌های دیگر در پلن طلایی ارائه می‌شود.
 
