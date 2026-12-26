@@ -586,6 +586,36 @@ for (const locale of ["fa", "en"] as const) {
   });
 }
 
+test("pricing opens the linked service on direct visits, article navigation and history", async ({ page }) => {
+  const supportPanel = page.locator("#finder-smart-support");
+  const instagramPanel = page.locator("#finder-instagram-management");
+  const websitePanel = page.locator("#finder-web-development");
+
+  await page.goto("/pricing#finder-smart-support");
+  await expect(supportPanel.locator("article:visible")).toHaveCount(3);
+  await expect(websitePanel).toBeHidden();
+  await page.goto("/pricing#finder-instagram-management");
+  await expect(instagramPanel.locator("article:visible")).toHaveCount(3);
+  await page.goBack();
+  await expect(supportPanel.locator("article:visible")).toHaveCount(3);
+  await page.goto("/pricing#website-budget");
+  await expect(websitePanel).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/blog/instagram-management-monthly-report");
+  await page.getByRole("link", { name: "مقایسهٔ پلن‌های ادمینی در صفحهٔ تعرفه‌ها" }).click();
+  await expect(page).toHaveURL(/\/pricing#finder-instagram-management$/);
+  await expect(instagramPanel.locator("article:visible")).toHaveCount(3);
+  await expect(instagramPanel.locator('a[href="tel:+989116004866"]')).toHaveCount(3);
+  await expect(instagramPanel.locator('a[href="/services/instagram-management#service-pricing-title"]')).toBeVisible();
+
+  await page.goto("/blog/smart-support-instagram-reply-volume");
+  await page.locator('a[href="/pricing#finder-smart-support"]').click();
+  await expect(page).toHaveURL(/\/pricing#finder-smart-support$/);
+  await expect(supportPanel.locator("article:visible")).toHaveCount(3);
+  await expect(supportPanel.locator('a[href="tel:+989116004866"]')).toHaveCount(3);
+});
+
 test("pricing stays usable at narrow widths and switches by keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/pricing");

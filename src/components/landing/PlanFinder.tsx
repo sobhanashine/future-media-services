@@ -4,6 +4,7 @@ import { supportOfferCopy } from "@/content/smart-support";
 import { copy, formatNumber, localePath, type Locale, type PricingCopy, type PricingPlan } from "@/content/site";
 import { contactLabel, directContactHref } from "@/lib/contact";
 import { Icon, serviceIcons } from "./StudioVisuals";
+import { PlanFinderSwitch } from "./PlanFinderSwitch";
 import s from "./PlanFinder.module.css";
 
 const words = {
@@ -79,7 +80,7 @@ export function PlanFinder({ locale }: { locale: Locale }) {
 
   return (
     <div className={s.finder}>
-      <fieldset className={s.serviceSwitch}>
+      <PlanFinderSwitch>
         <legend className="sr-only">{t.service}</legend>
         {services.map((service, index) => (
           <label key={service.slug}>
@@ -88,7 +89,7 @@ export function PlanFinder({ locale }: { locale: Locale }) {
             {t.labels[index]}
           </label>
         ))}
-      </fieldset>
+      </PlanFinderSwitch>
       {services.map(service => {
         const rates = service.pricing ?? pricing;
         const { plans } = service;
