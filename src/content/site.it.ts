@@ -66,7 +66,7 @@ export const italianCopy: SiteCopy = {
     },
     {
       slug: "instagram-management", label: "Contenuti e gestione", title: "Gestione dei contenuti Instagram",
-      summary: "Calendario editoriale, grafica per post e storie, produzione di reel e gestione del profilo con tre piani mensili.",
+      summary: "Pianifichiamo e pubblichiamo post, storie e reel e ogni mese ti inviamo un report. Tutti e tre i piani includono la produzione di video con l’intelligenza artificiale per presentare i tuoi prodotti o servizi.",
       heroImage: { src: "/images/services/instagram-management-hero.webp", alt: "Una postazione di produzione con fotocamera, formati per post e storie e calendario editoriale" },
       problem: "Pubblicare con regolarità richiede idee, materiali approvati e tempo per capire quali contenuti interessano al pubblico.",
       deliverables: ["Calendario editoriale, hashtag e programmazione", "Post, storie, reel, video e didascalie", "Interazioni con il pubblico e gli account pertinenti", "Pianificazione e gestione delle campagne Instagram", "Modelli grafici, identità visiva e copertine delle storie in evidenza", "Sicurezza del profilo, assistenza al recupero e report mensile"],
@@ -83,12 +83,12 @@ export const italianCopy: SiteCopy = {
       },
       pricing: {
         eyebrow: "Piani Instagram", title: "Tre piani per la gestione del profilo",
-        body: "Bronzo, Argento e Oro si distinguono per il numero di contenuti mensili. Tutti includono 15 attività. Oro comprende anche le mappe e la pubblicazione su un secondo canale video.",
+        body: "Bronzo, Argento e Oro si distinguono per il numero di contenuti mensili. I 16 servizi comuni ai tre piani comprendono la produzione di video con l’intelligenza artificiale. Oro include anche le mappe e la pubblicazione su un secondo canale video.",
         from: "Canone mensile", includes: "Contenuti inclusi", featured: "Consigliato",
         disclaimer: "Le tariffe sono mensili e sono espresse in toman iraniani. Prima del contratto concordiamo formati, materiali da fornire e modalità di produzione dei reel.",
       },
       sharedPlanTitle: "Incluso in tutti e tre i piani",
-      sharedPlanFeatures: ["Analisi di Instagram Insights e delle visualizzazioni", "Ottimizzazione della biografia", "Copertine delle storie in evidenza", "Progettazione di storie animate", "Report mensile", "Copertina e grafica finale dei reel", "Sceneggiature originali ispirate alle tendenze pertinenti", "Assistenza dalle 9 alle 16, ora di Teheran", "Banner mensile per promozioni o concorsi", "Contratto scritto", "Assistenza al recupero dell’account", "Creazione di un profilo business se necessario", "Progettazione del logotipo", "Voce narrante umana per alcuni reel", "Se necessario, ricerca e montaggio di immagini e video da fonti affidabili"],
+      sharedPlanFeatures: ["Produzione di video con l’intelligenza artificiale", "Analisi di Instagram Insights e delle visualizzazioni", "Ottimizzazione della biografia", "Copertine delle storie in evidenza", "Progettazione di storie animate", "Report mensile", "Copertina e grafica finale dei reel", "Sceneggiature originali ispirate alle tendenze pertinenti", "Assistenza dalle 9 alle 16, ora di Teheran", "Banner mensile per promozioni o concorsi", "Contratto scritto", "Assistenza al recupero dell’account", "Creazione di un profilo business se necessario", "Progettazione del logotipo", "Voce narrante umana per alcuni reel", "Se necessario, ricerca e montaggio di immagini e video da fonti affidabili"],
       plans: [
         {
           name: "Bronzo", audience: "Per piccole attività", monthlyToman: instagramRates.packages.bronze, price: monthlyPrice(instagramRates.packages.bronze), unit: "di toman", timeline: "al mese",
@@ -178,7 +178,7 @@ export const italianCopy: SiteCopy = {
       { question: "Quanto tempo serve per realizzare un sito?", answer: "I piani prevedono in genere da 2 a 12 settimane. Confermiamo il calendario quando abbiamo definito i contenuti e le funzioni richieste." },
       { question: "Posso pagare il sito a rate?", answer: "Sì. Il pagamento a rate è disponibile per tutti e tre i piani web. Concordiamo insieme le scadenze." },
       { question: "Posso aggiornare il sito dopo la consegna?", answer: "Sì. I siti con WordPress headless includono il pannello per gestire i contenuti e la formazione prevista dal piano scelto." },
-      { question: "Cosa comprende la gestione di Instagram?", answer: "Calendario editoriale, grafica per post e storie, produzione di reel, identità visiva e report mensile. Il numero di contenuti dipende dal piano." },
+      { question: "Cosa comprende la gestione di Instagram?", answer: "Tutti e tre i piani includono calendario editoriale, grafica per post e storie, reel, produzione di video con l’intelligenza artificiale, identità visiva e report mensile. Il numero di contenuti dipende dal piano." },
       { question: "Quando viene confermato il prezzo?", answer: "Le tariffe dei siti sono prezzi di partenza in toman iraniani. Dopo il confronto su contenuti e funzioni ricevi il preventivo per il progetto concordato." },
     ],
   },

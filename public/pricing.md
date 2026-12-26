@@ -1,6 +1,6 @@
 # Future Media Services pricing
 
-Instagram rates reviewed: 2026-11-19
+Instagram rates reviewed: 2026-12-27
 
 Website fees are starting prices. Final scope, timing, domain, hosting, paid services and out-of-scope features are confirmed by email. Installment payment is available for website plans by arrangement.
 
@@ -33,7 +33,7 @@ Service page: https://futuremservices.ir/en/services/web-development/
 
 Service page: https://futuremservices.ir/en/services/instagram-management/
 
-Choose Bronze, Silver or Gold by monthly publishing volume. All three include 15 shared services. Gold adds map listings and distribution to an additional video channel.
+Choose Bronze, Silver or Gold by monthly publishing volume. AI video production is one of 16 services included in all three plans. Gold adds map listings and distribution to an additional video channel.
 
 The initial Instagram account review is free.
 
@@ -62,6 +62,7 @@ The initial Instagram account review is free.
 
 ### Included in all three plans
 
+- AI video production
 - Insights monitoring and work on view growth
 - Profile-specific bio setup
 - Graphic highlight design

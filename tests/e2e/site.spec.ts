@@ -282,6 +282,7 @@ test("Instagram management stays local and exposes all three monthly plans", asy
   expect(offers.map(offer => offer.priceSpecification.price)).toEqual([119_000_000, 164_000_000, 238_000_000]);
   for (const offer of offers) expect(offer).not.toHaveProperty("priceValidUntil");
   await expect(page.getByText("خدمات مشترک در هر سه پلن")).toBeVisible();
+  await expect(page.locator(".shared-plan-features").getByText("تولید ویدیو با هوش مصنوعی")).toBeVisible();
   await expect(page.locator('a[href*="faratar.agency"]')).toHaveCount(0);
 });
 
@@ -580,7 +581,9 @@ for (const locale of ["fa", "en"] as const) {
       if (service === "instagram-management") {
         await expect(panel.locator("article del")).toHaveCount(0);
         await panel.locator("details:has(ul) summary").click();
-        await expect(panel.locator("details ul li")).toHaveCount(15);
+        const sharedFeatures = panel.locator("details ul li");
+        await expect(sharedFeatures).toHaveCount(16);
+        await expect(sharedFeatures).toContainText([locale === "fa" ? "تولید ویدیو با هوش مصنوعی" : "AI video production"]);
       }
     }
   });
