@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { HomePage } from "@/components/pages/HomePage";
 
-export { metadata } from "../layout";
+export const metadata: Metadata = {
+  robots: { index: false, follow: true },
+};
 
 export default function Page() {
   return <HomePage locale="en" />;

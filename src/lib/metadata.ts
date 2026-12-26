@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { localePath, type Locale } from "@/content/locales";
+import { localePath, locales, type Locale } from "@/content/locales";
 import { officeLocation } from "@/content/office";
 import { videoChannels } from "@/content/video-channels";
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://futuremservices.ir";
+export const indexableHomeLocales: readonly Locale[] = ["fa", "it"];
 const siteName = "Future Media Services";
 const siteAlternateNames = ["FMS", "فیوچر مدیا سرویسز", "فیوچر مدیا"];
 const canonicalHome = new URL("/", siteUrl).toString();
@@ -16,21 +17,20 @@ export function createMetadata(
 ): Metadata {
   const canonicalPath = localePath(locale, path);
   const canonical = new URL(canonicalPath, siteUrl).toString();
+  const alternateLocales = path === "" || path === "/" ? indexableHomeLocales : locales;
+  const languages = alternateLocales.includes(locale)
+    ? {
+        ...Object.fromEntries(alternateLocales.map((target) => [target, new URL(localePath(target, path), siteUrl).toString()])),
+        "x-default": new URL(localePath("fa", path), siteUrl).toString(),
+      }
+    : undefined;
   const socialImage = new URL(locale === "fa" ? "/images/fms-social.png" : "/images/fms-social-" + locale + ".png", siteUrl).toString();
 
   return {
     title,
     description,
     metadataBase: new URL(siteUrl),
-    alternates: {
-      canonical,
-      languages: {
-        fa: new URL(localePath("fa", path), siteUrl).toString(),
-        en: new URL(localePath("en", path), siteUrl).toString(),
-        it: new URL(localePath("it", path), siteUrl).toString(),
-        "x-default": new URL(localePath("fa", path), siteUrl).toString(),
-      },
-    },
+    alternates: { canonical, languages },
     openGraph: {
       type: "website",
       locale: { fa: "fa_IR", en: "en_GB", it: "it_IT" }[locale],
