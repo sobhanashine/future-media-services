@@ -5,17 +5,22 @@ import { projectSlugs } from "@/content/projects";
 import { localePath, serviceSlugs } from "@/content/site";
 import { serviceSpecialties, specialtyPath } from "@/content/service-specialties";
 import { locales } from "@/content/locales";
-import { siteUrl } from "@/lib/metadata";
+import { indexableHomeLocales, siteUrl } from "@/lib/metadata";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["", "/services", "/pricing", "/work", "/about", "/faq", "/contact", "/privacy"];
+  const staticPaths = ["/services", "/pricing", "/work", "/about", "/faq", "/contact", "/privacy"];
 
   const entries = [
+    ...indexableHomeLocales.map((locale) => ({
+      url: new URL(localePath(locale), siteUrl).toString(),
+      changeFrequency: "weekly" as const,
+      priority: 1,
+    })),
     ...locales.flatMap((locale) => [
       ...staticPaths.map((path) => ({
         url: new URL(localePath(locale, path), siteUrl).toString(),
-        changeFrequency: path === "" ? "weekly" as const : "monthly" as const,
-        priority: path === "" ? 1 : 0.7,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
       })),
       ...serviceSlugs.map((slug) => ({
         url: new URL(localePath(locale, `/services/${slug}`), siteUrl).toString(),
