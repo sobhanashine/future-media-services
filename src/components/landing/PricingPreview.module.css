@@ -82,13 +82,6 @@
   font-size: 15px;
 }
 
-.deadline {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--studio-red);
-}
-
 .plans {
   display: grid;
   flex: 1;
@@ -141,14 +134,10 @@
   line-height: 1.25;
 }
 
-.amount span, .amount del {
+.amount span {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.5;
-}
-
-.amount del + strong {
-  color: var(--studio-red);
 }
 
 .cardAction {
@@ -166,12 +155,8 @@
   transition: background-color .16s var(--ease);
 }
 
-.card[data-yalda-price] .cardAction, .card:hover .cardAction {
+.card:hover .cardAction {
   background: var(--studio-red);
-}
-
-.card[data-yalda-price]:hover .cardAction {
-  background: var(--pressed);
 }
 
 .support {

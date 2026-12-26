@@ -4,16 +4,14 @@ import { PlanFinder } from "@/components/landing/PlanFinder";
 import { IllustratedBanner } from "@/components/landing/ServiceOverview";
 import { landingCopy } from "@/content/landing";
 import type { Locale } from "@/content/site";
-import { isYaldaOfferActiveForRequest } from "@/lib/yalda-offer";
 import s from "./ServicePortfolio.module.css";
 
-export async function PlansPage({ locale }: { locale: Locale }) {
-  const offerActive = await isYaldaOfferActiveForRequest();
+export function PlansPage({ locale }: { locale: Locale }) {
   return <div className={s.directory}>
     <IllustratedBanner subject="pricing" locale={locale} category={interfaceCopy[locale].pricingLabel}
       title={interfaceCopy[locale].pricingTitle} />
     <section id="pricing" aria-label={landingCopy[locale].comparePlans} className={`container-shell ${s.offers}`}>
-      <PlanFinder locale={locale} offerActive={offerActive}/>
+      <PlanFinder locale={locale} />
     </section>
     {locale === "fa" && (
       <section className={`container-shell service-detail__content ${s.budget}`} aria-labelledby="website-budget">

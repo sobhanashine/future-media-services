@@ -2,7 +2,6 @@ import Link from "next/link";
 import { interfaceCopy } from "@/content/interface";
 import { landingCopy } from "@/content/landing";
 import { copy, formatIndex, localePath, type Locale } from "@/content/site";
-import { getServicePricingPlans } from "@/content/yalda-offer";
 import { Icon, serviceIcons } from "./StudioVisuals";
 import { WorkflowDrawing } from "./StudioDrawings";
 import { BannerDrawing, type DrawingSubject } from "./StudioScenes";
@@ -45,14 +44,14 @@ export function IllustratedBanner({ locale, title, category, subject = "puzzle",
   );
 }
 
-export function ServiceOverview({ locale, offerActive }: { locale: Locale; offerActive: boolean }) {
+export function ServiceOverview({ locale }: { locale: Locale }) {
   const t = words[locale];
   const content = copy[locale];
   const landing = landingCopy[locale];
   return (
     <section id="services" aria-label={content.nav.services} className={`container-shell service-list ${s.grid}`}>
       {content.services.map((service, index) => {
-        const first = getServicePricingPlans(service, locale, offerActive)?.[0];
+        const first = service.plans?.[0];
         const prefix = first?.monthlyToman ? interfaceCopy[locale].monthlyFrom : content.pricing.from;
         const titleId = `service-card-${service.slug}`;
         return (

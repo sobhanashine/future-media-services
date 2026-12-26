@@ -73,8 +73,7 @@
 }
 .price { gap: 2px 6px; margin-block: 14px 10px; align-items: baseline; align-content: flex-start; color: var(--copy); font-size: 14px; }
 .price strong { color: var(--ink); font-weight: 700; font-size: clamp(32px, 2.8vw, 42px); line-height: 1.25; white-space: nowrap; }
-.price del { flex-basis: 100%; color: var(--muted); }
-.price del + strong, .plan[data-featured] .price strong { color: var(--studio-red); }
+.plan[data-featured] .price strong { color: var(--studio-red); }
 .audience { color: var(--copy); text-wrap: pretty; padding-block-end: 18px; }
 .delivery { display: flex; gap: 8px; margin-block-start: 10px; }
 .delivery bdi { font-weight: 600; color: var(--ink); }
@@ -155,9 +154,8 @@
 .shared summary { min-height: 62px; }
 .shared ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; padding-block: 8px 24px; font-size: 15px; }
 .disclaimer { font-size: 15px; margin-block: 20px 8px; color: var(--copy); }
-.links, .yaldaNotice { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 28px; }
 .planGrid + .links { margin-block-start: 20px; }
-.yaldaNotice { background: var(--wash); color: var(--pressed); padding: 14px 20px; border-radius: 12px; margin-block-end: 16px; justify-content: space-between; }
 .links a { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--studio-red); }
 .links a:hover { color: var(--pressed); text-decoration: underline; }
 .links:dir(rtl) svg { transform: scaleX(-1); }

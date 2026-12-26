@@ -63,7 +63,6 @@
   gap: var(--gap);
   padding-block: 24px clamp(36px, 4vw, 56px);
 }
-.service :global(.service-detail__hero-copy [data-yalda-offer]) { width: 100%; margin-block: 4px; }
 .service :global(.service-detail__hero-copy) { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .service :global(.service-detail__hero-copy) > :is(h1, p) { flex-basis: 100%; }
 .heroSummary { color: var(--copy); font-size: var(--lead); margin-block-end: 16px; }
@@ -142,7 +141,6 @@
 .service :global(.service-detail__pricing) { padding-block: var(--section); border-block-start: 1px solid var(--line); }
 .service :global(.pricing-section__intro) { max-width: 840px; margin-block-end: 32px; }
 .service :global(.pricing-section__intro) h2 { scroll-margin-block-start: 44px; margin-block-end: 12px; }
-.yaldaNotice { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-block-end: 20px; color: var(--studio-red); }
 .service :global(.pricing-plans__hint), .service :global(.plan-picker) { display: none; }
 .service :global(.pricing-plans) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
 .service :global(.pricing-plan) {
@@ -156,7 +154,7 @@
   font-size: 16px;
 }
 .service :global(.pricing-plan[data-featured]) { background: var(--studio-red); color: white; }
-.service :global(.pricing-plan[data-featured]) :is(p, li > span:first-child, del, strong, small, :global(.pricing-plan__regular-price), :global(.pricing-plan__payment-note)) { color: inherit; }
+.service :global(.pricing-plan[data-featured]) :is(p, li > span:first-child, strong, small, :global(.pricing-plan__payment-note)) { color: inherit; }
 .service :global(.pricing-plan[data-featured]) :global(.pricing-plan__scope) { border-color: #ffffff52; }
 .service :global(.pricing-plan) :global(.pricing-plan__cta) { background: var(--ink); color: white; }
 .service :global(.pricing-plan) :global(.pricing-plan__cta):hover { background: #100e12; }
@@ -164,7 +162,6 @@
 .service :global(.plan-recommendation) { position: absolute; inset-block-start: 0; inset-inline-end: 0; background: var(--ink); color: white; padding: 4px 16px; border-end-start-radius: 12px; border-start-end-radius: 14px; }
 .service :global(.pricing-plan) header p, .service :global(.pricing-plan__description) { color: var(--copy); margin-block-start: 8px; }
 .service :global(.pricing-plan__price) { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin-block: 24px 8px; }
-.service :global(.pricing-plan__regular-price) { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 14px; }
 .service :global(.pricing-plan__price) small { font-size: 14px; }
 .service :global(.pricing-plan__price) strong { font-size: 36px; font-weight: 700; line-height: 1.25; color: var(--studio-red); }
 .service :global(.pricing-plan__payment-note) { font-size: 14px; color: var(--pressed); margin-block-start: 8px; text-decoration: underline; text-underline-offset: .25em; }

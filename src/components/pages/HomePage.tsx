@@ -10,13 +10,11 @@ import { BrandReel } from "@/components/landing/BrandReel";
 import { StudioTeam } from "@/components/landing/StudioScenes";
 import { WorkEdition } from "@/components/landing/WorkEdition";
 import { ContactForm } from "./ContactForm";
-import { YaldaOffer } from "./YaldaOffer";
 import { guideEditions } from "@/content/guide-editions";
 import { findPersianBlogPost } from "@/content/blog";
 import { landingCopy } from "@/content/landing";
 import { copy, formatNumber, localePath, type Locale } from "@/content/site";
 import { contactLabel, phoneHref } from "@/lib/contact";
-import { isYaldaOfferActiveForRequest } from "@/lib/yalda-offer";
 import s from "@/components/landing/Landing.module.css";
 
 const journalGuides = [
@@ -34,11 +32,10 @@ function Intro({ words, id, body, children }: { words: readonly [string, string,
   </header>;
 }
 
-export async function HomePage({ locale }: { locale: Locale }) {
+export function HomePage({ locale }: { locale: Locale }) {
   const t = landingCopy[locale];
   const content = copy[locale];
   const faq = content.faq.items.slice(0, 3);
-  const offerActive = await isYaldaOfferActiveForRequest();
   return <div className={s.landing} id="top">
     <JsonLd data={{
       "@context": "https://schema.org", "@type": "FAQPage",
@@ -58,7 +55,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <div className={s.team} data-enter="visual"><StudioTeam /></div>
       </div>
     </section>
-    <div className={s.homeServices}><ServiceOverview locale={locale} offerActive={offerActive} /></div>
+    <div className={s.homeServices}><ServiceOverview locale={locale} /></div>
     <div className="container-shell" data-reveal><BrandReel locale={locale} /></div>
 
     <div id="work" className={`container-shell ${s.portfolio}`}>
@@ -72,10 +69,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
     </div>
 
-    {offerActive && <div className="container-shell" data-reveal>
-      <YaldaOffer locale={locale} href={localePath(locale, "/services/instagram-management#service-pricing-title")} />
-    </div>}
-    <PricingPreview locale={locale} offerActive={offerActive} />
+    <PricingPreview locale={locale} />
 
     <section id="about" className={`container-shell ${s.about}`} aria-labelledby="about-statement">
       <div data-reveal>
