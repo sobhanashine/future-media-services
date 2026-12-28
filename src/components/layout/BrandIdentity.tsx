@@ -1,18 +1,15 @@
 import Image from "next/image";
-import brandMark from "@/components/landing/art/studio-symbol.webp";
 
 export function BrandIdentity() {
   return (
-    <>
-      <span className="brand-symbol" aria-hidden="true">
-        <Image
-          src={brandMark}
-          alt=""
-          className="brand-symbol__image"
-          unoptimized
-        />
-      </span>
-      <span className="brand-wordmark">FMS</span>
-    </>
+    <Image
+      className="brand-logo"
+      src="/images/fms-logo.svg"
+      alt=""
+      width={500}
+      height={345}
+      loading="eager"
+      unoptimized
+    />
   );
 }

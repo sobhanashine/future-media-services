@@ -124,7 +124,7 @@ export function SiteHeader({ locale, common, nav }: { locale: Locale; common: Si
         }}>
         <div className={s.sheet}>
           <div className={s.bar}>
-            <Link href={home} onClick={close} className={s.wordmark} aria-label={common.homeAria} dir="ltr">Future Media Services<span>.</span></Link>
+            <Link href={home} onClick={close} className="brand-mark" aria-label={common.homeAria}><BrandIdentity /></Link>
             <button ref={closeButton} type="button" className={s.close} aria-label={nav.close} onClick={close}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
             </button>

@@ -7,7 +7,7 @@ import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { copy, localePath, type Locale } from "@/content/site";
 import { officeCopy } from "@/content/office";
 import { directContactHref, contactLabel } from "@/lib/contact";
-import symbol from "@/components/landing/art/studio-symbol.webp";
+import symbol from "@/components/landing/art/fms-monogram.svg";
 import webPhoto from "@/components/landing/art/studio-reel.webp";
 import campaign from "@/components/landing/art/simone-chess.webp";
 import s from "./StudioEditorial.module.css";
@@ -31,7 +31,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </div>
         <figure className={s.studioPrint} data-reveal>
           <div className={s.studioBoard} aria-hidden="true">
-            <div className={s.identitySheet} dir="ltr"><Image src={symbol} alt="" sizes="120px" /><b>Future Media<br/>Services.</b></div>
+            <div className={s.identitySheet} dir="ltr"><Image src={symbol} alt="" unoptimized /><b>Future Media<br/>Services.</b></div>
             <div className={s.webSheet}><Image src={webPhoto} alt="" fill sizes="(min-width: 850px) 23vw, 46vw" /></div>
             <div className={s.campaignSheet}><Image src={campaign} alt="" fill sizes="(min-width: 850px) 14vw, 30vw" /></div>
           </div>

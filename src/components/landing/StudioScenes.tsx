@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Gear, PuzzleDrawing, Spark } from "./StudioDrawings";
+import monogram from "./art/fms-monogram.svg";
 
 const ink = "var(--ink)";
 const white = "var(--paper)";
@@ -76,8 +77,7 @@ function Laptop() {
   return <g>
     <path fill={white} d="M0 0h156q10 0 11 10l17 91H16L-7 9Q-9 0 0 0Z" />
     <path fill={ink} d="M15 101h202q0 9-12 9H23q-8 0-8-9Z"/>
-    <path transform="translate(68 43) skewX(12)" d="M0 0h36l-6 7H6Zm8 11h18l-7 9-3 4Z" fill={ink} stroke="none"/>
-    <path d="m92 65 8-11h7L94 71Z" fill={red} stroke="none"/>
+    <image href={monogram.src} transform="translate(63 39) skewX(12)" width="44" height="27" />
   </g>;
 }
 

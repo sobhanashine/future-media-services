@@ -8,10 +8,11 @@ test("Persian and English home experiences are reachable", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("وب‌سایت و مدیریت اینستاگرام");
   await expect(page.getByRole("link", { name: "بازدید از سایت — سیمون فود" }))
     .toHaveAttribute("href", "https://simonefood.ir");
-  const brandImages = page.locator(".brand-symbol img");
-  await expect(brandImages).toHaveCount(2);
-  await expect(brandImages.first()).toHaveJSProperty("complete", true);
-  expect(decodeURIComponent(await brandImages.first().getAttribute("src") ?? "")).toMatch(/studio-symbol(?:\.[^/]+)?\.webp/);
+  for (const selector of [".site-header__inner .brand-mark", ".footer-brand"]) {
+    const logo = page.locator(selector).locator("img");
+    await expect(logo).toHaveAttribute("src", "/images/fms-logo.svg");
+    await expect(logo).toHaveJSProperty("naturalWidth", 500);
+  }
 
   await page.getByRole("link", { name: "Switch to English" }).click();
   await expect(page).toHaveURL(/\/en$/);
@@ -46,14 +47,14 @@ test("mobile navigation fills the viewport, traps focus and opens standalone pag
   await expect(page.getByRole("heading", {level: 1})).toBeVisible();
 });
 
-test("mobile menu transitions in both directions and keeps a discreet wordmark focus indicator", async ({ page }) => {
+test("mobile menu transitions in both directions and keeps keyboard focus visible on the logo", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const toggle = page.getByRole("button", { name: "بازکردن منو" });
   const sheet = page.locator("#mobile-menu");
   const close = sheet.getByRole("button", { name: "بستن منو" });
-  const brand = sheet.getByText("Future Media Services.", { exact: true });
+  const brand = sheet.getByRole("link", { name: /صفحهٔ اصلی فیوچر مدیا/ });
 
   await sheet.evaluate(menu => {
     menu.addEventListener("transitionrun", event => {
@@ -68,8 +69,8 @@ test("mobile menu transitions in both directions and keeps a discreet wordmark f
   await expect(sheet).toHaveAttribute("data-motion-open", "");
   await page.keyboard.press("Shift+Tab");
   await expect(brand).toBeFocused();
-  await expect(brand).toHaveCSS("outline-style", "none");
-  await expect(brand).toHaveCSS("text-decoration-line", "underline");
+  await expect(brand.locator("img")).toHaveAttribute("src", "/images/fms-logo.svg");
+  await expect(brand).toHaveCSS("outline-style", "solid");
   await expect(sheet).toHaveCSS("opacity", "1");
 
   await close.click();
