@@ -1,18 +1,25 @@
 import Image from "next/image";
-import brandMark from "@/components/landing/art/studio-symbol.webp";
+import monogram from "@/components/landing/art/fms-monogram.svg";
 
-export function BrandIdentity() {
+export function BrandIdentity({ compactOnMobile = false }: { compactOnMobile?: boolean }) {
+  const logo = (
+    <Image
+      className="brand-logo"
+      src="/images/fms-logo.svg"
+      alt=""
+      width={500}
+      height={345}
+      loading="eager"
+      unoptimized
+    />
+  );
+
+  if (!compactOnMobile) return logo;
+
   return (
-    <>
-      <span className="brand-symbol" aria-hidden="true">
-        <Image
-          src={brandMark}
-          alt=""
-          className="brand-symbol__image"
-          unoptimized
-        />
-      </span>
-      <span className="brand-wordmark">FMS</span>
-    </>
+    <picture>
+      <source media="(max-width: 809px)" srcSet={monogram.src} width={monogram.width} height={monogram.height} />
+      {logo}
+    </picture>
   );
 }

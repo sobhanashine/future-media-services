@@ -8,10 +8,11 @@ test("Persian and English home experiences are reachable", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("وب‌سایت و مدیریت اینستاگرام");
   await expect(page.getByRole("link", { name: "بازدید از سایت — سیمون فود" }))
     .toHaveAttribute("href", "https://simonefood.ir");
-  const brandImages = page.locator(".brand-symbol img");
-  await expect(brandImages).toHaveCount(2);
-  await expect(brandImages.first()).toHaveJSProperty("complete", true);
-  expect(decodeURIComponent(await brandImages.first().getAttribute("src") ?? "")).toMatch(/studio-symbol(?:\.[^/]+)?\.webp/);
+  for (const selector of [".site-header__inner .brand-mark", ".footer-brand"]) {
+    const logo = page.locator(selector).locator("img");
+    await expect(logo).toHaveAttribute("src", "/images/fms-logo.svg");
+    await expect(logo).toHaveJSProperty("naturalWidth", 500);
+  }
 
   await page.getByRole("link", { name: "Switch to English" }).click();
   await expect(page).toHaveURL(/\/en$/);
@@ -46,14 +47,14 @@ test("mobile navigation fills the viewport, traps focus and opens standalone pag
   await expect(page.getByRole("heading", {level: 1})).toBeVisible();
 });
 
-test("mobile menu transitions in both directions and keeps a discreet wordmark focus indicator", async ({ page }) => {
+test("mobile menu transitions in both directions and keeps keyboard focus visible on the logo", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const toggle = page.getByRole("button", { name: "بازکردن منو" });
   const sheet = page.locator("#mobile-menu");
   const close = sheet.getByRole("button", { name: "بستن منو" });
-  const brand = sheet.getByText("Future Media Services.", { exact: true });
+  const brand = sheet.getByRole("link", { name: /صفحهٔ اصلی فیوچر مدیا/ });
 
   await sheet.evaluate(menu => {
     menu.addEventListener("transitionrun", event => {
@@ -68,8 +69,8 @@ test("mobile menu transitions in both directions and keeps a discreet wordmark f
   await expect(sheet).toHaveAttribute("data-motion-open", "");
   await page.keyboard.press("Shift+Tab");
   await expect(brand).toBeFocused();
-  await expect(brand).toHaveCSS("outline-style", "none");
-  await expect(brand).toHaveCSS("text-decoration-line", "underline");
+  await expect(brand.locator("img")).toHaveJSProperty("naturalHeight", 306);
+  await expect(brand).toHaveCSS("outline-style", "solid");
   await expect(sheet).toHaveCSS("opacity", "1");
 
   await close.click();
@@ -120,6 +121,41 @@ test("home and contact pages offer the contact method for the current language",
     await expect(page).toHaveURL(new RegExp(`/${locale}/contact#message$`));
     await expect(contactForm.locator('input[type="email"]')).toBeVisible();
     await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+  }
+});
+
+test("the FMS logo fits the header at phone, tablet and desktop breakpoints in every language", async ({ page }) => {
+  const logo = page.locator(".site-header__inner .brand-logo");
+  for (const path of ["/", "/en", "/it"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 375, 390, 768, 809, 810, 1024, 1081, 1440, 1920, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      const initialWidth = await logo.evaluate(el => el.getBoundingClientRect().width);
+      await expect(logo).toHaveJSProperty("naturalHeight", width < 810 ? 306 : 345);
+      const bounds = await logo.evaluate((image: HTMLImageElement) => {
+        const header = image.closest(".site-header__inner")!;
+        const frame = header.getBoundingClientRect();
+        const rect = image.getBoundingClientRect();
+        const nav = header.querySelector<HTMLElement>(".desktop-nav")!;
+        const next = nav.offsetWidth ? nav : header.querySelector(".header-actions")!;
+        const adjacent = next.getBoundingClientRect();
+        return {
+          gap: Math.max(adjacent.left - rect.right, rect.left - adjacent.right),
+          padding: Math.min(rect.top - frame.top, frame.bottom - rect.bottom),
+          width: rect.width,
+          height: rect.height,
+          distortion: Math.abs(rect.width - rect.height * image.naturalWidth / image.naturalHeight),
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(bounds.gap).toBeGreaterThanOrEqual(12);
+      expect(bounds.padding).toBeGreaterThanOrEqual(8);
+      expect(bounds.width).toBeCloseTo(initialWidth, 1);
+      expect(bounds.height).toBeGreaterThanOrEqual(44);
+      expect(bounds.distortion).toBeLessThan(1);
+      expect(bounds.overflow).toBeLessThanOrEqual(0);
+    }
   }
 });
 

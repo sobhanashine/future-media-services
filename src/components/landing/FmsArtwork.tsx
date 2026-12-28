@@ -7,7 +7,7 @@ import smile from "./art/simone-smile.webp";
 import reel from "./art/studio-reel.webp";
 import edit from "./art/studio-edit.webp";
 import story from "./art/studio-story.webp";
-import symbol from "./art/studio-symbol.webp";
+import symbol from "./art/fms-monogram.svg";
 import stillLife from "./art/simone-still-life.webp";
 import ofoqModel from "./art/ofoq-engineering.webp";
 import booking from "./art/ermetes-booking.webp";
@@ -35,7 +35,7 @@ export function FmsServiceArt({ index, locale }: { index: number; locale: Locale
     </span>;
   }
   if (index === 2) return <span className={art.profile} aria-hidden="true" dir="ltr">
-    <Image src={symbol} alt="" className={art.profileMark} sizes="56px"/>
+    <Image src={symbol} alt="" className={art.profileMark} unoptimized/>
     <span>Future Media<br/><em>Services.</em></span>
     <Image src={stillLife} alt="" className={art.profilePrint} sizes="(min-width: 1000px) 9vw, 28vw"/>
   </span>;
@@ -64,7 +64,7 @@ export function FmsStudioArt({ locale }: {locale: Locale}) {
 export function FmsSocialArt({ index }: {index: number}) {
   if (index === 0) return <span className={art.storySpread}><span><Image src={story} alt="" fill sizes="(min-width:810px) 11vw, 32vw"/></span></span>;
   if (index === 1) return <span className={art.reelCover}><Image src={edit} alt="" fill sizes="(min-width:810px) 26vw, 72vw"/><i aria-hidden="true"/></span>;
-  return <span className={art.signatureCover}><Image src={symbol} alt="" sizes="(min-width:810px) 11vw, 30vw"/><span dir="ltr">Future Media Services</span></span>;
+  return <span className={art.signatureCover}><Image src={symbol} alt="" unoptimized/><span dir="ltr">Future Media Services</span></span>;
 }
 
 export function FeatureArt({ index, locale }: { index: number; locale: Locale }) {

@@ -26,14 +26,6 @@
 }
 .bar, .links a, .callback { display: flex; justify-content: space-between; align-items: center; }
 .bar { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-.wordmark { font: 600 19px/1.25 var(--font-app);  }
-.wordmark span { color: var(--studio-red); }
-.wordmark:focus-visible {
-  outline: none;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
 .close {
   display: grid;
   width: 44px;
