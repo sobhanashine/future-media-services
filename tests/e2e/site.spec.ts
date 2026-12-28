@@ -10,6 +10,7 @@ test("Persian and English home experiences are reachable", async ({ page }) => {
     .toHaveAttribute("href", "https://simonefood.ir");
   for (const selector of [".site-header__inner .brand-mark", ".footer-brand"]) {
     const logo = page.locator(selector).locator("img");
+    await logo.scrollIntoViewIfNeeded();
     await expect(logo).toHaveAttribute("src", "/images/fms-logo.svg");
     await expect(logo).toHaveJSProperty("naturalWidth", 500);
   }
@@ -69,7 +70,7 @@ test("mobile menu transitions in both directions and keeps keyboard focus visibl
   await expect(sheet).toHaveAttribute("data-motion-open", "");
   await page.keyboard.press("Shift+Tab");
   await expect(brand).toBeFocused();
-  await expect(brand.locator("img")).toHaveAttribute("src", "/images/fms-logo.svg");
+  await expect(brand.locator("img")).toHaveJSProperty("naturalHeight", 306);
   await expect(brand).toHaveCSS("outline-style", "solid");
   await expect(sheet).toHaveCSS("opacity", "1");
 
@@ -121,6 +122,38 @@ test("home and contact pages offer the contact method for the current language",
     await expect(page).toHaveURL(new RegExp(`/${locale}/contact#message$`));
     await expect(contactForm.locator('input[type="email"]')).toBeVisible();
     await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+  }
+});
+
+test("the FMS logo fits the header at phone, tablet and desktop breakpoints in every language", async ({ page }) => {
+  const logo = page.locator(".site-header__inner .brand-logo");
+  for (const path of ["/", "/en", "/it"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 375, 390, 768, 809, 810, 1024, 1081, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(logo).toHaveJSProperty("naturalHeight", width < 810 ? 306 : 345);
+      const bounds = await logo.evaluate((image: HTMLImageElement) => {
+        const header = image.closest(".site-header__inner")!;
+        const frame = header.getBoundingClientRect();
+        const rect = image.getBoundingClientRect();
+        const nav = header.querySelector<HTMLElement>(".desktop-nav")!;
+        const next = nav.offsetWidth ? nav : header.querySelector(".header-actions")!;
+        const adjacent = next.getBoundingClientRect();
+        return {
+          gap: Math.max(adjacent.left - rect.right, rect.left - adjacent.right),
+          padding: Math.min(rect.top - frame.top, frame.bottom - rect.bottom),
+          height: rect.height,
+          distortion: Math.abs(rect.width - rect.height * image.naturalWidth / image.naturalHeight),
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(bounds.gap).toBeGreaterThanOrEqual(12);
+      expect(bounds.padding).toBeGreaterThanOrEqual(8);
+      expect(bounds.height).toBeGreaterThanOrEqual(44);
+      expect(bounds.distortion).toBeLessThan(1);
+      expect(bounds.overflow).toBeLessThanOrEqual(0);
+    }
   }
 });
 

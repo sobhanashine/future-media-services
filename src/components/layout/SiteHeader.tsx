@@ -83,7 +83,7 @@ export function SiteHeader({ locale, common, nav }: { locale: Locale; common: Si
   return (
     <header className="site-header">
       <div className="site-header__inner container-shell">
-        <Link href={home} className="brand-mark" aria-label={common.homeAria}><BrandIdentity /></Link>
+        <Link href={home} className="brand-mark" aria-label={common.homeAria}><BrandIdentity compactOnMobile /></Link>
         <nav className="desktop-nav" aria-label={common.mainNavAria}>
           {pages.map(({ label, href, language }) => (
             <Link key={href} href={href} hrefLang={language} aria-current={isCurrent(href) ? "page" : undefined}>{label}</Link>
@@ -124,7 +124,7 @@ export function SiteHeader({ locale, common, nav }: { locale: Locale; common: Si
         }}>
         <div className={s.sheet}>
           <div className={s.bar}>
-            <Link href={home} onClick={close} className="brand-mark" aria-label={common.homeAria}><BrandIdentity /></Link>
+            <Link href={home} onClick={close} className="brand-mark" aria-label={common.homeAria}><BrandIdentity compactOnMobile /></Link>
             <button ref={closeButton} type="button" className={s.close} aria-label={nav.close} onClick={close}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
             </button>
