@@ -11,7 +11,13 @@
 .site-header__inner { min-height: var(--header-height); justify-content: space-between; gap: 16px; }
 .brand-mark, .footer-brand { flex: none; }
 .brand-logo { display: block; }
-.brand-mark .brand-logo { width: auto; height: calc(var(--header-height) * .68); }
+/* Reserve the selected SVG's proportions even while the browser switches sources. */
+.brand-mark .brand-logo {
+  width: auto;
+  height: calc(var(--header-height) * .68);
+  aspect-ratio: 500 / 345;
+  object-fit: contain;
+}
 .desktop-nav { gap: clamp(16px, 2.65vw, 40px); }
 .desktop-nav a {
   display: inline-flex;
@@ -95,7 +101,7 @@
   .desktop-nav, .language-links { display: none; }
   .menu-toggle { display: grid; }
   .header-actions { gap: 12px; }
-  .brand-mark .brand-logo { height: clamp(44px, 12vw, 48px); }
+  .brand-mark .brand-logo { height: clamp(44px, 12vw, 48px); aspect-ratio: 500 / 306; }
   .site-header .header-cta { min-height: 44px; padding: 8px 12px; font-size: 14px; gap: 4px; }
   .site-footer__top { grid-template-columns: 1fr; gap: 36px; padding-block: calc(5.2vw + 32px) 28px; }
   .site-footer__social a, .site-footer__bottom a { width: 44px; height: 44px; }

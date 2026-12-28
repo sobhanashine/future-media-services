@@ -9,7 +9,7 @@ export function BrandIdentity({ compactOnMobile = false }: { compactOnMobile?: b
       alt=""
       width={500}
       height={345}
-      loading={compactOnMobile ? "eager" : "lazy"}
+      loading="eager"
       unoptimized
     />
   );

@@ -10,7 +10,6 @@ test("Persian and English home experiences are reachable", async ({ page }) => {
     .toHaveAttribute("href", "https://simonefood.ir");
   for (const selector of [".site-header__inner .brand-mark", ".footer-brand"]) {
     const logo = page.locator(selector).locator("img");
-    await logo.scrollIntoViewIfNeeded();
     await expect(logo).toHaveAttribute("src", "/images/fms-logo.svg");
     await expect(logo).toHaveJSProperty("naturalWidth", 500);
   }
@@ -130,8 +129,9 @@ test("the FMS logo fits the header at phone, tablet and desktop breakpoints in e
   for (const path of ["/", "/en", "/it"]) {
     await page.goto(path, { waitUntil: "domcontentloaded" });
     await page.evaluate(() => document.fonts.ready);
-    for (const width of [320, 375, 390, 768, 809, 810, 1024, 1081, 1440, 1920]) {
+    for (const width of [320, 375, 390, 768, 809, 810, 1024, 1081, 1440, 1920, 390]) {
       await page.setViewportSize({ width, height: 900 });
+      const initialWidth = await logo.evaluate(el => el.getBoundingClientRect().width);
       await expect(logo).toHaveJSProperty("naturalHeight", width < 810 ? 306 : 345);
       const bounds = await logo.evaluate((image: HTMLImageElement) => {
         const header = image.closest(".site-header__inner")!;
@@ -143,6 +143,7 @@ test("the FMS logo fits the header at phone, tablet and desktop breakpoints in e
         return {
           gap: Math.max(adjacent.left - rect.right, rect.left - adjacent.right),
           padding: Math.min(rect.top - frame.top, frame.bottom - rect.bottom),
+          width: rect.width,
           height: rect.height,
           distortion: Math.abs(rect.width - rect.height * image.naturalWidth / image.naturalHeight),
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -150,6 +151,7 @@ test("the FMS logo fits the header at phone, tablet and desktop breakpoints in e
       });
       expect(bounds.gap).toBeGreaterThanOrEqual(12);
       expect(bounds.padding).toBeGreaterThanOrEqual(8);
+      expect(bounds.width).toBeCloseTo(initialWidth, 1);
       expect(bounds.height).toBeGreaterThanOrEqual(44);
       expect(bounds.distortion).toBeLessThan(1);
       expect(bounds.overflow).toBeLessThanOrEqual(0);
