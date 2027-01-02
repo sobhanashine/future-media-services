@@ -179,6 +179,15 @@ export function ServiceDetailPage({ locale, service }: { locale: Locale; service
                   </>
                 )}
               </p>
+              {responseScopeGuide && (
+                <p>
+                  برای مشخص کردن ساعت پوشش و مسیر ارجاع پیام‌ها،{" "}
+                  <Link className="text-link" href={`/blog/${responseScopeGuide.slug}`}>
+                    راهنمای تعیین دامنهٔ پاسخ‌گویی دایرکت و کامنت
+                  </Link>{" "}
+                  را بخوانید.
+                </p>
+              )}
             </header>
             <PricingPlans locale={locale} plans={plans} labelledBy="service-pricing-title" labels={pricingCopy} />
             {service.sharedPlanFeatures && service.sharedPlanTitle && (
@@ -199,11 +208,6 @@ export function ServiceDetailPage({ locale, service }: { locale: Locale; service
                 {pricingCopy.disclaimer}
                 {responseScopeGuide && (
                   <>
-                    {" "}برای مشخص کردن ساعت پوشش و مسیر ارجاع پیام‌ها،{" "}
-                    <Link className="text-link" href={`/blog/${responseScopeGuide.slug}`}>
-                      راهنمای تعیین دامنهٔ پاسخ‌گویی دایرکت و کامنت
-                    </Link>{" "}
-                    را بخوانید.
                     {" "}اگر سؤال‌های تکراری دربارهٔ قیمت یا ارسال دارید، <Link className="text-link" href="/services/smart-support">پاسخ‌گویی هوشمند به دایرکت و کامنت</Link> خدمت جداگانه‌ای است.
                   </>
                 )}
