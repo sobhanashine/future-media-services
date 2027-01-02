@@ -18,7 +18,7 @@ describe("Persian blog search snippets", () => {
     expect(webGuides.map((post) => post.updatedAt)).toEqual(
       webGuides.map((post) => post.updatedAt).toSorted().toReversed(),
     );
-    expect(instagramGuides.map((post) => post.slug)).toContain("instagram-content-calendar-guide");
+    expect(instagramGuides.map((post) => post.slug)).toContain("instagram-dm-response-scope-guide");
     for (const post of [...webGuides, ...instagramGuides]) {
       expect(post.relatedServicePath).toMatch(/^\/services\//);
     }
