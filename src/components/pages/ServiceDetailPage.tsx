@@ -144,6 +144,15 @@ export function ServiceDetailPage({ locale, service }: { locale: Locale; service
                   </>
                 )}
               </p>
+              {responseScopeGuide && (
+                <p>
+                  برای مشخص کردن ساعت پوشش و مسیر ارجاع پیام‌ها،{" "}
+                  <Link className="text-link" href={`/blog/${responseScopeGuide.slug}`}>
+                    راهنمای تعیین دامنهٔ پاسخ‌گویی دایرکت و کامنت
+                  </Link>{" "}
+                  را بخوانید.
+                </p>
+              )}
             </header>
             <PricingPlans locale={locale} plans={service.plans} labelledBy="service-pricing-title" labels={pricingCopy} />
             {service.sharedPlanFeatures && service.sharedPlanTitle && (
@@ -161,15 +170,6 @@ export function ServiceDetailPage({ locale, service }: { locale: Locale; service
             )}
             <p className="pricing-disclaimer" data-reveal>
               {pricingCopy.disclaimer}
-              {responseScopeGuide && (
-                <>
-                  {" "}برای مشخص کردن ساعت پوشش و مسیر ارجاع پیام‌ها،{" "}
-                  <Link className="text-link" href={`/blog/${responseScopeGuide.slug}`}>
-                    راهنمای تعیین دامنهٔ پاسخ‌گویی دایرکت و کامنت
-                  </Link>{" "}
-                  را بخوانید.
-                </>
-              )}
             </p>
             {locale === "fa" && service.slug === "web-development" && (
               <Link className="text-link" href="/pricing#website-budget">طراحی وب‌سایت با بودجهٔ محدود</Link>
